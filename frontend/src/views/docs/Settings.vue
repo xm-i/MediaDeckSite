@@ -8,7 +8,7 @@ const { locale } = useLocale()
   <div v-if="locale === 'ja'">
     <h1>8. 設定</h1>
 
-    <p>ナビゲーションメニューの「設定」から、MediaDeckの各種動作をカスタマイズできます。</p>
+    <p>タイトルバー右の「Menu」ボタンにある「設定」から、MediaDeckの各種動作をカスタマイズできます。</p>
 
     <table>
       <thead>
@@ -49,7 +49,7 @@ const { locale } = useLocale()
   <div v-else>
     <h1>8. Settings</h1>
 
-    <p>Customize MediaDeck's behavior from "Settings" in the navigation menu.</p>
+    <p>Customize MediaDeck's behavior from "Settings" in the "Menu" button at the right of the title bar.</p>
 
     <table>
       <thead>

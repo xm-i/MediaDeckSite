@@ -16,7 +16,7 @@ const { locale } = useLocale()
     </ul>
 
     <h2>タグマネージャー</h2>
-    <p>ツールメニューの「タグマネージャー」から専用ウィンドウを開き、タグ全体を高度に管理できます。</p>
+    <p>タイトルバー右の「Menu」ボタンにある「タグマネージャー」から専用ウィンドウを開き、タグ全体を高度に管理できます。</p>
     <ul>
       <li><strong>タグの作成・編集・削除</strong>: 誤って作成したタグの修正や不要なタグの整理が可能です。</li>
       <li><strong>タグカテゴリ</strong>: 膨大なタグをカテゴリごとに分類し、整理しやすくします。</li>
@@ -36,7 +36,7 @@ const { locale } = useLocale()
     </ul>
 
     <h2>Tag Manager</h2>
-    <p>Open "Tag Manager" from the Tools menu to manage your entire tag taxonomy in a dedicated window.</p>
+    <p>Open "Tag Manager" from the "Menu" button at the right of the title bar to manage your entire tag taxonomy in a dedicated window.</p>
     <ul>
       <li><strong>Create, Edit &amp; Delete Tags</strong>: Fix typos or clean up unused tags across your library.</li>
       <li><strong>Tag Categories</strong>: Group large tag collections into categories to keep them structured and easy to browse.</li>
