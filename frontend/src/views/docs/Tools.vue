@@ -9,7 +9,7 @@ const { locale } = useLocale()
     <h1>7. ツール</h1>
 
     <h2>重複ファイル検出</h2>
-    <p>ツールの「重複ファイル検出」から専用ウィンドウを開き、無駄なストレージ容量を占有している重複ファイルを見つけ出すことができます。</p>
+    <p>タイトルバー右の「Menu」ボタンにある「重複ファイル検出」から専用ウィンドウを開き、無駄なストレージ容量を占有している重複ファイルを見つけ出すことができます。</p>
     <ul>
       <li><strong>ファイルのハッシュ値ベース</strong>: ファイル名が異なっていても、中身が同じファイルを正確に検出します。</li>
       <li><strong>PreHashとFullHash</strong>: 高速な部分ハッシュ（PreHash）で概算の重複チェックを行い、疑わしいファイルに対して完全ハッシュ（FullHash）を行うことで、高速かつ正確な検出を実現しています。</li>
@@ -37,7 +37,7 @@ const { locale } = useLocale()
     <h1>7. Tools</h1>
 
     <h2>Duplicate File Detection</h2>
-    <p>Open "Duplicate Detection" from the Tools menu to locate duplicate files consuming unnecessary storage space.</p>
+    <p>Open "Duplicate Detection" from the "Menu" button at the right of the title bar to locate duplicate files consuming unnecessary storage space.</p>
     <ul>
       <li><strong>Hash-Based Comparison</strong>: Accurately identifies files with identical content even if their filenames differ.</li>
       <li><strong>PreHash &amp; FullHash</strong>: Performs a fast partial hash check (<code>PreHash</code>) first, followed by a complete hash verification (<code>FullHash</code>) on potential matches for both speed and accuracy.</li>

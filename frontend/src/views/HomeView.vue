@@ -57,7 +57,7 @@ const t = computed(() =>
           'プレフィックスで解像度・評価・ファイルサイズ・日時・メディア種別の比較条件をトークンとして組み合わせて絞り込めます。',
         mockTagChip: 'Tag: 風景',
         mockSuggestionHeader: 'プロパティ候補サジェスト',
-        tagMgmtTitle: '階層タグ・読み仮名(Ruby)・エイリアス管理',
+        tagMgmtTitle: 'タグカテゴリ・読み仮名(Ruby)・エイリアス管理',
         tagMgmtDesc:
           'タグごとにカテゴリ・読み仮名（Ruby）・自動変換ローマ字・別名（エイリアス）を登録でき、表記ゆれを吸収したタグ検索と詳細ペインからの素早い付与に対応します。',
         mockTagCategory: 'カテゴリ: 場所・景観',
@@ -95,7 +95,7 @@ const t = computed(() =>
         tokenSearchDescAfter: ' prefix.',
         mockTagChip: 'Tag: Landscape',
         mockSuggestionHeader: 'Property Suggestions',
-        tagMgmtTitle: 'Hierarchical Tags, Reading (Ruby) & Aliases',
+        tagMgmtTitle: 'Tag Categories, Reading (Ruby) & Aliases',
         tagMgmtDesc:
           'Assign categories, phonetic readings (Ruby), auto-converted Romaji, and aliases to each tag for flexible lookup and rapid tagging directly from the detail pane.',
         mockTagCategory: 'Category: Places & Scenery',
@@ -173,7 +173,7 @@ const secondaryFeatures = computed<BentoItem[]>(() =>
           id: 'repository',
           title: 'リポジトリ管理（フォルダ & アルバム）',
           description:
-            'OSのディレクトリ構造をそのまま辿るフォルダリポジトリ（サブフォルダ包含切り替え対応）と、ドラッグ＆ドロップや「/」区切りの階層で整理できる仮想アルバムリポジトリを切り替えて管理できます。',
+            'OSのディレクトリ構造をそのまま辿るフォルダリポジトリ（サブフォルダ包含切り替え対応）と、右クリックからファイルを追加でき、「/」区切りの階層で整理できる仮想アルバムリポジトリを切り替えて管理できます。',
           icon: 'folder-tree',
         },
         {
@@ -196,7 +196,7 @@ const secondaryFeatures = computed<BentoItem[]>(() =>
           id: 'repository',
           title: 'Repository Management (Folders & Albums)',
           description:
-            'Switch between Folder Repositories that mirror your OS directory tree (with subfolder inclusion toggles) and virtual Album Repositories organized via drag-and-drop or "/" hierarchies.',
+            'Switch between Folder Repositories that mirror your OS directory tree (with subfolder inclusion toggles) and virtual Album Repositories that you fill from the right-click menu and organize with "/" hierarchies.',
           icon: 'folder-tree',
         },
         {
@@ -301,8 +301,8 @@ const mediaTypes = computed<MediaTypeSpec[]>(() =>
         },
         {
           name: 'アーカイブ',
-          formats: ['ZIP', '7z', 'RAR'],
-          note: 'ZIPなどの圧縮ファイルを解凍することなく、そのままライブラリ内で管理・閲覧できます。',
+          formats: ['ZIP'],
+          note: 'ZIPファイルを解凍することなく、中の画像をサムネイルにしてそのままライブラリ内で管理できます。',
           icon: 'archive',
         },
       ]
@@ -327,8 +327,8 @@ const mediaTypes = computed<MediaTypeSpec[]>(() =>
         },
         {
           name: 'Archives',
-          formats: ['ZIP', '7z', 'RAR'],
-          note: 'Organize and browse compressed archive files directly in your library without extracting.',
+          formats: ['ZIP'],
+          note: 'Keep ZIP files in your library without extracting them, with an image inside used as the thumbnail.',
           icon: 'archive',
         },
       ]
@@ -483,7 +483,7 @@ const systemSpecs = computed<SystemSpec[]>(() =>
           </div>
         </article>
 
-        <!-- Primary Card 2 (5 cols): Hierarchical Tag & Ruby/Alias Management -->
+        <!-- Primary Card 2 (5 cols): Tag Category & Ruby/Alias Management -->
         <article class="bento-card bento-span-5">
           <div class="bento-card-header">
             <div class="bento-icon" aria-hidden="true">

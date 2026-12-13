@@ -11,15 +11,14 @@ const { locale } = useLocale()
     <h2>メインウィンドウの見方</h2>
     <p>メインウィンドウは以下のゾーンで構成されています：</p>
     <ul>
-      <li><strong>タイトルバー</strong>: アイコン、ナビゲーションメニュー、通知ボタン</li>
-      <li><strong>タブバー</strong>: タブの切り替え、追加。InfoBarによるシステム情報表示</li>
-      <li><strong>リポジトリペイン（左上）</strong>: フォルダ/アルバムのツリー表示</li>
-      <li><strong>ソート・フィルタペイン（左下）</strong>: ソート条件やフィルタリング条件の設定</li>
-      <li><strong>ビューアペイン（中央）</strong>: メディアの表示（グリッド/リスト/詳細/マップ）</li>
+      <li><strong>タイトルバー（タブ）</strong>: タブがタイトルバーに並びます。右側に更新・ファイル変更の通知ボタンと「Menu」ボタン（タグマネージャー、フォルダマネージャー、重複ファイル検出、設定、ヘルプ）があります。</li>
+      <li><strong>リポジトリペイン（左）</strong>: フォルダ/アルバムのツリー表示</li>
+      <li><strong>ツールバー（中央上）</strong>: 検索バーと、並べ替え・グループ・フィルターのボタン。並べ替え・グループ・フィルターは、設定でそれぞれ左ペインに表示することもできます。</li>
+      <li><strong>ビューアペイン（中央）</strong>: メディアの表示（グリッド/リスト/詳細/マップ）。グループ表示中はグループ一覧からジャンプできます。</li>
       <li><strong>詳細ペイン（右側）</strong>: 選択中メディアのプロパティやタグ情報の表示</li>
-      <li><strong>ステータスバー</strong>: バックグラウンドタスクの進捗表示</li>
+      <li><strong>ステータスバー</strong>: 件数、表示の切り替え、バックグラウンドタスクの進捗表示</li>
     </ul>
-    <p>各ペイン間は GridSplitter で自由にリサイズ可能です。ウィンドウの背景には半透明の DesktopAcrylicBackdrop 効果が適用されています。</p>
+    <p>各ペインの幅はドラッグで自由に変更できます。ウィンドウの背景は設定で Mica（既定）・アクリル・なしから選べます。</p>
 
     <h2>タブの使い方</h2>
     <p>ブラウザのようにタブを追加・削除して並行管理が可能です。</p>
@@ -65,15 +64,14 @@ const { locale } = useLocale()
     <h2>Main Window Layout</h2>
     <p>The main window is organized into the following zones:</p>
     <ul>
-      <li><strong>Title Bar</strong>: App icon, navigation menu, and notification button</li>
-      <li><strong>Tab Bar</strong>: Switch and add tabs, plus system notifications via InfoBar</li>
-      <li><strong>Repository Pane (Top Left)</strong>: Folder or album tree view</li>
-      <li><strong>Sort &amp; Filter Pane (Bottom Left)</strong>: Configure sorting and filtering conditions</li>
-      <li><strong>Viewer Pane (Center)</strong>: Media display (Grid / List / Detail / Map)</li>
+      <li><strong>Title Bar (Tabs)</strong>: Tabs sit in the title bar. On the right are the update and file-change notification buttons and the "Menu" button (Tag Manager, Folder Manager, Duplicate Detection, Settings, Help).</li>
+      <li><strong>Repository Pane (Left)</strong>: Folder or album tree view</li>
+      <li><strong>Toolbar (Top Center)</strong>: The search bar plus Sort, Group and Filter buttons. Each of Sort, Group and Filter can be moved to the left pane in Settings.</li>
+      <li><strong>Viewer Pane (Center)</strong>: Media display (Grid / List / Detail / Map). While grouping, a group list lets you jump to any group.</li>
       <li><strong>Detail Pane (Right)</strong>: Properties and tag information for the selected media</li>
-      <li><strong>Status Bar</strong>: Background task progress indicator</li>
+      <li><strong>Status Bar</strong>: Item count, display options, and background task progress</li>
     </ul>
-    <p>Each pane can be freely resized using <code>GridSplitter</code>. The window background uses a translucent <code>DesktopAcrylicBackdrop</code> effect.</p>
+    <p>Drag the pane borders to resize them. The window background can be set to Mica (default), Acrylic or None in Settings.</p>
 
     <h2>Working with Tabs</h2>
     <p>Just like a web browser, you can add and remove tabs to manage multiple views in parallel.</p>

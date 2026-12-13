@@ -51,7 +51,7 @@ const { locale } = useLocale()
         </tr>
         <tr>
           <td><strong>アーカイブ</strong></td>
-          <td>ZIP, 7z, RAR 等</td>
+          <td>ZIP（中の画像をサムネイルに使用。7z・RAR は未対応）</td>
         </tr>
       </tbody>
     </table>
@@ -103,7 +103,7 @@ const { locale } = useLocale()
         </tr>
         <tr>
           <td><strong>Archives</strong></td>
-          <td>ZIP, 7z, RAR, etc.</td>
+          <td>ZIP (an image inside is used as the thumbnail; 7z and RAR are not supported yet)</td>
         </tr>
       </tbody>
     </table>

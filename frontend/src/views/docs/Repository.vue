@@ -21,12 +21,12 @@ const { locale } = useLocale()
     <h2>アルバムリポジトリ</h2>
     <p>ユーザーが自由に作成できる仮想的なグループ（アルバム）でファイルを管理するモードです。</p>
     <ul>
-      <li>ファイルをドラッグ＆ドロップするだけで、簡単にアルバムに追加できます。</li>
+      <li>ファイルを右クリックして「アルバムへ追加」から、既存のアルバムや新しいアルバムに追加できます。</li>
       <li>アルバムは階層構造（<code>/</code> 区切り）に対応しており、整理しやすくなっています。</li>
     </ul>
 
     <h2>フォルダマネージャー</h2>
-    <p>ツールメニューの「フォルダマネージャー」から、MediaDeckに読み込ませる対象のルートフォルダを一元管理できます。ここで登録されたフォルダがスキャンされ、データベースに情報が構築されます。</p>
+    <p>タイトルバー右の「Menu」ボタンにある「フォルダマネージャー」から、MediaDeckに読み込ませる対象のルートフォルダを一元管理できます。ここで登録されたフォルダがスキャンされ、データベースに情報が構築されます。</p>
   </div>
 
   <div v-else>
@@ -45,11 +45,11 @@ const { locale } = useLocale()
     <h2>Album Repository</h2>
     <p>Organizes files into flexible, virtual groups (albums) that you can create freely.</p>
     <ul>
-      <li>Simply drag and drop files to add them to an album.</li>
+      <li>Right-click files and choose "Add to Album" to add them to an existing album or a new one.</li>
       <li>Albums support hierarchical nesting using <code>/</code> separators for clean organization.</li>
     </ul>
 
     <h2>Folder Manager</h2>
-    <p>Open "Folder Manager" from the Tools menu to centrally manage the root folders scanned by MediaDeck. Registered folders are scanned and indexed into the library database.</p>
+    <p>Open "Folder Manager" from the "Menu" button at the right of the title bar to centrally manage the root folders scanned by MediaDeck. Registered folders are scanned and indexed into the library database.</p>
   </div>
 </template>
