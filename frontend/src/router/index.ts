@@ -28,6 +28,16 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('../views/FeedbackView.vue'),
   },
   {
+    path: '/faq',
+    name: 'faq',
+    component: () => import('../views/FaqView.vue'),
+  },
+  {
+    path: '/changelog',
+    name: 'changelog',
+    component: () => import('../views/ChangelogView.vue'),
+  },
+  {
     path: '/privacy',
     name: 'privacy',
     component: () => import('../views/PrivacyView.vue'),

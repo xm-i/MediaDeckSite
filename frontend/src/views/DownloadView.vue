@@ -129,13 +129,7 @@ const latestText = computed(() =>
       <template v-if="latestText">
         <br />
         <span class="latest">{{ latestText }}</span>
-        ・<a
-          :href="latestRelease?.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-link"
-          >{{ t.changelog }}</a
-        >
+        ・<router-link to="/changelog" class="text-link">{{ t.changelog }}</router-link>
       </template>
     </p>
 

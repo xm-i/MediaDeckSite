@@ -39,6 +39,8 @@ const t = computed(() =>
         switchLanguageLabel: '表示言語の切り替え',
         languageLabel: '表示言語',
         footerDesc: 'Windows 10 / 11 向けの高機能メディア管理アプリケーション',
+        faq: 'よくある質問',
+        changelog: '更新履歴',
         privacy: 'プライバシーポリシー',
         licensePrefix: 'MediaDeck は ',
         licenseSuffix: ' で公開しているフリーソフトウェアです。',
@@ -59,6 +61,8 @@ const t = computed(() =>
         switchLanguageLabel: 'Switch language',
         languageLabel: 'Language',
         footerDesc: 'Advanced media management application for Windows 10 / 11',
+        faq: 'FAQ',
+        changelog: 'Changelog',
         privacy: 'Privacy',
         licensePrefix: 'MediaDeck is free software released under the ',
         licenseSuffix: '.',
@@ -331,6 +335,8 @@ onUnmounted(() => {
           <nav class="footer-links" :aria-label="t.footerNavLabel">
             <router-link to="/docs">{{ t.docsFooter }}</router-link>
             <router-link to="/feedback">{{ t.feedback }}</router-link>
+            <router-link to="/faq">{{ t.faq }}</router-link>
+            <router-link to="/changelog">{{ t.changelog }}</router-link>
             <router-link to="/privacy">{{ t.privacy }}</router-link>
             <a :href="GITHUB_URL" target="_blank" rel="noopener noreferrer"> GitHub </a>
             <a :href="RELEASES_URL" target="_blank" rel="noopener noreferrer">
