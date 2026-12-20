@@ -77,7 +77,7 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
   - `frontend/src/App.vue` — 共通レイアウト（固定ナビゲーションバー、768px 未満のモバイルメニュー、フッター、`<router-view />`）
   - `frontend/src/index.css` — デザイントークン（Fluent 準拠。OS のライト／ダークに `light-dark()` で追従、Windows 既定アクセント `#005fb8` / `#60cdff`、角丸 4/8px、4px グリッドの余白、文字サイズ）とボタン等の共通クラス。色は各コンポーネントに直接書かずトークンを使う
   - `frontend/src/router/index.ts` — ルート定義（`routes` と `scrollBehavior` を export。`/docs/*` は `docs/pages.ts` から生成）
-  - `frontend/src/views/HomeView.vue` — ランディングページ（ヒーロー＋アプリ画面、主な機能、マップと表示モード、対応ファイル、動作環境）。文言は `messages`（ja / en）にまとめている
+  - `frontend/src/views/HomeView.vue` — ランディングページ（ヒーロー＋アプリ画面、画面写真と左右交互に並べた主な機能 6 つ、そのほかの機能、外観、対応ファイル、動作環境、サンプル写真のクレジット）。文言は `messages`（ja / en）にまとめている
   - `frontend/src/views/DocsView.vue` — ドキュメント共通レイアウト（サイドバー、768px 未満のモバイルドロワー、`.docs-content` 向けグローバルスタイル）
   - `frontend/src/views/docs/*.vue` — ドキュメント各ページ（13 ページ。目次は `docs/pages.ts` の `group` で「使い始める／整理する／探す／見る／ツールと設定」に分かれる）
   - `frontend/src/images/` — ロゴなどサイト用の画像アセット（ES import で参照）

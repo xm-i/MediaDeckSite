@@ -11,3 +11,8 @@ export const PORTABLE_ZIP_URL = {
   x64: `${RELEASES_URL}/latest/download/MediaDeck-win-x64-Portable.zip`,
   arm64: `${RELEASES_URL}/latest/download/MediaDeck-win-arm64-Portable.zip`,
 } as const
+
+/** 画面写真に写っているサンプル写真・動画（Wikimedia Commons）の作者とライセンスの一覧 */
+export const SAMPLE_CREDITS_URL =
+  'https://raw.githubusercontent.com/wiki/xm-i/MediaDeck/images/credits.csv'
+export const WIKIMEDIA_COMMONS_URL = 'https://commons.wikimedia.org/'
