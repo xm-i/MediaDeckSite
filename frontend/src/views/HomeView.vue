@@ -3,8 +3,6 @@ import { computed } from 'vue'
 import { useLocale, type Locale } from '@/i18n'
 import AppScreenshot from '@/components/AppScreenshot.vue'
 
-const RELEASES_URL = 'https://github.com/xm-i/MediaDeck/releases'
-
 interface Feature {
   id: string
   title: string
@@ -242,12 +240,7 @@ const t = computed(() => messages[locale.value])
         <h1 id="hero-title" class="hero-title">{{ t.heroTitle }}</h1>
         <p class="hero-lead">{{ t.heroLead }}</p>
         <div class="hero-actions">
-          <a
-            :href="RELEASES_URL"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary btn-lg"
-          >
+          <router-link to="/download" class="btn btn-primary btn-lg">
             <svg
               width="16"
               height="16"
@@ -264,7 +257,7 @@ const t = computed(() => messages[locale.value])
               <path d="M5 21h14" />
             </svg>
             {{ t.download }}
-          </a>
+          </router-link>
           <router-link to="/docs" class="btn btn-secondary btn-lg">{{ t.readDocs }}</router-link>
         </div>
         <p class="hero-meta">{{ t.heroMeta }}</p>
@@ -353,14 +346,9 @@ const t = computed(() => messages[locale.value])
         <h2 id="specs-title" class="section-title">{{ t.specsTitle }}</h2>
         <p class="section-lead">{{ t.specsLead }}</p>
         <div class="hero-actions">
-          <a
-            :href="RELEASES_URL"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary btn-md"
-          >
+          <router-link to="/download" class="btn btn-primary btn-md">
             {{ t.download }}
-          </a>
+          </router-link>
           <router-link to="/docs" class="btn btn-secondary btn-md">{{ t.readDocs }}</router-link>
         </div>
       </div>

@@ -72,6 +72,8 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
   - `frontend/src/main.ts` — `ViteSSG` によるアプリ初期化。`npm run build` で全ルートを `dist/<パス>/index.html` に静的 HTML として書き出し、ブラウザではハイドレートする
   - `frontend/src/seo.ts` — ページごとの `<title>`・description・canonical・OGP の定義（`App.vue` の `useHead` で反映）。新しいページを作ったらここにも追加する
   - `frontend/src/docs/pages.ts` — ドキュメントのページ一覧（スラッグ・コンポーネント・タイトル・説明）。ルーター・目次・メタ情報はここから作る
+  - `frontend/src/links.ts` — 外部リンク（GitHub・Microsoft Store・ポータブル版 zip など）。URL は直書きせずここから使う
+  - `frontend/src/data/releases.json` / `releases.ts` — GitHub Releases の公開済みリリース（版・公開日・本文 HTML）。`npm run build` の前に `scripts/fetch-releases.mjs` が更新する（取得に失敗したら既存のファイルを使う。CI では `GITHUB_TOKEN` を渡す）
   - `frontend/src/App.vue` — 共通レイアウト（固定ナビゲーションバー、768px 未満のモバイルメニュー、フッター、`<router-view />`）
   - `frontend/src/index.css` — デザイントークン（Fluent 準拠。OS のライト／ダークに `light-dark()` で追従、Windows 既定アクセント `#005fb8` / `#60cdff`、角丸 4/8px、4px グリッドの余白、文字サイズ）とボタン等の共通クラス。色は各コンポーネントに直接書かずトークンを使う
   - `frontend/src/router/index.ts` — ルート定義（`routes` と `scrollBehavior` を export。`/docs/*` は `docs/pages.ts` から生成）

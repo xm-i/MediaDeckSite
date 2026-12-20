@@ -3,6 +3,7 @@ import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
 import { useLocale } from '@/i18n'
+import { GITHUB_URL, LICENSE_URL, RELEASES_URL, XMI_URL } from '@/links'
 import {
   OG_IMAGE_PATH,
   SITE_NAME,
@@ -14,8 +15,6 @@ import {
 } from '@/seo'
 import './index.css'
 import logoImage from './images/logo-48.png'
-
-const LICENSE_URL = 'https://github.com/xm-i/MediaDeck/blob/develop/LICENSE'
 
 const route = useRoute()
 const { locale, setLocale, applyPreferredLocale } = useLocale()
@@ -143,14 +142,7 @@ onUnmounted(() => {
           >
             {{ t.feedback }}
           </router-link>
-          <a
-            href="https://www.xm-i.net/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="nav-link"
-          >
-            xmi
-          </a>
+          <a :href="XMI_URL" target="_blank" rel="noopener noreferrer" class="nav-link"> xmi </a>
           <div class="nav-divider" aria-hidden="true"></div>
           <div class="lang-switch" role="group" :aria-label="t.switchLanguageLabel">
             <svg
@@ -187,7 +179,7 @@ onUnmounted(() => {
             </button>
           </div>
           <a
-            href="https://github.com/xm-i/MediaDeck"
+            :href="GITHUB_URL"
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-secondary btn-sm"
@@ -199,14 +191,7 @@ onUnmounted(() => {
             </svg>
             GitHub
           </a>
-          <a
-            href="https://github.com/xm-i/MediaDeck/releases"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary btn-sm"
-          >
-            {{ t.download }}
-          </a>
+          <router-link to="/download" class="btn btn-primary btn-sm">{{ t.download }}</router-link>
         </nav>
 
         <button
@@ -275,7 +260,7 @@ onUnmounted(() => {
               {{ t.feedback }}
             </router-link>
             <a
-              href="https://www.xm-i.net/"
+              :href="XMI_URL"
               target="_blank"
               rel="noopener noreferrer"
               class="mobile-nav-link"
@@ -306,7 +291,7 @@ onUnmounted(() => {
             </div>
             <div class="mobile-menu-actions">
               <a
-                href="https://github.com/xm-i/MediaDeck"
+                :href="GITHUB_URL"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-secondary btn-lg"
@@ -314,15 +299,12 @@ onUnmounted(() => {
               >
                 GitHub
               </a>
-              <a
-                href="https://github.com/xm-i/MediaDeck/releases"
-                target="_blank"
-                rel="noopener noreferrer"
+              <router-link
+                to="/download"
                 class="btn btn-primary btn-lg"
                 @click="isMobileMenuOpen = false"
+                >{{ t.download }}</router-link
               >
-                {{ t.download }}
-              </a>
             </div>
           </nav>
         </div>
@@ -347,17 +329,11 @@ onUnmounted(() => {
           <nav class="footer-links" :aria-label="t.footerNavLabel">
             <router-link to="/docs">{{ t.docsFooter }}</router-link>
             <router-link to="/feedback">{{ t.feedback }}</router-link>
-            <a href="https://github.com/xm-i/MediaDeck" target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-            <a
-              href="https://github.com/xm-i/MediaDeck/releases"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a :href="GITHUB_URL" target="_blank" rel="noopener noreferrer"> GitHub </a>
+            <a :href="RELEASES_URL" target="_blank" rel="noopener noreferrer">
               {{ t.releases }}
             </a>
-            <a href="https://www.xm-i.net/" target="_blank" rel="noopener noreferrer">
+            <a :href="XMI_URL" target="_blank" rel="noopener noreferrer">
               {{ t.xmiFooter }}
             </a>
           </nav>

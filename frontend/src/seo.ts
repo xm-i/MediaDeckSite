@@ -26,6 +26,13 @@ const homeMeta: PageMeta = {
 /** 静的ページのメタ情報（ドキュメントは docs/pages.ts から作る） */
 export const staticPages: Record<string, PageMeta> = {
   '/': homeMeta,
+  '/download': {
+    title: { ja: 'ダウンロード', en: 'Download' },
+    description: {
+      ja: 'MediaDeck を Microsoft Store またはポータブル版（zip）でダウンロード。Windows 10 (1809) 以降 / Windows 11、x64・ARM64 対応、無料。',
+      en: 'Download MediaDeck from Microsoft Store or as a portable zip. Free, for Windows 10 (1809) or later and Windows 11, x64 and ARM64.',
+    },
+  },
   '/feedback': {
     title: { ja: 'フィードバック', en: 'Feedback' },
     description: {

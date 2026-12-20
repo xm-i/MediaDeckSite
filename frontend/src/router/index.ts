@@ -18,6 +18,11 @@ export const routes: RouteRecordRaw[] = [
     ],
   },
   {
+    path: '/download',
+    name: 'download',
+    component: () => import('../views/DownloadView.vue'),
+  },
+  {
     path: '/feedback',
     name: 'feedback',
     component: () => import('../views/FeedbackView.vue'),

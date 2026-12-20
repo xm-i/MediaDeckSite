@@ -41,6 +41,8 @@ jobs:
       - name: Type-check and build
         env:
           VITE_APP_ENV: production
+          # scripts/fetch-releases.mjs が GitHub Releases を取得する
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run build
 
   backend:
