@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DocFigure from '@/components/DocFigure.vue'
 import { useLocale } from '@/i18n'
 
 const { locale } = useLocale()
@@ -27,6 +28,17 @@ const { locale } = useLocale()
       </li>
     </ul>
 
+    <DocFigure
+      name="docs-map"
+      alt="地図表示。写真のピンが場所ごとにまとまっている"
+      todo="地図表示（日本または旅行先、クラスターと単独ピンが混在、「この範囲を一覧表示」ボタンが見える）"
+      :markers="[
+        { x: 45, y: 45 },
+        { x: 90, y: 8 },
+      ]"
+      :items="['クラスター（数字は件数）', 'この範囲を一覧表示']"
+    />
+
     <h2>この範囲を一覧表示</h2>
     <p>
       地図を動かして <strong>この範囲を一覧表示</strong>
@@ -46,6 +58,12 @@ const { locale } = useLocale()
         でも設定できます（別のウィンドウのグリッドからドラッグするなど）。
       </li>
     </ul>
+    <DocFigure
+      name="docs-map-set-location"
+      alt="地図の右クリックメニューに「選択中の 3 件の場所をここに設定」が出ている"
+      todo="位置情報のないファイルを 3 件選び、地図を右クリックしたメニュー（周辺だけ切り抜き）"
+      aspect="4 / 3"
+    />
     <div class="note">
       <p>
         手動で設定した場所は MediaDeck
@@ -79,6 +97,16 @@ const { locale } = useLocale()
       </li>
     </ul>
 
+    <DocFigure
+      name="docs-map"
+      alt="The map view with photo pins clustered by location"
+      :markers="[
+        { x: 45, y: 45 },
+        { x: 90, y: 8 },
+      ]"
+      :items="['Cluster (the number is the item count)', 'List items in this area']"
+    />
+
     <h2>List items in this area</h2>
     <p>
       Move the map and select <strong>List items in this area</strong>. A "Map area" condition for
@@ -98,6 +126,11 @@ const { locale } = useLocale()
         the grid in another window).
       </li>
     </ul>
+    <DocFigure
+      name="docs-map-set-location"
+      alt="The map right-click menu with “Set location of 3 selected items here”"
+      aspect="4 / 3"
+    />
     <div class="note">
       <p>
         A location you set is stored only in the MediaDeck library; your files are not changed. It

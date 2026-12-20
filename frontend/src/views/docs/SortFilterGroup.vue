@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DocFigure from '@/components/DocFigure.vue'
 import { useLocale } from '@/i18n'
 
 const { locale } = useLocale()
@@ -38,6 +39,12 @@ const { locale } = useLocale()
       <strong>フィルターの設定...</strong> で <strong>フィルター管理</strong>
       を開き、フィルター条件を作ります。1 つの条件には、次のフィルター項目を組み合わせられます。
     </p>
+    <DocFigure
+      name="docs-filter-manager"
+      alt="フィルター管理ウィンドウ"
+      todo="フィルター管理: 条件 2〜3 件、1 件を選んでタグ・評価など項目 2 つを適用中"
+      aspect="4 / 3"
+    />
     <table>
       <thead>
         <tr>
@@ -86,6 +93,17 @@ const { locale } = useLocale()
     </table>
 
     <h2>グループ化</h2>
+    <DocFigure
+      name="docs-grouping"
+      alt="撮影日時でグループ化したグリッドと、右側のグループ一覧"
+      todo="グループ化（撮影日時 または フォルダ）したグリッド、右側にグループ一覧を開いた状態"
+      :markers="[
+        { x: 55, y: 9 },
+        { x: 30, y: 22 },
+        { x: 92, y: 45 },
+      ]"
+      :items="['グループ化の選択', 'グループの見出し', 'グループの一覧']"
+    />
     <p>
       結果を見出しで区切って表示します。グループ化できる項目は、作成日時、更新日時、登録日時、撮影日時、フォルダ、メディアタイプ、評価、ファイルサイズ、解像度、拡張子、再生時間です。
     </p>
@@ -129,6 +147,7 @@ const { locale } = useLocale()
       Create filter conditions in the <strong>Filter Manager</strong>, opened with
       <strong>Filter settings...</strong>. A condition can combine these filter items:
     </p>
+    <DocFigure name="docs-filter-manager" alt="The Filter Manager window" aspect="4 / 3" />
     <table>
       <thead>
         <tr>
@@ -177,6 +196,16 @@ const { locale } = useLocale()
     </table>
 
     <h2>Group by</h2>
+    <DocFigure
+      name="docs-grouping"
+      alt="A grid grouped by date taken, with the group list on the right"
+      :markers="[
+        { x: 55, y: 9 },
+        { x: 30, y: 22 },
+        { x: 92, y: 45 },
+      ]"
+      :items="['Group by', 'Group heading', 'Group list']"
+    />
     <p>
       Splits the results under headings. You can group by date created, modified, added, or taken,
       folder, media type, rating, file size, resolution, extension, or duration.

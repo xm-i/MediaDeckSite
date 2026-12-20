@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DocFigure from '@/components/DocFigure.vue'
 import { useLocale } from '@/i18n'
 
 const { locale } = useLocale()
@@ -44,6 +45,19 @@ const { locale } = useLocale()
       </li>
     </ul>
 
+    <DocFigure
+      name="docs-web-viewer-window"
+      alt="Web ビューアのウィンドウ。サーバーの状態と接続用の QR コード"
+      todo="Web ビューアのウィンドウ（実行中、QR コードと URL が表示。PIN はぼかすか再発行後に撮る）"
+      aspect="4 / 5"
+      :markers="[
+        { x: 20, y: 20 },
+        { x: 30, y: 55 },
+        { x: 75, y: 60 },
+      ]"
+      :items="['開始／停止', '接続の設定', 'QR コードと URL']"
+    />
+
     <h2>ブラウザでできること</h2>
     <ul>
       <li>キーワードでの検索（タグとフォルダの候補が出ます）</li>
@@ -56,6 +70,14 @@ const { locale } = useLocale()
         <strong>外部プレイヤー用 URL をコピー</strong> して VLC などで開けます。
       </li>
     </ul>
+
+    <DocFigure
+      name="docs-web-viewer-phone"
+      alt="スマートフォンのブラウザで開いた Web ビューア"
+      todo="スマートフォンのブラウザで Web ビューアを開いた画面（サムネイル一覧、縦向き）"
+      aspect="9 / 19.5"
+      caption="スマートフォンのブラウザでの表示"
+    />
 
     <h2>接続の設定</h2>
     <table>
@@ -146,6 +168,18 @@ const { locale } = useLocale()
       </li>
     </ul>
 
+    <DocFigure
+      name="docs-web-viewer-window"
+      alt="The Web viewer window with the server status and the QR code for connecting"
+      aspect="4 / 5"
+      :markers="[
+        { x: 20, y: 20 },
+        { x: 30, y: 55 },
+        { x: 75, y: 60 },
+      ]"
+      :items="['Start / Stop', 'Connection settings', 'QR code and URL']"
+    />
+
     <h2>What you can do in the browser</h2>
     <ul>
       <li>Search by keyword, with tag and folder suggestions</li>
@@ -158,6 +192,13 @@ const { locale } = useLocale()
         and open it in an app such as VLC.
       </li>
     </ul>
+
+    <DocFigure
+      name="docs-web-viewer-phone"
+      alt="The Web viewer in a phone browser"
+      aspect="9 / 19.5"
+      caption="The Web viewer in a phone browser"
+    />
 
     <h2>Connection settings</h2>
     <table>

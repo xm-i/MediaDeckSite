@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DocFigure from '@/components/DocFigure.vue'
 import { useLocale } from '@/i18n'
 
 const { locale } = useLocale()
@@ -13,6 +14,17 @@ const { locale } = useLocale()
     </p>
 
     <h2>基本の操作</h2>
+    <DocFigure
+      name="docs-detail-viewer"
+      alt="詳細表示。大きなプレビューと下のフィルムストリップ"
+      todo="詳細表示で写真を表示（下にフィルムストリップ、右上のスライドショーボタンが見える）"
+      :markers="[
+        { x: 50, y: 40 },
+        { x: 50, y: 90 },
+        { x: 95, y: 8 },
+      ]"
+      :items="['プレビュー', 'フィルムストリップ', 'スライドショー']"
+    />
     <ul>
       <li><kbd>←</kbd> / <kbd>→</kbd> で前後のファイルに移ります。</li>
       <li>
@@ -67,6 +79,12 @@ const { locale } = useLocale()
       </tbody>
     </table>
     <p><strong>その他の操作</strong>（…）のメニューには次の項目があります。</p>
+    <DocFigure
+      name="docs-video-controls"
+      alt="動画の操作バーと「その他の操作」メニュー"
+      todo="詳細表示で動画を再生中、操作バーの「…」メニューを開いた状態（下側だけ横長に切り抜き）"
+      aspect="16 / 7"
+    />
     <ul>
       <li><strong>ループ再生</strong>、<strong>A-B リピート</strong>（A 地点・B 地点を設定）</li>
       <li><strong>音声トラック</strong>、<strong>字幕</strong> の切り替え</li>
@@ -109,6 +127,16 @@ const { locale } = useLocale()
     </p>
 
     <h2>Basics</h2>
+    <DocFigure
+      name="docs-detail-viewer"
+      alt="The detail view with a large preview and the filmstrip below"
+      :markers="[
+        { x: 50, y: 40 },
+        { x: 50, y: 90 },
+        { x: 95, y: 8 },
+      ]"
+      :items="['Preview', 'Filmstrip', 'Slideshow']"
+    />
     <ul>
       <li>Press <kbd>←</kbd> / <kbd>→</kbd> for the previous or next file.</li>
       <li>
@@ -162,6 +190,11 @@ const { locale } = useLocale()
       </tbody>
     </table>
     <p><strong>More options</strong> (…) has:</p>
+    <DocFigure
+      name="docs-video-controls"
+      alt="The video control bar and the More options menu"
+      aspect="16 / 7"
+    />
     <ul>
       <li>
         <strong>Loop</strong> and A-B repeat (<strong>Set point A</strong> /

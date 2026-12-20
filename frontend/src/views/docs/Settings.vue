@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DocFigure from '@/components/DocFigure.vue'
 import { useLocale } from '@/i18n'
 
 const { locale } = useLocale()
@@ -61,6 +62,12 @@ const placeholders: { name: string; ja: string; en: string }[] = [
     </p>
 
     <h2>環境</h2>
+    <DocFigure
+      name="docs-settings"
+      alt="設定ウィンドウの環境ページ。テーマ、アクセント色、背景効果"
+      todo="設定ウィンドウ「環境」ページ（左にページの一覧）"
+      aspect="4 / 3"
+    />
     <ul>
       <li><strong>テーマ</strong>: Windows の設定に従う・ライトテーマ・ダークテーマ</li>
       <li>
@@ -172,6 +179,11 @@ const placeholders: { name: string; ja: string; en: string }[] = [
     </p>
 
     <h2>Environment</h2>
+    <DocFigure
+      name="docs-settings"
+      alt="The Environment page of the Settings window: theme, accent color, and background effect"
+      aspect="4 / 3"
+    />
     <ul>
       <li><strong>Theme</strong>: Use system setting, Light, or Dark</li>
       <li>

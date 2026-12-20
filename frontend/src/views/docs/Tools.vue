@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DocFigure from '@/components/DocFigure.vue'
 import { useLocale } from '@/i18n'
 
 const { locale } = useLocale()
@@ -28,6 +29,12 @@ const { locale } = useLocale()
       比較に使うハッシュはバックグラウンドで計算します。まだ計算していないファイルは対象になりません。
     </p>
 
+    <DocFigure
+      name="docs-duplicates"
+      alt="重複ファイル検出ウィンドウ。同じ内容のファイルがグループで並んでいる"
+      todo="重複ファイル検出: 検出後、重複グループ 2〜3 個（名前の違う同一ファイル）"
+    />
+
     <h2>ファイルの同期確認</h2>
     <p>
       エクスプローラーなど MediaDeck
@@ -47,6 +54,12 @@ const { locale } = useLocale()
       <li>移動や名前変更を反映すると、タグや評価はそのまま引き継がれます。</li>
     </ul>
 
+    <DocFigure
+      name="docs-file-sync"
+      alt="ファイルの同期確認ウィンドウ。移動・削除されたファイルの一覧"
+      todo="ファイルの同期確認: 移動・名前変更・削除が数件ずつ"
+    />
+
     <h2>サムネイルを選ぶ</h2>
     <p>
       ファイルを 1 つ右クリックして <strong>サムネイルを再生成...</strong> を選ぶと、<strong
@@ -65,6 +78,12 @@ const { locale } = useLocale()
       <li>どの種類でも <strong>別の画像を参照...</strong> で好きな画像を使えます</li>
     </ul>
     <p>新しいサムネイルを確認したら <strong>保存</strong> を押します。</p>
+
+    <DocFigure
+      name="docs-thumbnail-picker"
+      alt="サムネイル選択ウィンドウ。動画のプレビューと新旧のサムネイル"
+      todo="動画のサムネイル選択（動画プレビュー、現在のサムネイルと新しいサムネイル）"
+    />
 
     <h2>サムネイル一括再生成</h2>
     <p>
@@ -98,6 +117,13 @@ const { locale } = useLocale()
     <p>
       項目をクリックすると、メインウィンドウの今のタブの検索条件がその条件に置き換わります。たとえば「タグなし」を押せば、タグを付けていないファイルの一覧になります。
     </p>
+
+    <DocFigure
+      name="docs-statistics"
+      alt="統計ウィンドウ。整理状況、メディアタイプ別、撮影年別、タグの使用回数"
+      todo="統計ウィンドウ全体"
+      aspect="4 / 5"
+    />
 
     <h2>バックグラウンドタスクとログ</h2>
     <ul>
@@ -138,6 +164,11 @@ const { locale } = useLocale()
       calculated yet are not included.
     </p>
 
+    <DocFigure
+      name="docs-duplicates"
+      alt="The Duplicate File Finder listing groups of identical files"
+    />
+
     <h2>Review file changes</h2>
     <p>
       When files are moved, renamed, deleted, or added outside MediaDeck (for example in File
@@ -153,6 +184,11 @@ const { locale } = useLocale()
       </li>
       <li>When you apply a move or rename, tags and ratings are kept.</li>
     </ul>
+
+    <DocFigure
+      name="docs-file-sync"
+      alt="The Review file changes window listing moved and deleted files"
+    />
 
     <h2>Choosing a thumbnail</h2>
     <p>
@@ -170,6 +206,11 @@ const { locale } = useLocale()
       <li>For any type, <strong>Browse for image...</strong> lets you use any image</li>
     </ul>
     <p>Check the new thumbnail, then select <strong>Save</strong>.</p>
+
+    <DocFigure
+      name="docs-thumbnail-picker"
+      alt="The Select thumbnail window with a video preview and the current and new thumbnails"
+    />
 
     <h2>Regenerating thumbnails in bulk</h2>
     <p>
@@ -205,6 +246,12 @@ const { locale } = useLocale()
       Select an item to replace the search in the current tab of the main window with it. For
       example, select "No tags" to list the files you have not tagged yet.
     </p>
+
+    <DocFigure
+      name="docs-statistics"
+      alt="The Statistics window: items to organize, count by type, by year taken, and tag usage"
+      aspect="4 / 5"
+    />
 
     <h2>Background tasks and logs</h2>
     <ul>

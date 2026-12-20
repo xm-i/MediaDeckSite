@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DocFigure from '@/components/DocFigure.vue'
 import { useLocale } from '@/i18n'
 
 const { locale } = useLocale()
@@ -79,6 +80,14 @@ const { locale } = useLocale()
         ができます。アルバムを削除してもファイルは消えません。
       </li>
     </ul>
+
+    <DocFigure
+      name="docs-albums"
+      alt="左ペインのアルバムの一覧。階層になったアルバムとスマートアルバム"
+      todo="左ペインのアルバムタブ（旅行/2024 などの階層、スマートアルバム 1〜2 個、右クリックメニューを開いた状態）。左ペイン周辺だけ切り抜き"
+      aspect="3 / 4"
+      caption="アルバムの一覧（アイコンの違うものがスマートアルバム）"
+    />
 
     <h2>スマートアルバム</h2>
     <p>
@@ -167,6 +176,13 @@ const { locale } = useLocale()
         Deleting an album does not delete its files.
       </li>
     </ul>
+
+    <DocFigure
+      name="docs-albums"
+      alt="The album list in the left pane, with nested albums and smart albums"
+      aspect="3 / 4"
+      caption="The album list (smart albums have their own icon)"
+    />
 
     <h2>Smart albums</h2>
     <p>

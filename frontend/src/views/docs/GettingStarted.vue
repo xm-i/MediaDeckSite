@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DocFigure from '@/components/DocFigure.vue'
 import { useLocale } from '@/i18n'
 import { STORE_URL } from '@/links'
 
@@ -56,6 +57,23 @@ const { locale } = useLocale()
       フォルダを登録したら、検索欄に条件を入れて探したり、詳細ペインでタグを付けたりできます。続きは
       <router-link to="/docs/basic-operations">画面と基本操作</router-link> を参照してください。
     </p>
+
+    <DocFigure
+      name="docs-folder-manager"
+      alt="フォルダ管理ウィンドウ。登録フォルダの一覧とフォルダ設定"
+      todo="フォルダ管理: フォルダを 2〜3 件登録し 1 件を選択（右にフォルダ設定・スキャン状況）"
+      aspect="4 / 3"
+      :markers="[
+        { x: 8, y: 10 },
+        { x: 90, y: 10 },
+        { x: 70, y: 45 },
+      ]"
+      :items="[
+        '追加',
+        'すべてスキャン',
+        'フォルダ設定（サブフォルダをグループ化・起動時に自動でスキャンする）',
+      ]"
+    />
 
     <h2>対応ファイル</h2>
     <table>
@@ -157,6 +175,22 @@ const { locale } = useLocale()
       Once your folders are added, search from the search bar or add tags in the detail pane. Read
       <router-link to="/docs/basic-operations">The main window</router-link> next.
     </p>
+
+    <DocFigure
+      name="docs-folder-manager"
+      alt="Folder Manager window with the list of library folders and folder settings"
+      aspect="4 / 3"
+      :markers="[
+        { x: 8, y: 10 },
+        { x: 90, y: 10 },
+        { x: 70, y: 45 },
+      ]"
+      :items="[
+        'Add',
+        'Scan all',
+        'Folder settings (Group subfolders, Scan automatically on startup)',
+      ]"
+    />
 
     <h2>Supported files</h2>
     <table>

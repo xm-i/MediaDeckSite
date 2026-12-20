@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DocFigure from '@/components/DocFigure.vue'
 import { useLocale } from '@/i18n'
 
 const { locale } = useLocale()
@@ -117,6 +118,27 @@ const properties: { name: string; ja: string; en: string }[] = [
       以上の猫の写真、または犬の写真。
     </p>
 
+    <DocFigure
+      name="docs-search-rows"
+      alt="検索欄に 2 行の条件があり、行の間に「または」と表示されている"
+      todo="ツールバー部分だけ横長に切り抜き。1 行目: タグ「猫」+ prop.Rate >= 4 + 除外した単語、2 行目: タグ「犬」"
+      aspect="4 / 1"
+      :markers="[
+        { x: 3, y: 25 },
+        { x: 30, y: 25 },
+        { x: 45, y: 75 },
+        { x: 97, y: 25 },
+        { x: 80, y: 25 },
+      ]"
+      :items="[
+        '戻る／進む',
+        'タグのトークン',
+        '「＋ OR」で追加した行',
+        'スマートアルバムとして保存',
+        '除外したトークン',
+      ]"
+    />
+
     <h2>除外する</h2>
     <p>
       トークンを右クリックして
@@ -132,6 +154,12 @@ const properties: { name: string; ja: string; en: string }[] = [
       <code>&gt;</code> <code>&gt;=</code> <code>=</code> <code>&lt;=</code>
       <code>&lt;</code>、文字列は一致と「含む」で比べます。
     </p>
+    <DocFigure
+      name="docs-prop-dialog"
+      alt="プロパティ比較条件のダイアログ"
+      todo="prop.Rate を選んで開いたプロパティ比較条件ダイアログ（演算子 >=、値 3）"
+      aspect="4 / 3"
+    />
     <p>
       例: <code>prop.Width &gt;= 3840</code>、<code>prop.Rate &gt; 3</code>、<code
         >prop.TagCount = 0</code
@@ -242,6 +270,26 @@ const properties: { name: string; ja: string; en: string }[] = [
       the tag "Dog" finds cat photos rated 4 or more, or any dog photo.
     </p>
 
+    <DocFigure
+      name="docs-search-rows"
+      alt="Two rows of conditions in the search bar, separated by “or”"
+      aspect="4 / 1"
+      :markers="[
+        { x: 3, y: 25 },
+        { x: 30, y: 25 },
+        { x: 45, y: 75 },
+        { x: 97, y: 25 },
+        { x: 80, y: 25 },
+      ]"
+      :items="[
+        'Back and forward',
+        'Tag token',
+        'Row added with “+ OR”',
+        'Save as smart album',
+        'Excluded token',
+      ]"
+    />
+
     <h2>Excluding</h2>
     <p>
       Right-click a token and choose <strong>Exclude</strong> to find files that do not match it.
@@ -256,6 +304,7 @@ const properties: { name: string; ja: string; en: string }[] = [
       <code>=</code> <code>&lt;=</code> <code>&lt;</code>; text can match exactly or contain the
       value.
     </p>
+    <DocFigure name="docs-prop-dialog" alt="The property search condition dialog" aspect="4 / 3" />
     <p>
       Examples: <code>prop.Width &gt;= 3840</code>, <code>prop.Rate &gt; 3</code>,
       <code>prop.TagCount = 0</code> (untagged)

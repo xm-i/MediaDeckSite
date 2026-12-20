@@ -728,6 +728,10 @@ onUnmounted(() => {
   color: var(--text-secondary);
 }
 
+.docs-content td:first-child {
+  min-width: 7em;
+}
+
 .docs-content td strong {
   color: var(--text-primary);
   font-weight: 600;

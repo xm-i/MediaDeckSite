@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DocFigure from '@/components/DocFigure.vue'
 import { useLocale } from '@/i18n'
 
 const { locale } = useLocale()
@@ -9,6 +10,29 @@ const { locale } = useLocale()
     <h1>画面と基本操作</h1>
 
     <h2>メイン画面の構成</h2>
+    <DocFigure
+      name="docs-main-window"
+      alt="MediaDeck のメイン画面。左にフォルダの一覧、中央にサムネイルのグリッド、右に詳細ペイン"
+      todo="メイン画面全体（グリッド表示、タブ 2〜3 個、左ペインはフォルダ、1 件選択して詳細ペインに情報とタグ）"
+      :markers="[
+        { x: 14, y: 3 },
+        { x: 96, y: 3 },
+        { x: 9, y: 40 },
+        { x: 40, y: 9 },
+        { x: 50, y: 50 },
+        { x: 89, y: 40 },
+        { x: 62, y: 97 },
+      ]"
+      :items="[
+        'タブ',
+        'Menu',
+        '左ペイン（フォルダ・アルバム・タグ）',
+        'ツールバー（検索欄・並べ替え・グループ化・フィルター）',
+        'ビューア',
+        '詳細ペイン',
+        'ステータスバー（表示の切り替え・サムネイルの大きさ）',
+      ]"
+    />
     <table>
       <thead>
         <tr>
@@ -212,6 +236,14 @@ const { locale } = useLocale()
       があります。ファイルをエクスプローラーなどほかのアプリへドラッグするとコピーできます。
     </p>
 
+    <DocFigure
+      name="docs-context-menu"
+      alt="ファイルの右クリックメニュー"
+      todo="グリッドでファイルを右クリックしたメニュー（メニュー周辺だけ切り抜き）"
+      aspect="3 / 4"
+      caption="ファイルの右クリックメニュー"
+    />
+
     <h2>ドロップして登録する</h2>
     <p>
       エクスプローラーからビューアにファイルやフォルダをドロップすると登録できます。登録フォルダの外にある場合は、そのフォルダ（ファイルならそれが入っているフォルダ）をライブラリに追加するか確認してから追加・スキャンします。
@@ -230,6 +262,28 @@ const { locale } = useLocale()
     <h1>The main window</h1>
 
     <h2>Parts of the window</h2>
+    <DocFigure
+      name="docs-main-window"
+      alt="The MediaDeck main window: the folder list on the left, a grid of thumbnails in the middle, and the detail pane on the right"
+      :markers="[
+        { x: 14, y: 3 },
+        { x: 96, y: 3 },
+        { x: 9, y: 40 },
+        { x: 40, y: 9 },
+        { x: 50, y: 50 },
+        { x: 89, y: 40 },
+        { x: 62, y: 97 },
+      ]"
+      :items="[
+        'Tabs',
+        'Menu',
+        'Left pane (folders, albums, tags)',
+        'Toolbar (search bar, Sort, Group by, Filter)',
+        'Viewer',
+        'Detail pane',
+        'Status bar (view switcher, thumbnail size)',
+      ]"
+    />
     <table>
       <thead>
         <tr>
@@ -422,6 +476,13 @@ const { locale } = useLocale()
       <strong>Update metadata</strong>, and <strong>Reanalyze</strong>. Drag files to File Explorer
       or another app to copy them.
     </p>
+
+    <DocFigure
+      name="docs-context-menu"
+      alt="The right-click menu of a file"
+      aspect="3 / 4"
+      caption="The right-click menu of a file"
+    />
 
     <h2>Drop files to add them</h2>
     <p>

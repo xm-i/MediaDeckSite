@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DocFigure from '@/components/DocFigure.vue'
 import { useLocale } from '@/i18n'
 
 const { locale } = useLocale()
@@ -12,6 +13,28 @@ const { locale } = useLocale()
     </p>
 
     <h2>表示される情報</h2>
+    <DocFigure
+      name="docs-detail-pane"
+      alt="詳細ペイン。ファイルの情報、評価、説明、タグ、メタデータ"
+      todo="詳細ペイン全体（EXIF のある写真を選択、評価・説明・タグ入り、メタデータを展開）。詳細ペインだけ縦長に切り抜き"
+      aspect="9 / 16"
+      :markers="[
+        { x: 50, y: 8 },
+        { x: 50, y: 30 },
+        { x: 50, y: 52 },
+        { x: 50, y: 64 },
+        { x: 50, y: 78 },
+        { x: 50, y: 93 },
+      ]"
+      :items="[
+        'ファイル',
+        'プロパティ（撮影日時・カメラなど）',
+        '評価',
+        '説明',
+        'タグ',
+        'メタデータ',
+      ]"
+    />
     <table>
       <thead>
         <tr>
@@ -101,6 +124,27 @@ const { locale } = useLocale()
     </p>
 
     <h2>What it shows</h2>
+    <DocFigure
+      name="docs-detail-pane"
+      alt="The detail pane with file information, rating, description, tags, and metadata"
+      aspect="9 / 16"
+      :markers="[
+        { x: 50, y: 8 },
+        { x: 50, y: 30 },
+        { x: 50, y: 52 },
+        { x: 50, y: 64 },
+        { x: 50, y: 78 },
+        { x: 50, y: 93 },
+      ]"
+      :items="[
+        'File',
+        'Properties (date taken, camera, and more)',
+        'Rating',
+        'Description',
+        'Tags',
+        'Metadata',
+      ]"
+    />
     <table>
       <thead>
         <tr>

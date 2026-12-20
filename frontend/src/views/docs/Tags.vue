@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DocFigure from '@/components/DocFigure.vue'
 import { useLocale } from '@/i18n'
 
 const { locale } = useLocale()
@@ -31,6 +32,13 @@ const { locale } = useLocale()
       を選べます。
     </p>
 
+    <DocFigure
+      name="docs-tag-input"
+      alt="詳細ペインのタグ入力欄に候補が出ている様子"
+      todo="詳細ペインの「タグを追加...」に読みで入力し候補が出た状態（例: ふじ → 富士山）。詳細ペインだけ切り抜き"
+      aspect="4 / 5"
+    />
+
     <h2>サイドバーのタグ一覧</h2>
     <ul>
       <li>
@@ -47,6 +55,25 @@ const { locale } = useLocale()
 
     <h2>タグ管理</h2>
     <p><strong>Menu</strong> &gt; <strong>タグ管理</strong> で、タグをまとめて整理します。</p>
+    <DocFigure
+      name="docs-tag-manager"
+      alt="タグ管理ウィンドウ。左にカテゴリ、中央にタグの一覧、右に選択したタグの詳細"
+      todo="タグ管理: カテゴリ数個、親子になったタグ（動物 > 猫）、読みとエイリアス 2 件のあるタグを選択"
+      :markers="[
+        { x: 12, y: 30 },
+        { x: 40, y: 40 },
+        { x: 75, y: 25 },
+        { x: 75, y: 45 },
+        { x: 75, y: 72 },
+      ]"
+      :items="[
+        'タグカテゴリ',
+        'タグの一覧（子のタグは親の下に字下げ）',
+        'タグ名・読み',
+        '親タグ',
+        'タグエイリアス',
+      ]"
+    />
     <table>
       <thead>
         <tr>
@@ -125,6 +152,12 @@ const { locale } = useLocale()
       <strong>Open Tag Manager</strong>, or <strong>Remove tag</strong>.
     </p>
 
+    <DocFigure
+      name="docs-tag-input"
+      alt="Tag suggestions in the tag box of the detail pane"
+      aspect="4 / 5"
+    />
+
     <h2>Tag list in the sidebar</h2>
     <ul>
       <li>
@@ -140,6 +173,24 @@ const { locale } = useLocale()
 
     <h2>Tag Manager</h2>
     <p>Organize tags in <strong>Menu</strong> &gt; <strong>Tag Manager</strong>.</p>
+    <DocFigure
+      name="docs-tag-manager"
+      alt="The Tag Manager window: categories on the left, the tag list in the middle, and the selected tag on the right"
+      :markers="[
+        { x: 12, y: 30 },
+        { x: 40, y: 40 },
+        { x: 75, y: 25 },
+        { x: 75, y: 45 },
+        { x: 75, y: 72 },
+      ]"
+      :items="[
+        'Tag categories',
+        'Tag list (child tags are indented under their parent)',
+        'Tag name and reading',
+        'Parent tag',
+        'Tag aliases',
+      ]"
+    />
     <table>
       <thead>
         <tr>
