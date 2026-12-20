@@ -2,16 +2,27 @@
 <html lang="ja">
   <head>
     <meta charset="UTF-8">
-    <link rel="icon" href="/src/images/icon.ico">
+    <link rel="icon" href="/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
-    <title>MediaDeck | 高機能メディア管理アプリケーション</title>
-    <meta name="description" content="MediaDeckはWindows向けの高機能メディア管理アプリケーションです。画像、動画、PDF、アーカイブファイルなどを一元管理し、高度な検索、タグ付け、メタデータ管理機能を提供します。">
-    
-    <!-- Google Fonts -->
+    <!-- Windows 以外の環境向けの日本語フォント -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "MediaDeck",
+        "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": "MultimediaApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+        "url": "https://mediadeck.xm-i.net/",
+        "downloadUrl": "https://apps.microsoft.com/detail/9p4g7d3p2xm4",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "image": "https://mediadeck.xm-i.net/og.png"
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>

@@ -1,9 +1,6 @@
-import { createApp } from 'vue'
+import { ViteSSG } from 'vite-ssg'
 import App from './App.vue'
-import router from './router'
+import { routes, scrollBehavior } from './router'
 
-const app = createApp(App)
-
-app.use(router)
-
-app.mount('#app')
+// ビルド時に各ルートを静的 HTML として書き出し（vite-ssg）、ブラウザではそのままハイドレートする
+export const createApp = ViteSSG(App, { routes, scrollBehavior, base: import.meta.env.BASE_URL })

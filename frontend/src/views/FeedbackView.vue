@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { useLocale } from '@/i18n'
 
 type FeedbackCategory = 'BugReport' | 'FeatureRequest' | 'Other'
@@ -79,8 +79,6 @@ const submitError = ref('')
 const t = computed(() =>
   locale.value === 'ja'
     ? {
-        pageTitle: 'フィードバック | MediaDeck',
-        defaultPageTitle: 'MediaDeck | 高機能メディア管理アプリケーション',
         heading: 'フィードバックを送る',
         lead: '不具合の報告、機能のご要望、導入前のご質問などをお送りください。アプリが起動しない場合や別端末からでも送信できます。',
         appTipTitle: 'アプリが起動している場合',
@@ -145,8 +143,6 @@ const t = computed(() =>
         privacyNote: '送信された内容は開発者へ通知され、製品改善の目的でのみ利用されます。',
       }
     : {
-        pageTitle: 'Feedback | MediaDeck',
-        defaultPageTitle: 'MediaDeck | Advanced Media Management Application for Windows',
         heading: 'Send Feedback',
         lead: 'Report bugs, request features, or ask questions before getting started—even if MediaDeck cannot launch or from another device.',
         appTipTitle: 'If MediaDeck is running',
@@ -234,14 +230,6 @@ const formattedScreenshotSize = computed(() => {
   }
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`
 })
-
-watch(
-  locale,
-  () => {
-    document.title = t.value.pageTitle
-  },
-  { immediate: true, flush: 'post' },
-)
 
 const clearScreenshot = () => {
   screenshotFileName.value = ''
@@ -549,7 +537,6 @@ onUnmounted(() => {
     window.turnstile.remove(turnstileWidgetId)
     turnstileWidgetId = null
   }
-  document.title = t.value.defaultPageTitle
 })
 </script>
 

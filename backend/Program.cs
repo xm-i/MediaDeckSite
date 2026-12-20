@@ -61,8 +61,32 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 var app = builder.Build();
 
 app.UseForwardedHeaders();
+
+// プリレンダリング済みのページ（/docs/tools → wwwroot/docs/tools/index.html）を末尾スラッシュなしで返す
+app.Use(async (context, next) =>
+{
+    var path = context.Request.Path.Value;
+    if ((HttpMethods.IsGet(context.Request.Method) || HttpMethods.IsHead(context.Request.Method))
+        && path is { Length: > 1 }
+        && !path.EndsWith('/')
+        && !Path.HasExtension(path)
+        && !path.StartsWith("/api/", StringComparison.OrdinalIgnoreCase))
+    {
+        var candidate = app.Environment.WebRootFileProvider.GetFileInfo($"{path}/index.html");
+        if (candidate.Exists)
+        {
+            context.Request.Path = $"{path}/index.html";
+        }
+    }
+
+    await next();
+});
+
 app.UseDefaultFiles();
 app.UseStaticFiles();
+
+// 静的ファイルの書き換えより後でルーティングする（先にフォールバックのエンドポイントが選ばれると静的ファイルが返らない）
+app.UseRouting();
 app.UseRateLimiter();
 
 app.MapControllers();

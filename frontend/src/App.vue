@@ -1,14 +1,24 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { useHead } from '@unhead/vue'
 import { useLocale } from '@/i18n'
+import {
+  OG_IMAGE_PATH,
+  SITE_NAME,
+  SITE_URL,
+  canonicalUrl,
+  documentTitle,
+  findPageMeta,
+  notFoundMeta,
+} from '@/seo'
 import './index.css'
 import logoImage from './images/Square150x150Logo.scale-200.png'
 
 const LICENSE_URL = 'https://github.com/xm-i/MediaDeck/blob/develop/LICENSE'
 
 const route = useRoute()
-const { locale, setLocale } = useLocale()
+const { locale, setLocale, applyPreferredLocale } = useLocale()
 const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
 
@@ -54,6 +64,32 @@ const t = computed(() =>
       },
 )
 
+// ページごとの <title>・description・canonical・OGP（ビルド時の静的 HTML にも書き出される）
+const pageMeta = computed(() => findPageMeta(route.path) ?? notFoundMeta)
+const pageTitle = computed(() => documentTitle(pageMeta.value, locale.value, route.path))
+const pageDescription = computed(() => pageMeta.value.description[locale.value])
+const pageUrl = computed(() => canonicalUrl(route.path))
+
+useHead({
+  htmlAttrs: { lang: locale },
+  title: pageTitle,
+  meta: computed(() => [
+    { name: 'description', content: pageDescription.value },
+    ...(pageMeta.value.noindex ? [{ name: 'robots', content: 'noindex' }] : []),
+    { property: 'og:type', content: 'website' },
+    { property: 'og:site_name', content: SITE_NAME },
+    { property: 'og:title', content: pageTitle.value },
+    { property: 'og:description', content: pageDescription.value },
+    { property: 'og:url', content: pageUrl.value },
+    { property: 'og:image', content: `${SITE_URL}${OG_IMAGE_PATH}` },
+    { property: 'og:image:width', content: '1200' },
+    { property: 'og:image:height', content: '630' },
+    { property: 'og:locale', content: locale.value === 'ja' ? 'ja_JP' : 'en_US' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+  ]),
+  link: computed(() => (pageMeta.value.noindex ? [] : [{ rel: 'canonical', href: pageUrl.value }])),
+})
+
 const handleScroll = () => {
   isScrolled.value = window.scrollY > 16
 }
@@ -72,6 +108,7 @@ watch(
 )
 
 onMounted(() => {
+  applyPreferredLocale()
   window.addEventListener('scroll', handleScroll, { passive: true })
   window.addEventListener('keydown', handleKeydown)
 })

@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useLocale } from '@/i18n'
+import { docPages, docPath } from '@/docs/pages'
 
 interface NavItem {
   path: string
@@ -37,29 +38,10 @@ const t = computed(() =>
 )
 
 const navItems = computed<NavItem[]>(() =>
-  locale.value === 'ja'
-    ? [
-        { path: '/docs/getting-started', title: '1. はじめに' },
-        { path: '/docs/basic-operations', title: '2. 基本操作' },
-        { path: '/docs/repository', title: '3. リポジトリ管理' },
-        { path: '/docs/search-filter', title: '4. 検索・フィルタリング' },
-        { path: '/docs/tags', title: '5. タグ管理' },
-        { path: '/docs/metadata', title: '6. 詳細情報・メタデータ' },
-        { path: '/docs/tools', title: '7. ツール' },
-        { path: '/docs/settings', title: '8. 設定' },
-        { path: '/docs/map', title: '9. マップビュー' },
-      ]
-    : [
-        { path: '/docs/getting-started', title: '1. Getting Started' },
-        { path: '/docs/basic-operations', title: '2. Basic Operations' },
-        { path: '/docs/repository', title: '3. Repository Management' },
-        { path: '/docs/search-filter', title: '4. Search & Filtering' },
-        { path: '/docs/tags', title: '5. Tag Management' },
-        { path: '/docs/metadata', title: '6. Details & Metadata' },
-        { path: '/docs/tools', title: '7. Tools' },
-        { path: '/docs/settings', title: '8. Settings' },
-        { path: '/docs/map', title: '9. Map View' },
-      ],
+  docPages.map((page, index) => ({
+    path: docPath(page),
+    title: `${index + 1}. ${page.title[locale.value]}`,
+  })),
 )
 
 const currentIndex = computed(() => navItems.value.findIndex((item) => item.path === route.path))

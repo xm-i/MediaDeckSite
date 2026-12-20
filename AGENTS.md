@@ -68,11 +68,13 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
 - `MediaDeckSite.sln` — .NET ソリューションファイル
 - `frontend/` — Vue 3 + Vite フロントエンド
   - `frontend/index.html` — エントリー HTML（`lang="ja"`、`color-scheme: light dark`、Windows 以外向けに Google Fonts `Noto Sans JP` を読み込み）
-  - `frontend/vite.config.ts` — Vite 設定（`/api` を `http://localhost:5000` へプロキシ）
-  - `frontend/src/main.ts` — アプリ初期化とルーター登録
+  - `frontend/vite.config.ts` — Vite 設定（`/api` を `http://localhost:5000` へプロキシ、vite-ssg の `ssgOptions`、`sitemap.xml` の書き出し）
+  - `frontend/src/main.ts` — `ViteSSG` によるアプリ初期化。`npm run build` で全ルートを `dist/<パス>/index.html` に静的 HTML として書き出し、ブラウザではハイドレートする
+  - `frontend/src/seo.ts` — ページごとの `<title>`・description・canonical・OGP の定義（`App.vue` の `useHead` で反映）。新しいページを作ったらここにも追加する
+  - `frontend/src/docs/pages.ts` — ドキュメントのページ一覧（スラッグ・コンポーネント・タイトル・説明）。ルーター・目次・メタ情報はここから作る
   - `frontend/src/App.vue` — 共通レイアウト（固定ナビゲーションバー、768px 未満のモバイルメニュー、フッター、`<router-view />`）
   - `frontend/src/index.css` — デザイントークン（Fluent 準拠。OS のライト／ダークに `light-dark()` で追従、Windows 既定アクセント `#005fb8` / `#60cdff`、角丸 4/8px、4px グリッドの余白、文字サイズ）とボタン等の共通クラス。色は各コンポーネントに直接書かずトークンを使う
-  - `frontend/src/router/index.ts` — `/`（`HomeView`）および `/docs/*`（遅延読み込み）のルート定義
+  - `frontend/src/router/index.ts` — ルート定義（`routes` と `scrollBehavior` を export。`/docs/*` は `docs/pages.ts` から生成）
   - `frontend/src/views/HomeView.vue` — ランディングページ（ヒーロー＋アプリ画面、主な機能、マップと表示モード、対応ファイル、動作環境）。文言は `messages`（ja / en）にまとめている
   - `frontend/src/views/DocsView.vue` — ドキュメント共通レイアウト（サイドバー、768px 未満のモバイルドロワー、`.docs-content` 向けグローバルスタイル）
   - `frontend/src/views/docs/*.vue` — ドキュメント各ページ（9 ページ構成）
@@ -98,11 +100,15 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
    - UI の新規構築・CSS 調整・レスポンシブ改善・デザインレビューを行う場合は、ワークスペーススキル `.agents/skills/anti-slop-design/SKILL.md`（`anti-slop-design`）を読み込み、記載された設計原則・アクセシビリティ基準・品質ゲートに沿って作業する。
 4. **ドキュメントページの追加・更新**
    - `frontend/src/views/docs/*.vue` は `<template>` 中心のシンプルな HTML（`h1`, `h2`, `h3`, `p`, `ul`, `table`, `code`）で記述し、スタイルは `frontend/src/views/DocsView.vue` の `.docs-content` ルールに合わせる。
-   - ページを追加・削除・パス変更する場合は、**`frontend/src/router/index.ts` の `children`** と **`frontend/src/views/DocsView.vue` の `navItems`** を必ず両方同時に更新する。
+   - ページを追加・削除・パス変更する場合は **`frontend/src/docs/pages.ts`** だけを更新する（ルーター・目次・メタ情報・sitemap はここから作られる）。
    - MediaDeck 本体の仕様・機能に関する記述は `mediadeck_docs_info.md` と整合性を取り、確認できない機能や仕様を推測で追加しない。
 5. **配列・インデックスアクセス**
    - `noUncheckedIndexedAccess` が有効なため、配列や Record へのインデックスアクセス時は `undefined` の可能性を考慮して型安全に扱う。
-6. **生成物の扱い**
+6. **プリレンダリング（SSR 相当）での注意**
+   - コンポーネントの `setup` 直下やテンプレートで `window`・`document`・`localStorage` を触らない（ビルド時の Node 上で実行される）。ブラウザ専用の処理は `onMounted` 内に書く。
+   - 表示言語はビルド時は日本語で描画し、ハイドレート後に `applyPreferredLocale()` で利用者の言語へ切り替える。
+   - `document.title` を直接書き換えず、`seo.ts` にページのメタ情報を追加する。
+7. **生成物の扱い**
    - `frontend/dist/`、`*.tsbuildinfo`、`bin/`、`obj/`、`publish/` などのビルド生成物・キャッシュは `.gitignore` 対象のためコミットしない。
 
 ## Git・デプロイ運用
