@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
 import { useLocale } from '@/i18n'
@@ -24,6 +24,7 @@ const isMobileMenuOpen = ref(false)
 const t = computed(() =>
   locale.value === 'ja'
     ? {
+        skipToContent: '本文へスキップ',
         mainNavLabel: 'メインナビゲーション',
         mobileNavLabel: 'モバイルナビゲーション',
         footerNavLabel: 'フッターナビゲーション',
@@ -46,6 +47,7 @@ const t = computed(() =>
         licenseSuffix: ' で公開しているフリーソフトウェアです。',
       }
     : {
+        skipToContent: 'Skip to main content',
         mainNavLabel: 'Main navigation',
         mobileNavLabel: 'Mobile navigation',
         footerNavLabel: 'Footer navigation',
@@ -112,6 +114,33 @@ watch(
   },
 )
 
+/** 本文（ページの h1、なければ main）にフォーカスを移す。スクリーンリーダーに新しいページを伝える */
+const focusMain = (preventScroll = true) => {
+  const main = document.getElementById('main')
+  const target = main?.querySelector<HTMLElement>('h1') ?? main
+  if (!target) return
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+  target.focus({ preventScroll })
+}
+
+// クライアント側でのページ遷移（パスが変わったとき）だけ本文へフォーカスを移す。同じページ内のアンカー移動では移さない
+watch(
+  () => route.path,
+  async () => {
+    await nextTick()
+    // /#features のようにアンカー付きで別ページから来たときは、その見出しにフォーカスする
+    const anchor = route.hash
+      ? document.getElementById(decodeURIComponent(route.hash.slice(1)))
+      : null
+    if (anchor) {
+      if (!anchor.hasAttribute('tabindex')) anchor.setAttribute('tabindex', '-1')
+      anchor.focus({ preventScroll: true })
+      return
+    }
+    focusMain()
+  },
+)
+
 onMounted(() => {
   applyPreferredLocale()
   window.addEventListener('scroll', handleScroll, { passive: true })
@@ -126,10 +155,11 @@ onUnmounted(() => {
 
 <template>
   <div class="app-wrapper">
+    <a class="skip-link" href="#main" @click.prevent="focusMain(false)">{{ t.skipToContent }}</a>
     <header :class="['site-header', { 'site-header-scrolled': isScrolled || isMobileMenuOpen }]">
       <div class="nav-content container">
         <router-link to="/" class="logo" @click="isMobileMenuOpen = false">
-          <img :src="logoImage" alt="MediaDeck Logo" class="logo-img" width="24" height="24" />
+          <img :src="logoImage" alt="" class="logo-img" width="24" height="24" />
           <span class="logo-text">MediaDeck</span>
         </router-link>
 
@@ -139,6 +169,7 @@ onUnmounted(() => {
           <router-link
             to="/docs"
             :class="['nav-link', { 'is-active': route.path.startsWith('/docs') }]"
+            :aria-current="route.path.startsWith('/docs') ? 'page' : undefined"
           >
             {{ t.docs }}
           </router-link>
@@ -170,6 +201,8 @@ onUnmounted(() => {
             <button
               type="button"
               :class="['lang-btn', { 'is-active': locale === 'ja' }]"
+              lang="ja"
+              aria-label="日本語"
               :aria-pressed="locale === 'ja'"
               @click="setLocale('ja')"
             >
@@ -178,6 +211,8 @@ onUnmounted(() => {
             <button
               type="button"
               :class="['lang-btn', { 'is-active': locale === 'en' }]"
+              lang="en"
+              aria-label="English"
               :aria-pressed="locale === 'en'"
               @click="setLocale('en')"
             >
@@ -254,6 +289,7 @@ onUnmounted(() => {
             <router-link
               to="/docs"
               :class="['mobile-nav-link', { 'is-active': route.path.startsWith('/docs') }]"
+              :aria-current="route.path.startsWith('/docs') ? 'page' : undefined"
               @click="isMobileMenuOpen = false"
             >
               {{ t.docs }}
@@ -280,6 +316,8 @@ onUnmounted(() => {
                 <button
                   type="button"
                   :class="['mobile-lang-btn', { 'is-active': locale === 'ja' }]"
+                  lang="ja"
+                  aria-label="日本語"
                   :aria-pressed="locale === 'ja'"
                   @click="setLocale('ja')"
                 >
@@ -288,6 +326,8 @@ onUnmounted(() => {
                 <button
                   type="button"
                   :class="['mobile-lang-btn', { 'is-active': locale === 'en' }]"
+                  lang="en"
+                  aria-label="English"
                   :aria-pressed="locale === 'en'"
                   @click="setLocale('en')"
                 >
@@ -363,6 +403,24 @@ onUnmounted(() => {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1100;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: var(--shadow-flyout);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
 }
 
 .site-header {

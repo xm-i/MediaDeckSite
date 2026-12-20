@@ -169,7 +169,7 @@ onUnmounted(() => {
     </transition>
 
     <!-- Main Content Area -->
-    <main class="docs-main">
+    <main id="main" class="docs-main">
       <div class="docs-article-column">
         <nav class="docs-breadcrumb" :aria-label="t.breadcrumbAriaLabel">
           <router-link to="/docs" class="breadcrumb-root">Docs</router-link>

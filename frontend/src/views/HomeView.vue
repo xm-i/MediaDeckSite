@@ -234,7 +234,7 @@ const t = computed(() => messages[locale.value])
 </script>
 
 <template>
-  <main class="home">
+  <main id="main" class="home">
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title" class="hero-title">{{ t.heroTitle }}</h1>

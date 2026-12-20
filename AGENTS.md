@@ -112,7 +112,11 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
    - コンポーネントの `setup` 直下やテンプレートで `window`・`document`・`localStorage` を触らない（ビルド時の Node 上で実行される）。ブラウザ専用の処理は `onMounted` 内に書く。
    - 表示言語はビルド時は日本語で描画し、ハイドレート後に `applyPreferredLocale()` で利用者の言語へ切り替える。
    - `document.title` を直接書き換えず、`seo.ts` にページのメタ情報を追加する。
-7. **生成物の扱い**
+7. **アクセシビリティ**
+   - 各ページの本文は `<main id="main">` で囲み、ページ内の `h1` は 1 つにする（スキップリンクとページ遷移時のフォーカス移動がこれを使う）。
+   - 画像には内容を表す `alt` を付け、隣に同じ文字がある装飾画像は `alt=""` にする。アイコンだけのボタンには `aria-label` を付ける。
+   - 変更後は axe-core（WCAG 2.1 AA）でライト／ダーク両方の違反が 0 件であることを確認する。
+8. **生成物の扱い**
    - `frontend/dist/`、`*.tsbuildinfo`、`bin/`、`obj/`、`publish/` などのビルド生成物・キャッシュは `.gitignore` 対象のためコミットしない。
 
 ## Git・デプロイ運用

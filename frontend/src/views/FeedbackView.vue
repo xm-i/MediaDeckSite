@@ -543,7 +543,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <main class="feedback-page">
+  <main id="main" class="feedback-page">
     <div class="container feedback-container">
       <header class="feedback-header">
         <h1 class="feedback-title">{{ t.heading }}</h1>
@@ -794,6 +794,8 @@ onUnmounted(() => {
             ref="fileInputRef"
             type="file"
             class="sr-only"
+            tabindex="-1"
+            :aria-label="t.screenshotLabel"
             accept="image/png,image/jpeg,image/gif,image/webp,image/bmp"
             :disabled="isSubmitting"
             @change="handleFileChange"

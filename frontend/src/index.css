@@ -151,6 +151,11 @@ kbd {
   font-family: var(--font-mono);
 }
 
+/* ページ遷移時にプログラムからフォーカスする見出しなどは、マウス操作ではリングを出さない */
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
 :focus-visible {
   outline: 2px solid var(--text-primary);
   outline-offset: 2px;
