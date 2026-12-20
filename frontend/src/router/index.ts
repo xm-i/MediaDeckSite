@@ -25,6 +25,11 @@ const router = createRouter({
         { path: 'settings', component: () => import('../views/docs/Settings.vue') },
         { path: 'map', component: () => import('../views/docs/Map.vue') },
       ]
+    },
+    {
+      path: '/feedback',
+      name: 'feedback',
+      component: () => import('../views/FeedbackView.vue')
     }
   ],
   scrollBehavior(to, from, savedPosition) {

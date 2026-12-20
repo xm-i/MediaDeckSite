@@ -25,6 +25,12 @@ builder.Services.AddHttpClient<ISlackNotifier, SlackNotifier>(client =>
     client.Timeout = TimeSpan.FromSeconds(15);
 });
 
+builder.Services.Configure<TurnstileOptions>(builder.Configuration.GetSection(TurnstileOptions.SectionName));
+builder.Services.AddHttpClient<ITurnstileVerifier, TurnstileVerifier>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(10);
+});
+
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;

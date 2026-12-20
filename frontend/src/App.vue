@@ -20,6 +20,7 @@ const t = computed(() =>
         formats: '対応形式',
         docs: 'ドキュメント',
         docsFooter: 'ドキュメント',
+        feedback: 'フィードバック',
         download: 'ダウンロード',
         releases: 'リリース',
         xmiFooter: 'xmi (他のプロダクト)',
@@ -36,6 +37,7 @@ const t = computed(() =>
         formats: 'Formats',
         docs: 'Docs',
         docsFooter: 'Documentation',
+        feedback: 'Feedback',
         download: 'Download',
         releases: 'Releases',
         xmiFooter: 'xmi (More Products)',
@@ -93,6 +95,12 @@ onUnmounted(() => {
             :class="['nav-link', { 'is-active': route.path.startsWith('/docs') }]"
           >
             {{ t.docs }}
+          </router-link>
+          <router-link
+            to="/feedback"
+            :class="['nav-link', { 'is-active': route.path === '/feedback' }]"
+          >
+            {{ t.feedback }}
           </router-link>
           <a href="https://www.xm-i.net/" target="_blank" rel="noopener noreferrer" class="nav-link">
             xmi
@@ -217,6 +225,13 @@ onUnmounted(() => {
             >
               {{ t.docs }}
             </router-link>
+            <router-link
+              to="/feedback"
+              :class="['mobile-nav-link', { 'is-active': route.path === '/feedback' }]"
+              @click="isMobileMenuOpen = false"
+            >
+              {{ t.feedback }}
+            </router-link>
             <a
               href="https://www.xm-i.net/"
               target="_blank"
@@ -289,6 +304,7 @@ onUnmounted(() => {
         <div class="footer-meta">
           <nav class="footer-links" :aria-label="t.footerNavLabel">
             <router-link to="/docs">{{ t.docsFooter }}</router-link>
+            <router-link to="/feedback">{{ t.feedback }}</router-link>
             <a href="https://github.com/xm-i/MediaDeck" target="_blank" rel="noopener noreferrer">
               GitHub
             </a>
@@ -685,7 +701,7 @@ onUnmounted(() => {
   font-size: 0.8125rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .nav-links {
     gap: 4px;
   }

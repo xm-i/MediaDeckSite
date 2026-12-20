@@ -53,6 +53,8 @@ jobs:
           DB_CONNECTION: ${{ secrets.DB_CONNECTION }}
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
           SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+          TURNSTILE_SITE_KEY: ${{ secrets.TURNSTILE_SITE_KEY }}
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
         run: |
           set -euo pipefail
           for v in DB_CONNECTION SLACK_BOT_TOKEN SLACK_CHANNEL_ID; do
@@ -65,6 +67,8 @@ jobs:
             --arg db "$DB_CONNECTION" \
             --arg slack_token "$SLACK_BOT_TOKEN" \
             --arg slack_channel "$SLACK_CHANNEL_ID" \
+            --arg turnstile_site_key "${TURNSTILE_SITE_KEY:-}" \
+            --arg turnstile_secret_key "${TURNSTILE_SECRET_KEY:-}" \
             '{
               Logging: {
                 LogLevel: {
@@ -79,6 +83,10 @@ jobs:
               Slack: {
                 BotToken: $slack_token,
                 ChannelId: $slack_channel
+              },
+              Turnstile: {
+                SiteKey: $turnstile_site_key,
+                SecretKey: $turnstile_secret_key
               }
             }' > publish/appsettings.json
 

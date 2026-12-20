@@ -20,6 +20,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .HasColumnName("id")
                 .ValueGeneratedOnAdd();
 
+            entity.Property(e => e.Source)
+                .HasColumnName("source")
+                .HasMaxLength(16)
+                .HasDefaultValue("app")
+                .IsRequired();
+
             entity.Property(e => e.Category)
                 .HasColumnName("category")
                 .HasMaxLength(32)
@@ -41,6 +47,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
             entity.Property(e => e.EnvironmentInfo)
                 .HasColumnName("environment_info")
+                .HasColumnType("text");
+
+            entity.Property(e => e.StatisticsInfo)
+                .HasColumnName("statistics_info")
                 .HasColumnType("text");
 
             entity.Property(e => e.LogContent)
@@ -78,6 +88,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 
             entity.HasIndex(e => e.Category)
                 .HasDatabaseName("ix_feedbacks_category");
+
+            entity.HasIndex(e => e.Source)
+                .HasDatabaseName("ix_feedbacks_source");
         });
     }
 }

@@ -21,6 +21,7 @@ public class SlackNotifier(
     private const string CompleteUploadEndpoint = "https://slack.com/api/files.completeUploadExternal";
     private const int MaxMrkdwnDescriptionLength = 2500;
     private const int MaxMrkdwnEnvironmentLength = 1500;
+    private const int MaxMrkdwnStatisticsLength = 1500;
     private static readonly TimeSpan JstOffset = TimeSpan.FromHours(9);
 
     public async Task NotifyFeedbackAsync(FeedbackEntity feedback, CancellationToken cancellationToken = default)
@@ -81,6 +82,10 @@ public class SlackNotifier(
 
         var submittedJst = feedback.SubmittedAt.ToOffset(JstOffset).ToString("yyyy-MM-dd HH:mm:ss 'JST'", CultureInfo.InvariantCulture);
         var contactText = string.IsNullOrWhiteSpace(feedback.Contact) ? "未入力" : EscapeMrkdwn(feedback.Contact);
+        var sourceLabel = feedback.Source == "web"
+            ? ":globe_with_meridians: Web サイト (web)"
+            : ":desktop_computer: アプリ (app)";
+        var attachmentSummary = BuildAttachmentSummary(feedback);
 
         var blocks = new List<object>
         {
@@ -100,9 +105,11 @@ public class SlackNotifier(
                 fields = new object[]
                 {
                     new { type = "mrkdwn", text = $"*種別:*\n{categoryLabel}" },
+                    new { type = "mrkdwn", text = $"*送信元:*\n{sourceLabel}" },
                     new { type = "mrkdwn", text = $"*送信日時:*\n{submittedJst}" },
                     new { type = "mrkdwn", text = $"*連絡先:*\n{contactText}" },
                     new { type = "mrkdwn", text = $"*DB ID:*\n`#{feedback.Id}`" },
+                    new { type = "mrkdwn", text = $"*添付:*\n{attachmentSummary}" },
                 },
             },
             new
@@ -116,24 +123,13 @@ public class SlackNotifier(
             },
         };
 
-        if (!string.IsNullOrWhiteSpace(feedback.EnvironmentInfo))
-        {
-            var env = feedback.EnvironmentInfo.Trim().Replace("```", "'''", StringComparison.Ordinal);
-            if (env.Length > MaxMrkdwnEnvironmentLength)
-            {
-                env = $"{env[..MaxMrkdwnEnvironmentLength]}\n...";
-            }
-
-            blocks.Add(new
-            {
-                type = "section",
-                text = new
-                {
-                    type = "mrkdwn",
-                    text = $"*実行環境:*\n```{EscapeMrkdwn(env)}```",
-                },
-            });
-        }
+        AddCodeBlockSection(blocks, "実行環境", feedback.EnvironmentInfo, MaxMrkdwnEnvironmentLength, null);
+        AddCodeBlockSection(
+            blocks,
+            "ライブラリ統計",
+            feedback.StatisticsInfo,
+            MaxMrkdwnStatisticsLength,
+            "...（全文はスレッドの statistics.txt を参照）");
 
         var payload = new
         {
@@ -180,7 +176,75 @@ public class SlackNotifier(
                 Encoding.UTF8.GetBytes(feedback.Description)));
         }
 
+        if (!string.IsNullOrWhiteSpace(feedback.StatisticsInfo))
+        {
+            var trimmedStatistics = feedback.StatisticsInfo.Trim();
+            if (trimmedStatistics.Length > MaxMrkdwnStatisticsLength)
+            {
+                list.Add(new SlackAttachment(
+                    $"feedback-{feedback.Id}-statistics.txt",
+                    "ライブラリ統計全文",
+                    Encoding.UTF8.GetBytes(trimmedStatistics)));
+            }
+        }
+
         return list;
+    }
+
+    private static string BuildAttachmentSummary(FeedbackEntity feedback)
+    {
+        var items = new List<string>();
+        if (!string.IsNullOrWhiteSpace(feedback.StatisticsInfo))
+        {
+            items.Add("統計");
+        }
+        if (!string.IsNullOrWhiteSpace(feedback.EnvironmentInfo))
+        {
+            items.Add("環境情報");
+        }
+        if (feedback.ScreenshotData is { Length: > 0 })
+        {
+            items.Add("スクリーンショット");
+        }
+        if (!string.IsNullOrWhiteSpace(feedback.LogContent))
+        {
+            items.Add("ログ");
+        }
+
+        return items.Count > 0 ? string.Join(" / ", items) : "なし";
+    }
+
+    private static void AddCodeBlockSection(
+        List<object> blocks,
+        string title,
+        string? content,
+        int maxLength,
+        string? truncatedNote)
+    {
+        if (string.IsNullOrWhiteSpace(content))
+        {
+            return;
+        }
+
+        var trimmed = content.Trim();
+        var isTruncated = trimmed.Length > maxLength;
+        var displayed = (isTruncated ? trimmed[..maxLength] : trimmed)
+            .Replace("```", "'''", StringComparison.Ordinal);
+        if (isTruncated)
+        {
+            var suffix = string.IsNullOrWhiteSpace(truncatedNote) ? "..." : truncatedNote;
+            displayed = $"{displayed}\n{suffix}";
+        }
+
+        blocks.Add(new
+        {
+            type = "section",
+            text = new
+            {
+                type = "mrkdwn",
+                text = $"*{title}:*\n```{EscapeMrkdwn(displayed)}```",
+            },
+        });
     }
 
     private async Task<string> UploadSingleFileAsync(
