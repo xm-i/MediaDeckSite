@@ -5,6 +5,8 @@ import { useLocale } from '@/i18n'
 import './index.css'
 import logoImage from './images/Square150x150Logo.scale-200.png'
 
+const LICENSE_URL = 'https://github.com/xm-i/MediaDeck/blob/develop/LICENSE'
+
 const route = useRoute()
 const { locale, setLocale } = useLocale()
 const isScrolled = ref(false)
@@ -28,6 +30,8 @@ const t = computed(() =>
         switchLanguageLabel: '表示言語の切り替え',
         languageLabel: '表示言語',
         footerDesc: 'Windows 10 / 11 向けの高機能メディア管理アプリケーション',
+        licensePrefix: 'MediaDeck は ',
+        licenseSuffix: ' で公開しているフリーソフトウェアです。',
       }
     : {
         mainNavLabel: 'Main navigation',
@@ -45,6 +49,8 @@ const t = computed(() =>
         switchLanguageLabel: 'Switch language',
         languageLabel: 'Language',
         footerDesc: 'Advanced media management application for Windows 10 / 11',
+        licensePrefix: 'MediaDeck is free software released under the ',
+        licenseSuffix: '.',
       },
 )
 
@@ -319,8 +325,9 @@ onUnmounted(() => {
             </a>
           </nav>
           <p class="copyright">
-            Released under the MIT License. &copy; {{ new Date().getFullYear() }} MediaDeck
-            Contributors.
+            {{ t.licensePrefix
+            }}<a :href="LICENSE_URL" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a
+            >{{ t.licenseSuffix }}
           </p>
         </div>
       </div>
@@ -691,6 +698,16 @@ onUnmounted(() => {
 }
 
 .footer-links a:hover {
+  color: var(--text-primary);
+}
+
+.copyright a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.copyright a:hover {
   color: var(--text-primary);
 }
 

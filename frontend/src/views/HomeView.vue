@@ -55,7 +55,7 @@ const messages: Record<Locale, HomeMessages> = {
     heroTitle: '数万件の写真と動画を、タグと条件ですぐに探せる。',
     heroLead:
       'MediaDeck は Windows 用のメディア管理アプリです。画像・RAW・動画・PDF・アーカイブをひとつのライブラリで扱い、読み込み中も操作を止めずに一覧・検索・タグ付けができます。',
-    heroMeta: 'Windows 10 (1809) 以降・無料・オープンソース (MIT License)',
+    heroMeta: 'Windows 10 (1809) 以降・無料・オープンソース (GNU GPL v3.0)',
     download: 'ダウンロード',
     readDocs: 'ドキュメントを読む',
     mainImageAlt:
@@ -136,14 +136,14 @@ const messages: Record<Locale, HomeMessages> = {
     specs: [
       { label: '対応 OS', value: 'Windows 10 (1809) 以降 / Windows 11' },
       { label: '表示言語', value: '日本語 / 英語（アプリ内で切り替え、または OS に追従）' },
-      { label: 'ライセンス', value: '無料・オープンソース (MIT License)' },
+      { label: 'ライセンス', value: '無料・オープンソース (GNU GPL v3.0)' },
     ],
   },
   en: {
     heroTitle: 'Find any photo or video in a library of tens of thousands.',
     heroLead:
       'MediaDeck is a media manager for Windows. Keep images, RAW photos, videos, PDFs, and archives in one library, and browse, search, and tag without waiting for loading to finish.',
-    heroMeta: 'Windows 10 (1809) or later · Free · Open source (MIT License)',
+    heroMeta: 'Windows 10 (1809) or later · Free · Open source (GNU GPL v3.0)',
     download: 'Download',
     readDocs: 'Read the docs',
     mainImageAlt:
@@ -227,7 +227,7 @@ const messages: Record<Locale, HomeMessages> = {
     specs: [
       { label: 'OS', value: 'Windows 10 (1809) or later / Windows 11' },
       { label: 'Languages', value: 'Japanese / English (switch in the app, or follow the OS)' },
-      { label: 'License', value: 'Free and open source (MIT License)' },
+      { label: 'License', value: 'Free and open source (GNU GPL v3.0)' },
     ],
   },
 }

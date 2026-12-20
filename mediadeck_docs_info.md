@@ -9,7 +9,7 @@
 | 対応OS | Windows 10 (1809) 以降 |
 | ランタイム | .NET 11 |
 | UIフレームワーク | WinUI 3 (Windows App SDK) |
-| ライセンス | MIT |
+| ライセンス | GNU GPL v3.0（GPL-3.0-only）。v1.2.0 までは MIT で公開しており、それらの版は MIT のまま |
 | 言語対応 | 日本語 / 英語（アプリ内で切り替え可能、システム既定にも追従） |
 | リポジトリ | `https://github.com/xm-i/MediaDeck` |
 
