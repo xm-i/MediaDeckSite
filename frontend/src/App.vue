@@ -78,8 +78,6 @@ onUnmounted(() => {
 
 <template>
   <div class="app-wrapper">
-    <div class="grid-bg" aria-hidden="true"></div>
-
     <header :class="['site-header', { 'site-header-scrolled': isScrolled || isMobileMenuOpen }]">
       <div class="nav-content container">
         <router-link to="/" class="logo" @click="isMobileMenuOpen = false">
@@ -341,19 +339,18 @@ onUnmounted(() => {
   top: 0;
   left: 0;
   right: 0;
-  height: 60px;
+  height: var(--header-height);
   z-index: 1000;
-  background-color: rgba(9, 10, 13, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background-color: var(--bg-header);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-subtle);
   transition:
-    background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
-    border-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out);
 }
 
 .site-header-scrolled {
-  background-color: var(--bg-glass);
   border-bottom-color: var(--border-hover);
 }
 
@@ -369,9 +366,9 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-body);
   color: var(--text-primary);
   text-decoration: none;
   border-radius: var(--radius-xs);
@@ -400,18 +397,18 @@ onUnmounted(() => {
   border-radius: var(--radius-sm);
   white-space: nowrap;
   transition:
-    color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+    color 140ms var(--ease-out),
+    background-color 140ms var(--ease-out);
 }
 
 .nav-link:hover {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: var(--fill-hover);
 }
 
 .nav-link.is-active {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: var(--fill-pressed);
 }
 
 .nav-divider {
@@ -447,7 +444,6 @@ onUnmounted(() => {
   font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
   color: var(--text-secondary);
   background: transparent;
   border: 1px solid transparent;
@@ -455,15 +451,15 @@ onUnmounted(() => {
   cursor: pointer;
   user-select: none;
   transition:
-    color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 80ms cubic-bezier(0.23, 1, 0.32, 1);
+    color 140ms var(--ease-out),
+    background-color 140ms var(--ease-out),
+    border-color 140ms var(--ease-out),
+    transform 80ms var(--ease-out);
 }
 
 .lang-btn:hover {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--fill-hover);
 }
 
 .lang-btn:focus-visible {
@@ -476,7 +472,7 @@ onUnmounted(() => {
 }
 
 .lang-btn.is-active {
-  color: var(--accent-primary);
+  color: var(--accent-text);
   background-color: var(--accent-subtle);
   border-color: var(--accent-border);
 }
@@ -493,12 +489,12 @@ onUnmounted(() => {
   color: var(--text-primary);
   cursor: pointer;
   transition:
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 80ms cubic-bezier(0.23, 1, 0.32, 1);
+    background-color 140ms var(--ease-out),
+    transform 80ms var(--ease-out);
 }
 
 .mobile-menu-btn:hover {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: var(--fill-pressed);
 }
 
 .mobile-menu-btn:active {
@@ -507,12 +503,12 @@ onUnmounted(() => {
 
 .mobile-menu-panel {
   position: fixed;
-  top: 60px;
+  top: var(--header-height);
   left: 0;
   right: 0;
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--shadow-flyout);
   transform-origin: top center;
 }
 
@@ -534,14 +530,14 @@ onUnmounted(() => {
   color: var(--text-secondary);
   border-radius: var(--radius-sm);
   transition:
-    color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+    color 140ms var(--ease-out),
+    background-color 140ms var(--ease-out);
 }
 
 .mobile-nav-link:hover,
 .mobile-nav-link.is-active {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--fill-hover);
 }
 
 .mobile-lang-row {
@@ -585,15 +581,15 @@ onUnmounted(() => {
   cursor: pointer;
   user-select: none;
   transition:
-    color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 80ms cubic-bezier(0.23, 1, 0.32, 1);
+    color 140ms var(--ease-out),
+    background-color 140ms var(--ease-out),
+    border-color 140ms var(--ease-out),
+    transform 80ms var(--ease-out);
 }
 
 .mobile-lang-btn:hover {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: var(--fill-hover);
 }
 
 .mobile-lang-btn:focus-visible {
@@ -606,7 +602,7 @@ onUnmounted(() => {
 }
 
 .mobile-lang-btn.is-active {
-  color: var(--accent-primary);
+  color: var(--accent-text);
   background-color: var(--accent-subtle);
   border-color: var(--accent-border);
   font-weight: 600;
@@ -624,8 +620,8 @@ onUnmounted(() => {
 .drawer-drop-enter-active,
 .drawer-drop-leave-active {
   transition:
-    opacity 180ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
 }
 
 .drawer-drop-enter-from,

@@ -367,7 +367,7 @@ const renderTurnstileWidget = async () => {
     turnstileError.value = ''
     turnstileWidgetId = window.turnstile.render(turnstileContainerRef.value, {
       sitekey: turnstileSiteKey.value,
-      theme: 'dark',
+      theme: 'auto',
       callback: (token: string) => {
         turnstileToken.value = token
         turnstileError.value = ''
@@ -977,7 +977,7 @@ onUnmounted(() => {
 }
 
 .app-tip-icon {
-  color: var(--accent-primary);
+  color: var(--accent-text);
   margin-top: 2px;
   flex-shrink: 0;
 }
@@ -1029,9 +1029,9 @@ onUnmounted(() => {
 }
 
 .alert-error {
-  color: #fecaca;
-  background-color: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: var(--danger-text);
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
 }
 
 .form-group {
@@ -1077,7 +1077,7 @@ onUnmounted(() => {
 }
 
 .label-required {
-  color: var(--accent-primary);
+  color: var(--accent-text);
   background-color: var(--accent-subtle);
   border: 1px solid var(--accent-border);
 }
@@ -1112,14 +1112,14 @@ onUnmounted(() => {
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition:
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 80ms cubic-bezier(0.23, 1, 0.32, 1);
+    background-color 140ms var(--ease-out),
+    border-color 140ms var(--ease-out),
+    transform 80ms var(--ease-out);
 }
 
 .category-card:hover {
   border-color: var(--border-hover);
-  background-color: #1c2029;
+  background-color: var(--fill-hover);
 }
 
 .category-card:active {
@@ -1127,7 +1127,7 @@ onUnmounted(() => {
 }
 
 .category-card:has(.category-radio:focus-visible) {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
 
@@ -1154,7 +1154,7 @@ onUnmounted(() => {
 }
 
 .category-card.is-selected .category-icon {
-  color: var(--accent-primary);
+  color: var(--accent-text);
 }
 
 .category-copy {
@@ -1188,8 +1188,8 @@ onUnmounted(() => {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   transition:
-    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+    border-color 140ms var(--ease-out),
+    background-color 140ms var(--ease-out);
 }
 
 .form-control::placeholder {
@@ -1201,9 +1201,9 @@ onUnmounted(() => {
 }
 
 .form-control:focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--accent-text);
   outline-offset: 0;
-  border-color: var(--accent-primary);
+  border-color: var(--accent-text);
 }
 
 .form-control:disabled {
@@ -1235,20 +1235,20 @@ onUnmounted(() => {
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition:
-    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+    border-color 140ms var(--ease-out),
+    background-color 140ms var(--ease-out),
+    color 140ms var(--ease-out);
 }
 
 .dropzone:hover:not(.is-disabled),
 .dropzone.is-dragging {
-  border-color: var(--accent-primary);
+  border-color: var(--accent-text);
   background-color: var(--accent-subtle);
   color: var(--text-primary);
 }
 
 .dropzone:focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
 
@@ -1304,7 +1304,7 @@ onUnmounted(() => {
 
 .inline-error {
   font-size: 0.8125rem;
-  color: #fca5a5;
+  color: var(--danger-text);
 }
 
 .turnstile-wrap {
@@ -1380,7 +1380,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent-primary);
+  color: var(--accent-text);
   background-color: var(--accent-subtle);
   border: 1px solid var(--accent-border);
 }

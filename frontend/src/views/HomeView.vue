@@ -1,1457 +1,613 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useLocale } from '@/i18n'
+import { useLocale, type Locale } from '@/i18n'
 import mainImage from '../images/main.png'
 import mapImage from '../images/map.png'
 
-const { locale } = useLocale()
+const RELEASES_URL = 'https://github.com/xm-i/MediaDeck/releases'
 
-interface HighlightItem {
-  label: string
-  detail: string
-}
-
-interface BentoItem {
+interface Feature {
   id: string
   title: string
-  description: string
-  icon: 'folder-tree' | 'layers' | 'refresh'
+  body: string
+  /** 本文中に等幅で示す入力例（任意） */
+  example?: string
 }
 
-interface ViewerMode {
-  name: string
-  key: string
-  summary: string
-}
-
-interface MediaTypeSpec {
-  name: string
-  formats: string[]
+interface MediaRow {
+  kind: string
+  formats: string
   note: string
-  icon: 'image' | 'video' | 'pdf' | 'archive'
 }
 
-interface SystemSpec {
+interface Spec {
   label: string
   value: string
 }
 
-const t = computed(() =>
-  locale.value === 'ja'
-    ? {
-        heroMetaTag: 'Windows 10 / 11 対応 ・ 無料 / オープンソース',
-        heroTitlePrefix: '数万件のメディアを、',
-        heroTitleSuffix: '瞬時に検索・整理する',
-        heroSubtitle:
-          '画像・RAW・動画・PDF・アーカイブを一元管理。数万ファイルのライブラリでも待たされることなく、タグ付け・条件検索・マップでの振り返りを軽快に行えます。',
-        downloadLatest: '最新リリースをダウンロード',
-        readDocs: 'ドキュメントを読む',
-        mainImageAlt: 'MediaDeck メインウィンドウの画面例（グリッド表示と検索バー、詳細ペイン）',
-        highlightsAriaLabel: '主な特徴',
-        featuresTitle: '高速検索と精緻なライブラリ管理',
-        featuresSubtitle:
-          'ペイン単位でリサイズ可能なマルチタブ構成と、大規模コレクションを前提とした検索・整理ワークフロー。',
-        tokenSearchTitle: 'トークン型検索 & prop. プロパティ比較',
-        tokenSearchDescBefore: '検索バーへの入力からタグ・フォルダ・アルバム・住所を即座にサジェスト。さらに',
-        tokenSearchDescAfter:
-          'プレフィックスで解像度・評価・ファイルサイズ・日時・メディア種別の比較条件をトークンとして組み合わせて絞り込めます。',
-        mockTagChip: 'Tag: 風景',
-        mockSuggestionHeader: 'プロパティ候補サジェスト',
-        tagMgmtTitle: 'タグカテゴリ・読み仮名(Ruby)・エイリアス管理',
-        tagMgmtDesc:
-          'タグごとにカテゴリ・読み仮名（Ruby）・自動変換ローマ字・別名（エイリアス）を登録でき、表記ゆれを吸収したタグ検索と詳細ペインからの素早い付与に対応します。',
-        mockTagCategory: 'カテゴリ: 場所・景観',
-        mockTagMainName: '風景',
-        mockTagReadingLabel: '読み仮名 / ローマ字',
-        mockTagAliasLabel: 'エイリアス',
-        mapSectionTitle: '4つのビューモードと地図ブラウジング',
-        mapSectionSubtitle:
-          '用途に応じた閲覧モードをワンクリックで切り替え。GPS情報を自動抽出し、撮影地ごとに写真をクラスタリング表示します。',
-        mapImageAlt: 'MediaDeck マップビュー（位置情報に基づく写真のピン表示とクラスタリング）',
-        mapCaption: 'マップ表示 — GPS座標によるピン留めとクラスター集計',
-        mediaSectionTitle: '画像も動画も、これひとつで管理',
-        mediaSectionSubtitle:
-          '写真やRAWデータから動画・PDF・圧縮書庫まで、普段使うファイルをひとつのライブラリで快適に扱えます。',
-        specsTitle: 'システム要件と導入ガイド',
-        specsSubtitle:
-          'Windows 環境ですぐに使い始められます。導入方法や操作手順はドキュメントをご確認ください。',
-      }
-    : {
-        heroMetaTag: 'For Windows 10 / 11 · Free & Open Source',
-        heroTitlePrefix: 'Search and Organize Tens of Thousands ',
-        heroTitleSuffix: 'of Media Files Instantly',
-        heroSubtitle:
-          'Manage images, RAW photos, videos, PDFs, and archives in one unified library. Tag, filter by complex properties, and browse on a map without waiting—even across tens of thousands of files.',
-        downloadLatest: 'Download Latest Release',
-        readDocs: 'Read Documentation',
-        mainImageAlt: 'MediaDeck main window showing grid view, search bar, and detail pane',
-        highlightsAriaLabel: 'Key highlights',
-        featuresTitle: 'High-Speed Search & Precision Library Management',
-        featuresSubtitle:
-          'Resizable multi-pane, multi-tab workspace engineered for searching and organizing large-scale media collections.',
-        tokenSearchTitle: 'Token Search & prop. Property Comparison',
-        tokenSearchDescBefore:
-          'Instantly suggests tags, folders, albums, and addresses as you type. Combine property comparisons for resolution, rating, file size, dates, and media type as tokens using the ',
-        tokenSearchDescAfter: ' prefix.',
-        mockTagChip: 'Tag: Landscape',
-        mockSuggestionHeader: 'Property Suggestions',
-        tagMgmtTitle: 'Tag Categories, Reading (Ruby) & Aliases',
-        tagMgmtDesc:
-          'Assign categories, phonetic readings (Ruby), auto-converted Romaji, and aliases to each tag for flexible lookup and rapid tagging directly from the detail pane.',
-        mockTagCategory: 'Category: Places & Scenery',
-        mockTagMainName: '風景 (Landscape)',
-        mockTagReadingLabel: 'Reading / Romaji',
-        mockTagAliasLabel: 'Aliases',
-        mapSectionTitle: 'Four View Modes & Map Browsing',
-        mapSectionSubtitle:
-          'Switch viewing modes in one click. Automatically extracts GPS coordinates and clusters photos by capture location.',
-        mapImageAlt: 'MediaDeck Map View showing photo pins and location clustering',
-        mapCaption: 'Map View — GPS pin plotting and zoom-aware clustering',
-        mediaSectionTitle: 'Manage Images, Videos, and More in One Place',
-        mediaSectionSubtitle:
-          'From photos and RAW camera files to videos, PDFs, and compressed archives—manage everyday files smoothly in one library.',
-        specsTitle: 'System Requirements & Getting Started',
-        specsSubtitle:
-          'Ready to run on Windows. Check the documentation for installation instructions and workflows.',
-      }
-)
+interface HomeMessages {
+  heroTitle: string
+  heroLead: string
+  heroMeta: string
+  download: string
+  readDocs: string
+  mainImageAlt: string
+  featuresTitle: string
+  featuresLead: string
+  features: Feature[]
+  mapTitle: string
+  mapLead: string
+  mapPoints: string[]
+  mapImageAlt: string
+  viewModesTitle: string
+  viewModes: Spec[]
+  mediaTitle: string
+  mediaLead: string
+  mediaHead: { kind: string; formats: string; note: string }
+  media: MediaRow[]
+  specsTitle: string
+  specsLead: string
+  specs: Spec[]
+}
 
-const coreHighlights = computed<HighlightItem[]>(() =>
-  locale.value === 'ja'
-    ? [
-        {
-          label: '大量ファイルでも待たない表示',
-          detail: '読み込み中も操作が止まらず、数万件のメディアをスムーズに一覧・プレビュー',
-        },
-        {
-          label: '瞬時に絞り込める高速検索',
-          detail: 'タグ・フォルダ・解像度・評価・撮影日などを組み合わせて即座にフィルタリング',
-        },
-        {
-          label: 'マルチタブ・マルチウィンドウ',
-          detail: 'ブラウザのように複数タブや別ウィンドウを開き、並行して整理作業が可能',
-        },
-      ]
-    : [
-        {
-          label: 'Instant Browsing at Scale',
-          detail:
-            'Stream tens of thousands of media files smoothly without blocking UI interactions while loading',
-        },
-        {
-          label: 'High-Speed Multi-Faceted Search',
-          detail: 'Filter immediately by combining tags, folders, resolution, rating, and capture date',
-        },
-        {
-          label: 'Multi-Tab & Multi-Window',
-          detail:
-            'Open multiple tabs or separate windows like a browser to organize collections in parallel',
-        },
-      ]
-)
+const messages: Record<Locale, HomeMessages> = {
+  ja: {
+    heroTitle: '数万件の写真と動画を、タグと条件ですぐに探せる。',
+    heroLead:
+      'MediaDeck は Windows 用のメディア管理アプリです。画像・RAW・動画・PDF・アーカイブをひとつのライブラリで扱い、読み込み中も操作を止めずに一覧・検索・タグ付けができます。',
+    heroMeta: 'Windows 10 (1809) 以降・無料・オープンソース (MIT License)',
+    download: 'ダウンロード',
+    readDocs: 'ドキュメントを読む',
+    mainImageAlt: 'MediaDeck のメイン画面。左にフォルダツリー、中央にサムネイル一覧、右に詳細ペイン。',
+    featuresTitle: '主な機能',
+    featuresLead: '大きなコレクションを前提にした検索と整理の機能です。',
+    features: [
+      {
+        id: 'search',
+        title: 'トークン型の検索',
+        body: '入力に合わせてタグ・フォルダ・アルバム・住所を候補表示します。prop. で始めると、解像度・評価・ファイルサイズ・日時・メディア種別の比較条件を組み合わせて絞り込めます。',
+        example: 'prop.Width >= 3840   prop.Rate >= 4',
+      },
+      {
+        id: 'tags',
+        title: 'タグのカテゴリ・読み仮名・別名',
+        body: 'タグごとにカテゴリ・読み仮名・自動変換のローマ字・別名（エイリアス）を登録できます。表記ゆれがあっても同じタグで検索でき、詳細ペインからすぐに付けられます。',
+      },
+      {
+        id: 'repository',
+        title: 'フォルダとアルバム',
+        body: 'OS のフォルダ構成をそのまま辿るフォルダ表示（サブフォルダを含めるか切り替え可）と、右クリックで追加して「/」区切りで階層化できる仮想アルバムを使い分けられます。',
+      },
+      {
+        id: 'tabs',
+        title: 'マルチタブ・マルチウィンドウ',
+        body: 'ブラウザのように複数のタブや別ウィンドウを開き、並行して整理作業ができます。ペインは個別にサイズを変えられます。',
+      },
+      {
+        id: 'duplicates',
+        title: '重複ファイルの検出',
+        body: 'ファイル名が違っていても中身が同じファイルを検出し、空き容量の確保を助けます。動画は好きなシーンを選んでサムネイルにできます。',
+      },
+      {
+        id: 'sync',
+        title: '外部での変更の検出',
+        body: 'エクスプローラーなどでの移動・名前変更・削除を検出してタイトルバーに通知します。専用ウィンドウで内容を確認し、個別または一括でライブラリに反映できます。',
+      },
+    ],
+    mapTitle: '撮影した場所から写真を見返す',
+    mapLead: 'EXIF の GPS 情報を自動で読み取り、撮影地点ごとに地図上へ並べます。',
+    mapPoints: [
+      '緯度・経度を自動で抽出してライブラリに保存',
+      '近い地点は縮尺に応じてまとめて表示',
+      '住所・地名のトークンで検索・絞り込み',
+    ],
+    mapImageAlt: 'MediaDeck のマップ表示。撮影地点に写真のサムネイルが並んでいる。',
+    viewModesTitle: '4つの表示モード',
+    viewModes: [
+      { label: 'グリッド', value: 'サイズを変えられるサムネイル一覧' },
+      { label: 'リスト', value: '解像度・サイズ・日時・評価などの列を選べる表' },
+      { label: '詳細', value: '選択中のファイルを大きく確認' },
+      { label: 'マップ', value: '撮影地点を地図上に表示' },
+    ],
+    mediaTitle: '対応しているファイル',
+    mediaLead: '普段使うファイルをひとつのライブラリで扱えます。',
+    mediaHead: { kind: '種類', formats: '形式', note: '補足' },
+    media: [
+      {
+        kind: '画像',
+        formats: 'JPEG, PNG, GIF, BMP, TIFF, HEIF, PSD, RAW (RAF), ICO, PCX, Netpbm',
+        note: 'EXIF などの撮影情報を自動で読み取ります',
+      },
+      {
+        kind: '動画',
+        formats: 'MP4, MKV, AVI, MOV ほか',
+        note: '好きなシーンをサムネイルに設定できます',
+      },
+      { kind: 'PDF', formats: 'PDF', note: '複数ページの PDF もプレビューできます' },
+      {
+        kind: 'アーカイブ',
+        formats: 'ZIP',
+        note: '展開せずに、中の画像をサムネイルにして管理できます',
+      },
+    ],
+    specsTitle: '動作環境',
+    specsLead: 'インストール方法と使い方はドキュメントにまとめています。',
+    specs: [
+      { label: '対応 OS', value: 'Windows 10 (1809) 以降 / Windows 11' },
+      { label: '表示言語', value: '日本語 / 英語（アプリ内で切り替え、または OS に追従）' },
+      { label: 'ライセンス', value: '無料・オープンソース (MIT License)' },
+    ],
+  },
+  en: {
+    heroTitle: 'Find any photo or video in a library of tens of thousands.',
+    heroLead:
+      'MediaDeck is a media manager for Windows. Keep images, RAW photos, videos, PDFs, and archives in one library, and browse, search, and tag without waiting for loading to finish.',
+    heroMeta: 'Windows 10 (1809) or later · Free · Open source (MIT License)',
+    download: 'Download',
+    readDocs: 'Read the docs',
+    mainImageAlt:
+      'MediaDeck main window: folder tree on the left, thumbnail grid in the middle, detail pane on the right.',
+    featuresTitle: 'Features',
+    featuresLead: 'Search and organization built for large collections.',
+    features: [
+      {
+        id: 'search',
+        title: 'Token search',
+        body: 'Suggests tags, folders, albums, and addresses as you type. Start with prop. to combine comparisons on resolution, rating, file size, dates, and media type.',
+        example: 'prop.Width >= 3840   prop.Rate >= 4',
+      },
+      {
+        id: 'tags',
+        title: 'Tag categories, readings, and aliases',
+        body: 'Give each tag a category, a phonetic reading, auto-converted Romaji, and aliases, so spelling variations still find the same tag. Add tags straight from the detail pane.',
+      },
+      {
+        id: 'repository',
+        title: 'Folders and albums',
+        body: 'Browse folders exactly as they are on disk (with or without subfolders), or build virtual albums from the right-click menu and nest them with "/".',
+      },
+      {
+        id: 'tabs',
+        title: 'Tabs and multiple windows',
+        body: 'Open several tabs or separate windows, like a browser, and organize in parallel. Every pane can be resized.',
+      },
+      {
+        id: 'duplicates',
+        title: 'Duplicate detection',
+        body: 'Finds files with identical content even when their names differ, to help free up space. Pick any frame of a video as its thumbnail.',
+      },
+      {
+        id: 'sync',
+        title: 'External change detection',
+        body: 'Detects moves, renames, and deletions made in File Explorer and shows them in the title bar. Review them in a dedicated window and apply them one by one or all at once.',
+      },
+    ],
+    mapTitle: 'Revisit photos by where you took them',
+    mapLead: 'GPS data in EXIF is read automatically and photos are placed on a map by location.',
+    mapPoints: [
+      'Latitude and longitude are extracted and stored in the library',
+      'Nearby spots are grouped depending on the zoom level',
+      'Search and filter with address and place-name tokens',
+    ],
+    mapImageAlt: 'MediaDeck map view with photo thumbnails placed at their capture locations.',
+    viewModesTitle: 'Four view modes',
+    viewModes: [
+      { label: 'Grid', value: 'Resizable thumbnail grid' },
+      { label: 'List', value: 'Table with selectable columns such as resolution, size, date, and rating' },
+      { label: 'Detail', value: 'Large preview of the selected file' },
+      { label: 'Map', value: 'Capture locations on a map' },
+    ],
+    mediaTitle: 'Supported files',
+    mediaLead: 'Everyday files, in one library.',
+    mediaHead: { kind: 'Type', formats: 'Formats', note: 'Notes' },
+    media: [
+      {
+        kind: 'Images',
+        formats: 'JPEG, PNG, GIF, BMP, TIFF, HEIF, PSD, RAW (RAF), ICO, PCX, Netpbm',
+        note: 'Capture data such as EXIF is read automatically',
+      },
+      {
+        kind: 'Videos',
+        formats: 'MP4, MKV, AVI, MOV, and more',
+        note: 'Pick any frame as the thumbnail',
+      },
+      { kind: 'PDF', formats: 'PDF', note: 'Multi-page PDFs can be previewed' },
+      {
+        kind: 'Archives',
+        formats: 'ZIP',
+        note: 'Kept without extracting; an image inside becomes the thumbnail',
+      },
+    ],
+    specsTitle: 'System requirements',
+    specsLead: 'Installation and usage are covered in the documentation.',
+    specs: [
+      { label: 'OS', value: 'Windows 10 (1809) or later / Windows 11' },
+      { label: 'Languages', value: 'Japanese / English (switch in the app, or follow the OS)' },
+      { label: 'License', value: 'Free and open source (MIT License)' },
+    ],
+  },
+}
 
-const searchSuggestionRows = computed(() =>
-  locale.value === 'ja'
-    ? [
-        { token: 'prop.CreationTime >= 2026-01-01', type: '日時' },
-        { token: 'prop.FileSize > 100MB', type: '数値' },
-        { token: 'prop.MediaType = Image', type: '種別' },
-      ]
-    : [
-        { token: 'prop.CreationTime >= 2026-01-01', type: 'Date' },
-        { token: 'prop.FileSize > 100MB', type: 'Number' },
-        { token: 'prop.MediaType = Image', type: 'Enum' },
-      ]
-)
-
-const tagAliases = ['landscape', 'scenery', '自然景観']
-
-const secondaryFeatures = computed<BentoItem[]>(() =>
-  locale.value === 'ja'
-    ? [
-        {
-          id: 'repository',
-          title: 'リポジトリ管理（フォルダ & アルバム）',
-          description:
-            'OSのディレクトリ構造をそのまま辿るフォルダリポジトリ（サブフォルダ包含切り替え対応）と、右クリックからファイルを追加でき、「/」区切りの階層で整理できる仮想アルバムリポジトリを切り替えて管理できます。',
-          icon: 'folder-tree',
-        },
-        {
-          id: 'duplicates',
-          title: '重複ファイルの検出とサムネイル管理',
-          description:
-            'ファイル名が異なっていても中身が同じ重複ファイルを高速・正確に検出し、空き容量の確保をサポート。動画の好きなシーンを選べるサムネイルピッカーも搭載しています。',
-          icon: 'layers',
-        },
-        {
-          id: 'sync',
-          title: '外部ファイル変更の自動検出・同期',
-          description:
-            'エクスプローラー等でのファイル移動・リネーム・削除を検出し、タイトルバーに通知。専用ウィンドウから移動のみ・削除のみ等のフィルターで確認し、データベースへ個別または一括で反映できます。',
-          icon: 'refresh',
-        },
-      ]
-    : [
-        {
-          id: 'repository',
-          title: 'Repository Management (Folders & Albums)',
-          description:
-            'Switch between Folder Repositories that mirror your OS directory tree (with subfolder inclusion toggles) and virtual Album Repositories that you fill from the right-click menu and organize with "/" hierarchies.',
-          icon: 'folder-tree',
-        },
-        {
-          id: 'duplicates',
-          title: 'Duplicate Detection & Thumbnail Control',
-          description:
-            'Quickly and accurately detect identical files even with different filenames to reclaim disk space, plus pick any video frame as a custom thumbnail.',
-          icon: 'layers',
-        },
-        {
-          id: 'sync',
-          title: 'Automatic External File Change Sync',
-          description:
-            'Detects moves, renames, and deletions made in File Explorer with a title-bar notification. Review changes filtered by move or deletion and apply them individually or in bulk.',
-          icon: 'refresh',
-        },
-      ]
-)
-
-const viewerModes = computed<ViewerMode[]>(() =>
-  locale.value === 'ja'
-    ? [
-        {
-          name: 'グリッド表示',
-          key: 'Wrap',
-          summary: 'サイズスライダーとオーバーレイ表示切り替えに対応したサムネイル一覧',
-        },
-        {
-          name: 'リスト表示',
-          key: 'List',
-          summary: '解像度・ファイルサイズ・作成日時・評価を列カスタマイズ可能なテーブル表示',
-        },
-        {
-          name: '詳細表示',
-          key: 'Detail',
-          summary: '選択中の画像やドキュメントを大きく確認できるプレビューモード',
-        },
-        {
-          name: 'マップ表示',
-          key: 'Map',
-          summary: 'EXIFのGPS座標から撮影地点を地図上にマッピングして閲覧',
-        },
-      ]
-    : [
-        {
-          name: 'Grid View',
-          key: 'Wrap',
-          summary: 'Thumbnail grid with size slider and customizable filename/info overlays',
-        },
-        {
-          name: 'List View',
-          key: 'List',
-          summary: 'Table view with customizable columns for resolution, file size, creation date, and rating',
-        },
-        {
-          name: 'Detail View',
-          key: 'Detail',
-          summary: 'Large preview mode for inspecting the selected image or document',
-        },
-        {
-          name: 'Map View',
-          key: 'Map',
-          summary: 'Plot files with EXIF GPS coordinates as pins on an interactive map',
-        },
-      ]
-)
-
-const mapHighlights = computed(() =>
-  locale.value === 'ja'
-    ? [
-        'EXIF等から緯度・経度を自動抽出しデータベースへ保存',
-        '近接スポットを縮尺に応じてグループ化するクラスタリング表示',
-        '住所・地名トークンによる位置情報ベースの検索と絞り込み',
-      ]
-    : [
-        'Automatically extracts latitude and longitude from EXIF metadata into the database',
-        'Zoom-aware clustering groups nearby capture spots for clean browsing',
-        'Search and filter collections by address or place name tokens',
-      ]
-)
-
-const mediaTypes = computed<MediaTypeSpec[]>(() =>
-  locale.value === 'ja'
-    ? [
-        {
-          name: '画像',
-          formats: ['JPEG', 'PNG', 'GIF', 'BMP', 'TIFF', 'HEIF', 'PSD', 'RAW (RAF)', 'ICO', 'PCX', 'Netpbm'],
-          note: '写真・イラストからカメラのRAWデータまで。EXIF等の撮影情報も自動で読み取ります。',
-          icon: 'image',
-        },
-        {
-          name: '動画',
-          formats: ['MP4', 'MKV', 'AVI', 'MOV', '各種動画形式'],
-          note: '主要な動画フォーマットを網羅。動画内の好きなシーンを選んでサムネイルに設定できます。',
-          icon: 'video',
-        },
-        {
-          name: 'PDF',
-          formats: ['PDF'],
-          note: '複数ページのPDFドキュメントも軽快にプレビュー・サムネイル表示できます。',
-          icon: 'pdf',
-        },
-        {
-          name: 'アーカイブ',
-          formats: ['ZIP'],
-          note: 'ZIPファイルを解凍することなく、中の画像をサムネイルにしてそのままライブラリ内で管理できます。',
-          icon: 'archive',
-        },
-      ]
-    : [
-        {
-          name: 'Images',
-          formats: ['JPEG', 'PNG', 'GIF', 'BMP', 'TIFF', 'HEIF', 'PSD', 'RAW (RAF)', 'ICO', 'PCX', 'Netpbm'],
-          note: 'From everyday photos and illustrations to camera RAW files, with automatic EXIF metadata extraction.',
-          icon: 'image',
-        },
-        {
-          name: 'Videos',
-          formats: ['MP4', 'MKV', 'AVI', 'MOV', 'FFmpeg formats'],
-          note: 'Supports major video formats. Pick any frame from a video to set as its custom thumbnail.',
-          icon: 'video',
-        },
-        {
-          name: 'PDF',
-          formats: ['PDF'],
-          note: 'Fast multi-page PDF preview rendering and thumbnail generation.',
-          icon: 'pdf',
-        },
-        {
-          name: 'Archives',
-          formats: ['ZIP'],
-          note: 'Keep ZIP files in your library without extracting them, with an image inside used as the thumbnail.',
-          icon: 'archive',
-        },
-      ]
-)
-
-const systemSpecs = computed<SystemSpec[]>(() =>
-  locale.value === 'ja'
-    ? [
-        { label: '対応OS', value: 'Windows 10 (1809) 以降 / Windows 11' },
-        { label: '表示言語', value: '日本語 / 英語（切替・OS追従）' },
-        { label: 'ライセンス', value: '無料・オープンソース (MIT License)' },
-      ]
-    : [
-        { label: 'Supported OS', value: 'Windows 10 (1809) or later / Windows 11' },
-        { label: 'Display Language', value: 'Japanese / English (In-app switch & OS default)' },
-        { label: 'License', value: 'Free & Open Source (MIT License)' },
-      ]
-)
+const { locale } = useLocale()
+const t = computed(() => messages[locale.value])
 </script>
 
 <template>
-  <main class="home-main">
-    <!-- Hero Section -->
-    <section class="hero container">
+  <main class="home">
+    <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div class="hero-meta-tag">
-          {{ t.heroMetaTag }}
-        </div>
-        <h1 class="hero-title">
-          <span class="hero-phrase">{{ t.heroTitlePrefix }}</span
-          ><template v-if="locale === 'en'"> </template
-          ><span class="hero-phrase">{{ t.heroTitleSuffix }}</span>
-        </h1>
-        <p class="hero-subtitle">
-          {{ t.heroSubtitle }}
-        </p>
+        <h1 id="hero-title" class="hero-title">{{ t.heroTitle }}</h1>
+        <p class="hero-lead">{{ t.heroLead }}</p>
         <div class="hero-actions">
-          <a
-            href="https://github.com/xm-i/MediaDeck/releases"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary btn-lg"
-          >
-            {{ t.downloadLatest }}
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" x2="12" y1="15" y2="3" />
+          <a :href="RELEASES_URL" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 21h14" />
             </svg>
+            {{ t.download }}
           </a>
-          <router-link to="/docs" class="btn btn-secondary btn-lg">
-            {{ t.readDocs }}
-          </router-link>
+          <router-link to="/docs" class="btn btn-secondary btn-lg">{{ t.readDocs }}</router-link>
         </div>
+        <p class="hero-meta">{{ t.heroMeta }}</p>
       </div>
-
-      <div class="hero-showcase">
-        <div class="showcase-frame">
-          <img
-            :src="mainImage"
-            :alt="t.mainImageAlt"
-            class="showcase-img"
-            width="1150"
-            height="822"
-          />
-        </div>
-
-        <div class="highlights-strip" :aria-label="t.highlightsAriaLabel">
-          <div
-            v-for="item in coreHighlights"
-            :key="item.label"
-            class="highlight-cell"
-          >
-            <div class="highlight-label">{{ item.label }}</div>
-            <p class="highlight-detail">{{ item.detail }}</p>
-          </div>
-        </div>
+      <div class="hero-shot">
+        <img :src="mainImage" :alt="t.mainImageAlt" class="window-shot" width="1150" height="822" />
       </div>
     </section>
 
-    <!-- Asymmetric Bento Grid Section -->
-    <section id="features" class="section container">
-      <div class="section-header">
-        <h2 class="section-title">{{ t.featuresTitle }}</h2>
-        <p class="section-subtitle">
-          {{ t.featuresSubtitle }}
-        </p>
-      </div>
-
-      <div class="bento-grid">
-        <!-- Primary Card 1 (7 cols): Token Search & prop. -->
-        <article class="bento-card bento-span-7">
-          <div class="bento-card-header">
-            <div class="bento-icon" aria-hidden="true">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>
-            </div>
-            <div>
-              <h3 class="bento-title">{{ t.tokenSearchTitle }}</h3>
-              <p class="bento-desc">
-                {{ t.tokenSearchDescBefore }}<code class="inline-code">prop.</code
-                >{{ t.tokenSearchDescAfter }}
-              </p>
-            </div>
-          </div>
-
-          <!-- Rich HTML/CSS Mini-Mockup: Search Bar + Suggestion Popover -->
-          <div class="mini-mockup" aria-hidden="true">
-            <div class="search-bar-mock">
-              <span class="token-chip">Folder=C:\Photos</span>
-              <span class="token-chip">{{ t.mockTagChip }}</span>
-              <span class="token-chip token-chip-accent mono">prop.Width &gt;= 3840</span>
-              <span class="token-chip token-chip-accent mono">prop.Rate &gt;= 4</span>
-              <span class="search-cursor mono">prop.</span>
-            </div>
-
-            <div class="suggestion-popover">
-              <div class="suggestion-header">
-                <span>{{ t.mockSuggestionHeader }}</span>
-                <span class="mono">prop.*</span>
-              </div>
-              <div
-                v-for="(row, idx) in searchSuggestionRows"
-                :key="row.token"
-                :class="['suggestion-row', { 'is-selected': idx === 0 }]"
-              >
-                <code class="mono suggestion-token">{{ row.token }}</code>
-                <span class="suggestion-type">{{ row.type }}</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Primary Card 2 (5 cols): Tag Category & Ruby/Alias Management -->
-        <article class="bento-card bento-span-5">
-          <div class="bento-card-header">
-            <div class="bento-icon" aria-hidden="true">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42l-8.704-8.704z"
-                />
-                <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
-              </svg>
-            </div>
-            <div>
-              <h3 class="bento-title">{{ t.tagMgmtTitle }}</h3>
-              <p class="bento-desc">
-                {{ t.tagMgmtDesc }}
-              </p>
-            </div>
-          </div>
-
-          <!-- Rich HTML/CSS Mini-Mockup: Tag Inspector -->
-          <div class="mini-mockup" aria-hidden="true">
-            <div class="tag-inspector">
-              <div class="tag-inspector-top">
-                <div>
-                  <div class="tag-category-label">{{ t.mockTagCategory }}</div>
-                  <div class="tag-main-name">{{ t.mockTagMainName }}</div>
-                </div>
-                <span class="tag-usage-badge mono tabular-nums">UsageCount: 142</span>
-              </div>
-
-              <div class="tag-meta-rows">
-                <div class="tag-meta-row">
-                  <span class="tag-meta-key">{{ t.mockTagReadingLabel }}</span>
-                  <span class="tag-meta-val mono">ふうけい / fuukei</span>
-                </div>
-                <div class="tag-meta-row">
-                  <span class="tag-meta-key">{{ t.mockTagAliasLabel }}</span>
-                  <div class="tag-alias-list">
-                    <span v-for="alias in tagAliases" :key="alias" class="alias-pill">
-                      {{ alias }}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Secondary Cards (4 cols each) -->
-        <article
-          v-for="item in secondaryFeatures"
-          :key="item.id"
-          class="bento-card bento-span-4"
-        >
-          <div class="bento-icon" aria-hidden="true">
-            <svg
-              v-if="item.icon === 'folder-tree'"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"
-              />
-            </svg>
-            <svg
-              v-else-if="item.icon === 'layers'"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <polygon points="12 2 2 7 12 12 22 7 12 2" />
-              <polyline points="2 17 12 22 22 17" />
-              <polyline points="2 12 12 17 22 12" />
-            </svg>
-            <svg
-              v-else
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-              <path d="M3 3v5h5" />
-              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-              <path d="M16 16h5v5" />
-            </svg>
-          </div>
-          <h3 class="bento-title">{{ item.title }}</h3>
-          <p class="bento-desc">{{ item.description }}</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Split-Panel Viewer & Map Showcase -->
-    <section id="map" class="section container">
-      <div class="split-panel">
-        <div class="split-copy">
-          <h2 class="section-title">{{ t.mapSectionTitle }}</h2>
-          <p class="section-subtitle">
-            {{ t.mapSectionSubtitle }}
-          </p>
-
-          <div class="viewer-mode-grid">
-            <div v-for="mode in viewerModes" :key="mode.key" class="viewer-mode-item">
-              <div class="viewer-mode-top">
-                <span class="viewer-mode-name">{{ mode.name }}</span>
-                <span class="viewer-mode-key mono">{{ mode.key }}</span>
-              </div>
-              <p class="viewer-mode-summary">{{ mode.summary }}</p>
-            </div>
-          </div>
-
-          <ul class="check-list">
-            <li v-for="point in mapHighlights" :key="point">
-              <svg
-                class="check-icon"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <polyline points="20 6 9 17 4 12" />
-              </svg>
-              <span>{{ point }}</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="map-showcase">
-          <div class="showcase-frame">
-            <img
-              :src="mapImage"
-              :alt="t.mapImageAlt"
-              class="showcase-img"
-              width="1336"
-              height="811"
-            />
-          </div>
-          <p class="frame-caption">
-            {{ t.mapCaption }}
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Media Formats -->
-    <section id="media" class="section container">
-      <div class="section-header">
-        <h2 class="section-title">{{ t.mediaSectionTitle }}</h2>
-        <p class="section-subtitle">
-          {{ t.mediaSectionSubtitle }}
-        </p>
-      </div>
-
-      <div class="media-spec-grid">
-        <div v-for="media in mediaTypes" :key="media.name" class="media-spec-card">
-          <div class="media-spec-top">
-            <div class="media-spec-title-group">
-              <div class="media-spec-icon" aria-hidden="true">
-                <svg
-                  v-if="media.icon === 'image'"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
-                  <circle cx="9" cy="9" r="2" />
-                  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
-                </svg>
-                <svg
-                  v-else-if="media.icon === 'video'"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m22 8-6 4 6 4V8Z" />
-                  <rect width="14" height="12" x="2" y="6" rx="2" ry="2" />
-                </svg>
-                <svg
-                  v-else-if="media.icon === 'pdf'"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-                  <polyline points="14 2 14 8 20 8" />
-                  <line x1="16" x2="8" y1="13" y2="13" />
-                  <line x1="16" x2="8" y1="17" y2="17" />
-                </svg>
-                <svg
-                  v-else
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect width="20" height="5" x="2" y="4" rx="2" />
-                  <path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9" />
-                  <path d="M10 13h4" />
-                </svg>
-              </div>
-              <h3 class="media-spec-name">{{ media.name }}</h3>
-            </div>
-          </div>
-
-          <p class="media-spec-note">{{ media.note }}</p>
-
-          <div class="format-list">
-            <span v-for="fmt in media.formats" :key="fmt" class="format-token mono">
-              {{ fmt }}
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- System Specs & Final CTA -->
-    <section id="requirements" class="section section-last container">
-      <div class="specs-panel">
-        <div class="specs-header">
-          <div>
-            <h2 class="specs-title">{{ t.specsTitle }}</h2>
-            <p class="specs-subtitle">
-              {{ t.specsSubtitle }}
-            </p>
-          </div>
-          <div class="specs-cta">
-            <a
-              href="https://github.com/xm-i/MediaDeck/releases"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary btn-md"
-            >
-              {{ t.downloadLatest }}
-            </a>
-            <router-link to="/docs" class="btn btn-secondary btn-md">
-              {{ t.readDocs }}
-            </router-link>
-          </div>
-        </div>
-
-        <dl class="system-spec-row">
-          <div v-for="spec in systemSpecs" :key="spec.label" class="system-spec-cell">
-            <dt class="spec-label">{{ spec.label }}</dt>
-            <dd class="spec-value tabular-nums">{{ spec.value }}</dd>
+    <section id="features" class="band" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="features-title" class="section-title">{{ t.featuresTitle }}</h2>
+          <p class="section-lead">{{ t.featuresLead }}</p>
+        </header>
+        <dl class="feature-list">
+          <div v-for="item in t.features" :key="item.id" class="feature">
+            <dt class="feature-title">{{ item.title }}</dt>
+            <dd class="feature-body">
+              <p>{{ item.body }}</p>
+              <code v-if="item.example" class="feature-example">{{ item.example }}</code>
+            </dd>
           </div>
         </dl>
       </div>
+    </section>
+
+    <section id="map" class="section container split" aria-labelledby="map-title">
+      <div class="split-copy">
+        <h2 id="map-title" class="section-title">{{ t.mapTitle }}</h2>
+        <p class="section-lead">{{ t.mapLead }}</p>
+        <ul class="plain-list">
+          <li v-for="point in t.mapPoints" :key="point">{{ point }}</li>
+        </ul>
+        <h3 class="sub-title">{{ t.viewModesTitle }}</h3>
+        <dl class="mode-list">
+          <div v-for="mode in t.viewModes" :key="mode.label" class="mode">
+            <dt>{{ mode.label }}</dt>
+            <dd>{{ mode.value }}</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="split-shot">
+        <img :src="mapImage" :alt="t.mapImageAlt" class="window-shot" width="1336" height="811" loading="lazy" />
+      </div>
+    </section>
+
+    <section id="media" class="band" aria-labelledby="media-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="media-title" class="section-title">{{ t.mediaTitle }}</h2>
+          <p class="section-lead">{{ t.mediaLead }}</p>
+        </header>
+        <table class="media-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ t.mediaHead.kind }}</th>
+              <th scope="col">{{ t.mediaHead.formats }}</th>
+              <th scope="col">{{ t.mediaHead.note }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in t.media" :key="row.kind">
+              <th scope="row">{{ row.kind }}</th>
+              <td>{{ row.formats }}</td>
+              <td class="media-note">{{ row.note }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="requirements" class="section container specs" aria-labelledby="specs-title">
+      <div class="specs-copy">
+        <h2 id="specs-title" class="section-title">{{ t.specsTitle }}</h2>
+        <p class="section-lead">{{ t.specsLead }}</p>
+        <div class="hero-actions">
+          <a :href="RELEASES_URL" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-md">
+            {{ t.download }}
+          </a>
+          <router-link to="/docs" class="btn btn-secondary btn-md">{{ t.readDocs }}</router-link>
+        </div>
+      </div>
+      <dl class="spec-list">
+        <div v-for="spec in t.specs" :key="spec.label" class="spec">
+          <dt>{{ spec.label }}</dt>
+          <dd>{{ spec.value }}</dd>
+        </div>
+      </dl>
     </section>
   </main>
 </template>
 
 <style scoped>
-.home-main {
-  padding-top: 60px;
+.home {
+  padding-top: var(--header-height);
 }
 
-.section {
-  padding: 56px 0;
-}
-
-.section-last {
-  padding-bottom: 80px;
-}
-
-.section-header {
-  margin-bottom: 32px;
-  max-width: 68ch;
-}
-
-.section-title {
-  font-size: clamp(1.5rem, 2.5vw, 1.875rem);
-  font-weight: 700;
-  color: var(--text-primary);
-  margin-bottom: 12px;
-}
-
-.section-subtitle {
-  font-size: 1rem;
-  color: var(--text-secondary);
-  line-height: 1.65;
-}
-
-/* Hero Section */
+/* Hero: 左に文章、右にアプリ画面 */
 .hero {
-  padding-top: 64px;
-  padding-bottom: 48px;
-}
-
-.hero-copy {
-  max-width: 760px;
-  margin: 0 auto 40px;
-  text-align: center;
-}
-
-.hero-meta-tag {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 13fr);
+  gap: var(--space-12);
   align-items: center;
-  padding: 6px 12px;
-  margin-bottom: 20px;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 9999px;
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
 }
 
 .hero-title {
-  font-size: clamp(1.875rem, 4.5vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: -0.025em;
-  color: var(--text-primary);
-  margin-bottom: 16px;
+  font-size: var(--text-display);
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: var(--space-5);
+  text-wrap: balance;
+  word-break: auto-phrase;
 }
 
-.hero-phrase {
-  display: inline-block;
-}
-
-.hero-subtitle {
-  font-size: 1.0625rem;
+.hero-lead {
+  font-size: var(--text-body-large);
   color: var(--text-secondary);
-  max-width: 62ch;
-  margin: 0 auto 28px;
-  line-height: 1.7;
+  max-width: 34em;
+  margin-bottom: var(--space-8);
 }
 
 .hero-actions {
   display: flex;
-  align-items: center;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
-.hero-showcase {
-  max-width: 1080px;
-  margin: 0 auto;
+.hero-meta {
+  margin-top: var(--space-5);
+  font-size: var(--text-small);
+  color: var(--text-muted);
 }
 
-.showcase-frame {
-  padding: 8px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
-}
-
-.showcase-img {
+.window-shot {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius-xs);
-}
-
-.highlights-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 16px;
-}
-
-.highlight-cell {
-  padding: 16px 20px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-window);
 }
 
-.highlight-label {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--accent-primary);
-  margin-bottom: 6px;
+/* Sections */
+.section {
+  padding-top: var(--space-20);
+  padding-bottom: var(--space-20);
 }
 
-.highlight-detail {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
-}
-
-/* Bento Grid */
-.bento-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.bento-card {
-  display: flex;
-  flex-direction: column;
-  padding: 24px;
+.band {
+  padding: var(--space-20) 0;
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  min-width: 0;
-  transition: border-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.bento-card:hover {
-  border-color: var(--border-hover);
-}
-
-.bento-span-7 {
-  grid-column: span 7;
-}
-
-.bento-span-5 {
-  grid-column: span 5;
-}
-
-.bento-span-4 {
-  grid-column: span 4;
-}
-
-.bento-card-header {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.bento-icon {
-  width: 36px;
-  height: 36px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-sm);
-  background-color: var(--accent-subtle);
-  border: 1px solid var(--accent-border);
-  color: var(--accent-primary);
-  margin-bottom: 12px;
-  flex-shrink: 0;
-}
-
-.bento-card-header .bento-icon {
-  margin-bottom: 0;
-}
-
-.bento-title {
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 8px;
-}
-
-.bento-desc {
-  font-size: 0.9375rem;
-  color: var(--text-secondary);
-  line-height: 1.65;
-}
-
-.inline-code {
-  font-family: var(--font-mono);
-  font-size: 0.85em;
-  color: var(--accent-primary);
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  padding: 1px 6px;
-  border-radius: var(--radius-xs);
-}
-
-/* Rich Mini-Mockups inside Bento Cards */
-.mini-mockup {
-  margin-top: 20px;
-  padding: 12px;
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.search-bar-mock {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 10px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xs);
-}
-
-.token-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 8px;
-  font-size: 0.75rem;
-  color: var(--text-primary);
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xs);
-}
-
-.token-chip-accent {
-  color: var(--accent-primary);
-  background-color: var(--accent-subtle);
-  border-color: var(--accent-border);
-}
-
-.search-cursor {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  padding-left: 2px;
-}
-
-.suggestion-popover {
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xs);
-  overflow: hidden;
-}
-
-.suggestion-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 10px;
-  font-size: 0.75rem;
-  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.suggestion-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 7px 10px;
-  font-size: 0.75rem;
+.section-head {
+  margin-bottom: var(--space-10);
 }
 
-.suggestion-row + .suggestion-row {
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
+.section-title {
+  font-size: var(--text-title);
+  margin-bottom: var(--space-2);
 }
 
-.suggestion-row.is-selected {
-  background-color: rgba(56, 189, 248, 0.08);
-}
-
-.suggestion-token {
-  color: var(--text-primary);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.suggestion-type {
-  flex-shrink: 0;
-  color: var(--text-muted);
-  font-size: 0.6875rem;
-}
-
-.tag-inspector {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 4px;
-}
-
-.tag-inspector-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.tag-category-label {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  margin-bottom: 2px;
-}
-
-.tag-main-name {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.tag-usage-badge {
-  font-size: 0.75rem;
-  color: var(--accent-primary);
-  background-color: var(--accent-subtle);
-  border: 1px solid var(--accent-border);
-  padding: 2px 8px;
-  border-radius: var(--radius-xs);
-  white-space: nowrap;
-}
-
-.tag-meta-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.tag-meta-row {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.tag-meta-key {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.tag-meta-val {
-  font-size: 0.8125rem;
-  color: var(--text-primary);
-}
-
-.tag-alias-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.alias-pill {
-  font-size: 0.75rem;
+.section-lead {
   color: var(--text-secondary);
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  padding: 2px 8px;
-  border-radius: var(--radius-xs);
+  max-width: 40em;
 }
 
-/* Split-Panel Viewer & Map Showcase */
-.split-panel {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 40px;
-  align-items: center;
+.sub-title {
+  font-size: var(--text-subtitle);
+  margin: var(--space-10) 0 var(--space-3);
 }
 
-.viewer-mode-grid {
+/* Feature list: 罫線で区切った2列 */
+.feature-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 24px;
-  margin-bottom: 24px;
+  column-gap: var(--space-12);
 }
 
-.viewer-mode-item {
-  padding: 14px 16px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-}
-
-.viewer-mode-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.viewer-mode-name {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.viewer-mode-key {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.viewer-mode-summary {
-  font-size: 0.8125rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-
-.check-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.check-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 0.9375rem;
-  color: var(--text-secondary);
-}
-
-.check-icon {
-  color: var(--accent-primary);
-  margin-top: 4px;
-  flex-shrink: 0;
-}
-
-.map-showcase {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.frame-caption {
-  font-size: 0.8125rem;
-  color: var(--text-muted);
-  text-align: right;
-}
-
-/* Media Specification Grid */
-.media-spec-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.media-spec-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 24px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-}
-
-.media-spec-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.media-spec-title-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.media-spec-icon {
-  width: 32px;
-  height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-primary);
-}
-
-.media-spec-name {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.media-spec-note {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-}
-
-.format-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 4px;
-}
-
-.format-token {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  padding: 3px 8px;
-  border-radius: var(--radius-xs);
-}
-
-/* System Requirements Panel */
-.specs-panel {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.specs-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-
-.specs-title {
-  font-size: 1.375rem;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.specs-subtitle {
-  font-size: 0.9375rem;
-  color: var(--text-secondary);
-  max-width: 60ch;
-}
-
-.specs-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.system-spec-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  padding-top: 20px;
+.feature {
+  padding: var(--space-6) 0;
   border-top: 1px solid var(--border-subtle);
 }
 
-.system-spec-cell {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.feature-title {
+  font-family: var(--font-display);
+  font-size: var(--text-body-large);
+  font-weight: 600;
+  margin-bottom: var(--space-2);
 }
 
-.spec-label {
-  font-size: 0.75rem;
+.feature-body {
+  color: var(--text-secondary);
+}
+
+.feature-body p {
+  max-width: 36em;
+}
+
+.feature-example {
+  display: inline-block;
+  margin-top: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-small);
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  white-space: pre;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* Map: 左に説明、右に画面 */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.plain-list {
+  margin-top: var(--space-5);
+  padding-left: 1.25em;
+  color: var(--text-secondary);
+}
+
+.plain-list li + li {
+  margin-top: var(--space-1);
+}
+
+.mode-list,
+.spec-list {
+  display: grid;
+}
+
+.mode,
+.spec {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.mode dt,
+.spec dt {
+  font-weight: 600;
+}
+
+.mode dd,
+.spec dd {
+  color: var(--text-secondary);
+}
+
+/* Media table */
+.media-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+
+.media-table th,
+.media-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-4) var(--space-4) var(--space-4) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.media-table thead th {
+  font-size: var(--text-caption);
+  font-weight: 600;
   color: var(--text-muted);
+  border-top: none;
+  padding-top: 0;
 }
 
-.spec-value {
-  font-size: 0.875rem;
-  font-weight: 500;
+.media-table tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+  width: 8em;
+}
+
+.media-table td {
   color: var(--text-primary);
 }
 
-/* Responsive Breakpoints */
+.media-note {
+  color: var(--text-secondary) !important;
+  width: 36%;
+}
+
+/* Requirements */
+.specs {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.specs .section-lead {
+  margin-bottom: var(--space-6);
+}
+
 @media (max-width: 960px) {
-  .bento-span-7,
-  .bento-span-5,
-  .bento-span-4 {
-    grid-column: span 12;
+  .hero,
+  .split,
+  .specs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-10);
   }
 
-  .split-panel {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-}
-
-@media (max-width: 768px) {
   .hero {
-    padding-top: 40px;
-    padding-bottom: 36px;
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
   }
 
-  .hero-meta-tag {
-    font-size: 0.75rem;
-    padding: 5px 10px;
-  }
-
-  .hero-copy {
-    text-align: left;
-    margin-bottom: 28px;
-  }
-
-  .hero-subtitle {
-    margin-left: 0;
-    margin-right: 0;
-  }
-
-  .hero-actions {
-    justify-content: flex-start;
-  }
-
-  .hero-actions .btn {
-    width: 100%;
-  }
-
-  .section {
-    padding: 40px 0;
-  }
-
-  .highlights-strip,
-  .media-spec-grid,
-  .viewer-mode-grid,
-  .system-spec-row {
-    grid-template-columns: 1fr;
-  }
-
-  .frame-caption {
-    text-align: left;
-  }
-
-  .specs-panel {
-    padding: 20px;
-  }
-
-  .specs-cta {
-    width: 100%;
-  }
-
-  .specs-cta .btn {
-    flex: 1 1 200px;
+  .feature-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 480px) {
-  .hero-title {
-    font-size: 1.625rem;
+@media (max-width: 640px) {
+  .section,
+  .band {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+  }
+
+  .media-table thead {
+    display: none;
+  }
+
+  .media-table tr {
+    display: grid;
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .media-table th,
+  .media-table td {
+    border: none;
+    padding: 0;
+    width: auto !important;
+  }
+
+  .media-table tbody th {
+    margin-bottom: var(--space-1);
+  }
+
+  .mode,
+  .spec {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
   }
 }
 </style>
