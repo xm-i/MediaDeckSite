@@ -83,7 +83,22 @@ app.Use(async (context, next) =>
 });
 
 app.UseDefaultFiles();
-app.UseStaticFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = context =>
+    {
+        var headers = context.Context.Response.Headers;
+        // /assets/ はファイル名にハッシュが入っているので長期キャッシュ、HTML は毎回確認させる
+        if (context.Context.Request.Path.StartsWithSegments("/assets"))
+        {
+            headers.CacheControl = "public, max-age=31536000, immutable";
+        }
+        else if (context.File.Name.EndsWith(".html", StringComparison.OrdinalIgnoreCase))
+        {
+            headers.CacheControl = "no-cache";
+        }
+    },
+});
 
 // 静的ファイルの書き換えより後でルーティングする（先にフォールバックのエンドポイントが選ばれると静的ファイルが返らない）
 app.UseRouting();

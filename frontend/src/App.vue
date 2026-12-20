@@ -13,7 +13,7 @@ import {
   notFoundMeta,
 } from '@/seo'
 import './index.css'
-import logoImage from './images/Square150x150Logo.scale-200.png'
+import logoImage from './images/logo-48.png'
 
 const LICENSE_URL = 'https://github.com/xm-i/MediaDeck/blob/develop/LICENSE'
 

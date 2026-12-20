@@ -78,7 +78,9 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
   - `frontend/src/views/HomeView.vue` — ランディングページ（ヒーロー＋アプリ画面、主な機能、マップと表示モード、対応ファイル、動作環境）。文言は `messages`（ja / en）にまとめている
   - `frontend/src/views/DocsView.vue` — ドキュメント共通レイアウト（サイドバー、768px 未満のモバイルドロワー、`.docs-content` 向けグローバルスタイル）
   - `frontend/src/views/docs/*.vue` — ドキュメント各ページ（9 ページ構成）
-  - `frontend/src/images/` — サイト・ロゴ用の画像アセット（ES import で参照）
+  - `frontend/src/images/` — ロゴなどサイト用の画像アセット（ES import で参照）
+  - `frontend/src/assets/screenshots/` — アプリの画面写真（PNG）。`components/AppScreenshot.vue` の `name` で参照し、ビルド時に幅違いの WebP（srcset）へ変換される。未配置の画像は開発中だけ撮影内容のメモ枠を表示し、本番では表示しない
+  - `frontend/public/` — そのまま配信するファイル（`favicon.ico`、共有用画像 `og.png`、`robots.txt`）
 - `backend/` — ASP.NET Core (`net10.0`) バックエンド
   - `backend/MediaDeckSite.csproj` — プロジェクト定義（`publish` 時に `frontend/dist` を `wwwroot/` へコピー）
   - `backend/Program.cs` — ASP.NET Core エントリーポイント（ForwardedHeaders、静的ファイル・SPA フォールバック、`/api/health` 等）

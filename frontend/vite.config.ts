@@ -4,6 +4,7 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
+import { imagetools } from 'vite-imagetools'
 // ssgOptions の型（vite の UserConfig への拡張）を読み込む
 import type {} from 'vite-ssg'
 
@@ -34,7 +35,8 @@ function writeSitemap(): void {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [vue(), vueDevTools()],
+  // imagetools: 画面写真を幅違いの WebP に変換する（components/AppScreenshot.vue）
+  plugins: [vue(), vueDevTools(), imagetools()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

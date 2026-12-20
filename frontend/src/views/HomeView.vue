@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useLocale, type Locale } from '@/i18n'
-import mainImage from '../images/main.png'
-import mapImage from '../images/map.png'
+import AppScreenshot from '@/components/AppScreenshot.vue'
 
 const RELEASES_URL = 'https://github.com/xm-i/MediaDeck/releases'
 
@@ -271,7 +270,13 @@ const t = computed(() => messages[locale.value])
         <p class="hero-meta">{{ t.heroMeta }}</p>
       </div>
       <div class="hero-shot">
-        <img :src="mainImage" :alt="t.mainImageAlt" class="window-shot" width="1150" height="822" />
+        <AppScreenshot
+          name="home-main"
+          :alt="t.mainImageAlt"
+          class="window-shot"
+          sizes="(max-width: 960px) 100vw, 680px"
+          eager
+        />
       </div>
     </section>
 
@@ -309,13 +314,11 @@ const t = computed(() => messages[locale.value])
         </dl>
       </div>
       <div class="split-shot">
-        <img
-          :src="mapImage"
+        <AppScreenshot
+          name="home-map"
           :alt="t.mapImageAlt"
           class="window-shot"
-          width="1336"
-          height="811"
-          loading="lazy"
+          sizes="(max-width: 960px) 100vw, 680px"
         />
       </div>
     </section>
@@ -415,9 +418,7 @@ const t = computed(() => messages[locale.value])
 }
 
 .window-shot {
-  display: block;
-  width: 100%;
-  height: auto;
+  overflow: hidden;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-window);
