@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs'
+import { renameSync, rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig } from 'vite'
@@ -13,6 +13,12 @@ const SITE_URL = 'https://mediadeck.xm-i.net'
 
 /** sitemap に載せるパス */
 const renderedPaths = new Set<string>()
+
+/** 404 ページを dist/404.html に置く（vite-ssg は dist/404/index.html に書き出す） */
+function moveNotFoundPage(): void {
+  renameSync(`${distDir}/404/index.html`, `${distDir}/404.html`)
+  rmSync(`${distDir}/404`, { recursive: true })
+}
 
 /** sitemap.xml を書き出す */
 function writeSitemap(): void {
@@ -53,6 +59,11 @@ export default defineConfig({
       }
       return html
     },
-    onFinished: writeSitemap,
+    // 動的ルートは書き出されないので、404 ページ用にどのルートにも当たらないパスを足す
+    includedRoutes: (paths) => [...paths.filter((path) => !path.includes(':')), '/404'],
+    onFinished() {
+      moveNotFoundPage()
+      writeSitemap()
+    },
   },
 })

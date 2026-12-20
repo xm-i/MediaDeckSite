@@ -22,6 +22,13 @@ export const routes: RouteRecordRaw[] = [
     name: 'feedback',
     component: () => import('../views/FeedbackView.vue'),
   },
+  // ページを移動・改名したときは、旧パスからのリダイレクトをここに追加する
+  // 例: { path: '/docs/old-name', redirect: '/docs/new-name' },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'not-found',
+    component: () => import('../views/NotFoundView.vue'),
+  },
 ]
 
 export const scrollBehavior: RouterScrollBehavior = (to, _from, savedPosition) => {

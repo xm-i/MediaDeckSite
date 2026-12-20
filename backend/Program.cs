@@ -99,6 +99,16 @@ app.MapGet("/api/health", () => Results.Ok(new
 
 app.Map("/api/{**slug}", () => Results.NotFound(new { error = "Not Found" }));
 
-app.MapFallbackToFile("index.html");
+// ページはすべてビルド時に書き出しているので、どれにも当たらないパスは 404 ページを 404 で返す
+app.MapFallback(async context =>
+{
+    var notFoundPage = app.Environment.WebRootFileProvider.GetFileInfo("404.html");
+    context.Response.StatusCode = StatusCodes.Status404NotFound;
+    if (notFoundPage.Exists)
+    {
+        context.Response.ContentType = "text/html; charset=utf-8";
+        await context.Response.SendFileAsync(notFoundPage);
+    }
+});
 
 app.Run();
