@@ -11,7 +11,7 @@
   - **スタイリング**: 素の CSS + CSS カスタムプロパティ（`frontend/src/index.css`）。CSS フレームワークは未導入
   - **アイコン**: 現状はインライン SVG を使用（`frontend/package.json` には `lucide-vue-next` が含まれている）
   - **TypeScript 設定**: `frontend/tsconfig.app.json` で `"noUncheckedIndexedAccess": true` およびパスエイリアス `@/*`（`./src/*`）が有効
-  - **Lint / テスト**: ESLint・Prettier・テストランナー（Vitest 等）は現在未導入
+  - **Lint / フォーマット**: ESLint（`eslint.config.ts`、`eslint-plugin-vue` + `typescript-eslint`）と Prettier（`.prettierrc.json`）。テストランナーは未導入
 - **バックエンド (`backend/`)**:
   - **フレームワーク / ランタイム**: ASP.NET Core (`.NET 10` / `net10.0`)
   - **役割**: API エンドポイント（`/api/*`）および本番ビルド済みフロントエンド（`wwwroot/`）の SPA 配信
@@ -29,6 +29,14 @@ npm run dev
 
 # Vue + TypeScript の型チェック (vue-tsc --build)
 npm run type-check
+
+# ESLint（自動修正あり / CI と同じチェックのみ）
+npm run lint
+npm run lint:check
+
+# Prettier（整形 / CI と同じチェックのみ）
+npm run format
+npm run format:check
 
 # 型チェックと本番ビルドを並列実行し frontend/dist/ へ出力
 npm run build
@@ -53,7 +61,7 @@ dotnet run --project backend/MediaDeckSite.csproj
 dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
 ```
 
-コードを変更した後は、完了前にフロントエンド変更時は `frontend/` で **`npm run build`**（または最低限 `npm run type-check`）、バックエンド変更時は **`dotnet build MediaDeckSite.sln`** を実行してエラーがないことを確認してください。
+コードを変更した後は、完了前にフロントエンド変更時は `frontend/` で **`npm run lint:check`・`npm run format:check`・`npm run build`**、バックエンド変更時は **`dotnet build MediaDeckSite.sln`** を実行してエラーがないことを確認してください。
 
 ## リポジトリ構成
 
@@ -77,6 +85,7 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
 - `infra/` — Ubuntu 本番環境用のインフラ設定ファイル（systemd サービス定義・Nginx 設定・sudoers 設定・構築手順書）
 - `mediadeck_docs_info.md` — MediaDeck 本体の機能・UI・画面構成・ドキュメント構成のまとめ（コンテンツ執筆時の一次参照資料）
 - `.agents/skills/anti-slop-design/SKILL.md` — UI/UX 設計・スタイリング・デザインレビュー用のワークスペーススキル（`anti-slop-design`）
+- `.github/workflows/ci.yml` — PR と develop / main への push で ESLint・Prettier・型チェック・ビルド・`dotnet build` を実行
 - `.github/workflows/deploy.yml` — GitHub Actions による本番ビルド・デプロイ定義
 
 ## 開発・編集上のルール

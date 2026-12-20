@@ -7,7 +7,7 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: HomeView
+      component: HomeView,
     },
     {
       path: '/docs',
@@ -24,20 +24,20 @@ const router = createRouter({
         { path: 'tools', component: () => import('../views/docs/Tools.vue') },
         { path: 'settings', component: () => import('../views/docs/Settings.vue') },
         { path: 'map', component: () => import('../views/docs/Map.vue') },
-      ]
+      ],
     },
     {
       path: '/feedback',
       name: 'feedback',
-      component: () => import('../views/FeedbackView.vue')
-    }
+      component: () => import('../views/FeedbackView.vue'),
+    },
   ],
   scrollBehavior(to, from, savedPosition) {
     if (to.hash) {
       return { el: to.hash, behavior: 'smooth' }
     }
     return savedPosition || { top: 0 }
-  }
+  },
 })
 
 export default router

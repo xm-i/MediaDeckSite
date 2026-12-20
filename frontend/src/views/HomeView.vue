@@ -58,7 +58,8 @@ const messages: Record<Locale, HomeMessages> = {
     heroMeta: 'Windows 10 (1809) 以降・無料・オープンソース (MIT License)',
     download: 'ダウンロード',
     readDocs: 'ドキュメントを読む',
-    mainImageAlt: 'MediaDeck のメイン画面。左にフォルダツリー、中央にサムネイル一覧、右に詳細ペイン。',
+    mainImageAlt:
+      'MediaDeck のメイン画面。左にフォルダツリー、中央にサムネイル一覧、右に詳細ペイン。',
     featuresTitle: '主な機能',
     featuresLead: '大きなコレクションを前提にした検索と整理の機能です。',
     features: [
@@ -193,7 +194,10 @@ const messages: Record<Locale, HomeMessages> = {
     viewModesTitle: 'Four view modes',
     viewModes: [
       { label: 'Grid', value: 'Resizable thumbnail grid' },
-      { label: 'List', value: 'Table with selectable columns such as resolution, size, date, and rating' },
+      {
+        label: 'List',
+        value: 'Table with selectable columns such as resolution, size, date, and rating',
+      },
       { label: 'Detail', value: 'Large preview of the selected file' },
       { label: 'Map', value: 'Capture locations on a map' },
     ],
@@ -239,9 +243,23 @@ const t = computed(() => messages[locale.value])
         <h1 id="hero-title" class="hero-title">{{ t.heroTitle }}</h1>
         <p class="hero-lead">{{ t.heroLead }}</p>
         <div class="hero-actions">
-          <a :href="RELEASES_URL" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <a
+            :href="RELEASES_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-lg"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <path d="M12 3v12" />
               <path d="m7 10 5 5 5-5" />
               <path d="M5 21h14" />
@@ -291,7 +309,14 @@ const t = computed(() => messages[locale.value])
         </dl>
       </div>
       <div class="split-shot">
-        <img :src="mapImage" :alt="t.mapImageAlt" class="window-shot" width="1336" height="811" loading="lazy" />
+        <img
+          :src="mapImage"
+          :alt="t.mapImageAlt"
+          class="window-shot"
+          width="1336"
+          height="811"
+          loading="lazy"
+        />
       </div>
     </section>
 
@@ -325,7 +350,12 @@ const t = computed(() => messages[locale.value])
         <h2 id="specs-title" class="section-title">{{ t.specsTitle }}</h2>
         <p class="section-lead">{{ t.specsLead }}</p>
         <div class="hero-actions">
-          <a :href="RELEASES_URL" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-md">
+          <a
+            :href="RELEASES_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-md"
+          >
             {{ t.download }}
           </a>
           <router-link to="/docs" class="btn btn-secondary btn-md">{{ t.readDocs }}</router-link>

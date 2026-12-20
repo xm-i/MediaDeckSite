@@ -45,7 +45,7 @@ const t = computed(() =>
         switchLanguageLabel: 'Switch language',
         languageLabel: 'Language',
         footerDesc: 'Advanced media management application for Windows 10 / 11',
-      }
+      },
 )
 
 const handleScroll = () => {
@@ -62,7 +62,7 @@ watch(
   () => route.fullPath,
   () => {
     isMobileMenuOpen.value = false
-  }
+  },
 )
 
 onMounted(() => {
@@ -100,7 +100,12 @@ onUnmounted(() => {
           >
             {{ t.feedback }}
           </router-link>
-          <a href="https://www.xm-i.net/" target="_blank" rel="noopener noreferrer" class="nav-link">
+          <a
+            href="https://www.xm-i.net/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-link"
+          >
             xmi
           </a>
           <div class="nav-divider" aria-hidden="true"></div>
@@ -164,10 +169,10 @@ onUnmounted(() => {
         <button
           type="button"
           class="mobile-menu-btn"
-          @click="isMobileMenuOpen = !isMobileMenuOpen"
           :aria-expanded="isMobileMenuOpen"
           aria-controls="mobile-navigation-drawer"
           :aria-label="t.toggleMenu"
+          @click="isMobileMenuOpen = !isMobileMenuOpen"
         >
           <svg
             v-if="!isMobileMenuOpen"
@@ -204,11 +209,7 @@ onUnmounted(() => {
       </div>
 
       <transition name="drawer-drop">
-        <div
-          v-if="isMobileMenuOpen"
-          id="mobile-navigation-drawer"
-          class="mobile-menu-panel"
-        >
+        <div v-if="isMobileMenuOpen" id="mobile-navigation-drawer" class="mobile-menu-panel">
           <nav class="container mobile-menu-inner" :aria-label="t.mobileNavLabel">
             <router-link to="/#features" class="mobile-nav-link" @click="isMobileMenuOpen = false">
               {{ t.features }}
@@ -318,7 +319,8 @@ onUnmounted(() => {
             </a>
           </nav>
           <p class="copyright">
-            Released under the MIT License. &copy; {{ new Date().getFullYear() }} MediaDeck Contributors.
+            Released under the MIT License. &copy; {{ new Date().getFullYear() }} MediaDeck
+            Contributors.
           </p>
         </div>
       </div>

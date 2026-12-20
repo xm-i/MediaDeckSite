@@ -33,7 +33,7 @@ const t = computed(() =>
         pagerAriaLabel: 'Page navigation',
         prevLabel: 'Previous',
         nextLabel: 'Next',
-      }
+      },
 )
 
 const navItems = computed<NavItem[]>(() =>
@@ -59,7 +59,7 @@ const navItems = computed<NavItem[]>(() =>
         { path: '/docs/tools', title: '7. Tools' },
         { path: '/docs/settings', title: '8. Settings' },
         { path: '/docs/map', title: '9. Map View' },
-      ]
+      ],
 )
 
 const currentIndex = computed(() => navItems.value.findIndex((item) => item.path === route.path))
@@ -90,7 +90,7 @@ watch(
   () => route.path,
   () => {
     isDocsMenuOpen.value = false
-  }
+  },
 )
 
 onMounted(() => {
@@ -109,9 +109,9 @@ onUnmounted(() => {
       <button
         type="button"
         class="docs-mobile-menu-btn"
-        @click="isDocsMenuOpen = !isDocsMenuOpen"
         :aria-expanded="isDocsMenuOpen"
         aria-controls="docs-sidebar-nav"
+        @click="isDocsMenuOpen = !isDocsMenuOpen"
       >
         <span class="docs-mobile-label-group">
           <span class="docs-mobile-prefix">{{ t.mobilePrefix }}</span>
@@ -140,8 +140,8 @@ onUnmounted(() => {
         <button
           type="button"
           class="close-btn"
-          @click="isDocsMenuOpen = false"
           :aria-label="t.closeAriaLabel"
+          @click="isDocsMenuOpen = false"
         >
           <svg
             width="20"
@@ -181,8 +181,8 @@ onUnmounted(() => {
       <div
         v-if="isDocsMenuOpen"
         class="docs-mobile-overlay"
-        @click="isDocsMenuOpen = false"
         aria-hidden="true"
+        @click="isDocsMenuOpen = false"
       ></div>
     </transition>
 
@@ -199,16 +199,8 @@ onUnmounted(() => {
           <router-view />
         </article>
 
-        <nav
-          v-if="prevItem || nextItem"
-          class="docs-pager"
-          :aria-label="t.pagerAriaLabel"
-        >
-          <router-link
-            v-if="prevItem"
-            :to="prevItem.path"
-            class="pager-card pager-prev"
-          >
+        <nav v-if="prevItem || nextItem" class="docs-pager" :aria-label="t.pagerAriaLabel">
+          <router-link v-if="prevItem" :to="prevItem.path" class="pager-card pager-prev">
             <span class="pager-dir">
               <svg
                 width="14"
@@ -229,11 +221,7 @@ onUnmounted(() => {
           </router-link>
           <div v-else class="pager-spacer" aria-hidden="true"></div>
 
-          <router-link
-            v-if="nextItem"
-            :to="nextItem.path"
-            class="pager-card pager-next"
-          >
+          <router-link v-if="nextItem" :to="nextItem.path" class="pager-card pager-next">
             <span class="pager-dir">
               {{ t.nextLabel }}
               <svg

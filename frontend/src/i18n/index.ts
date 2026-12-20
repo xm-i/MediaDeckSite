@@ -41,7 +41,11 @@ function resolveInitialLocale(): Locale {
     // Ignore storage access errors (e.g., private browsing)
   }
 
-  const browserLang = (window.navigator.languages?.[0] ?? window.navigator.language ?? '').toLowerCase()
+  const browserLang = (
+    window.navigator.languages?.[0] ??
+    window.navigator.language ??
+    ''
+  ).toLowerCase()
   return browserLang.startsWith('ja') ? 'ja' : 'en'
 }
 

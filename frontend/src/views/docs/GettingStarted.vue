@@ -9,7 +9,9 @@ const { locale } = useLocale()
     <h1>1. はじめに</h1>
 
     <h2>MediaDeckとは</h2>
-    <p>MediaDeckは、画像、動画、PDF、アーカイブファイルなどを一元管理し、高度な検索・タグ付け・メタデータ管理機能を提供するWindows向けデスクトップアプリケーションです。</p>
+    <p>
+      MediaDeckは、画像、動画、PDF、アーカイブファイルなどを一元管理し、高度な検索・タグ付け・メタデータ管理機能を提供するWindows向けデスクトップアプリケーションです。
+    </p>
 
     <table>
       <tbody>
@@ -61,7 +63,11 @@ const { locale } = useLocale()
     <h1>1. Getting Started</h1>
 
     <h2>What is MediaDeck?</h2>
-    <p>MediaDeck is a desktop application for Windows that provides unified management of images, videos, PDFs, and archive files, along with advanced search, tagging, and metadata management features.</p>
+    <p>
+      MediaDeck is a desktop application for Windows that provides unified management of images,
+      videos, PDFs, and archive files, along with advanced search, tagging, and metadata management
+      features.
+    </p>
 
     <table>
       <tbody>

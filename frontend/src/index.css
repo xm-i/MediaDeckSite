@@ -49,9 +49,11 @@
   --shadow-flyout: light-dark(0 8px 24px rgba(0, 0, 0, 0.14), 0 8px 24px rgba(0, 0, 0, 0.5));
 
   /* Typography: Windows では Segoe UI / Yu Gothic UI（アプリと同じ）、それ以外は Noto Sans JP */
-  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', 'Yu Gothic UI', 'Meiryo UI', 'Noto Sans JP',
+  --font-sans:
+    'Segoe UI Variable Text', 'Segoe UI', 'Yu Gothic UI', 'Meiryo UI', 'Noto Sans JP',
     -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
-  --font-display: 'Segoe UI Variable Display', 'Segoe UI', 'Yu Gothic UI', 'Meiryo UI', 'Noto Sans JP',
+  --font-display:
+    'Segoe UI Variable Display', 'Segoe UI', 'Yu Gothic UI', 'Meiryo UI', 'Noto Sans JP',
     -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
   --font-mono: 'Cascadia Mono', Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
 
