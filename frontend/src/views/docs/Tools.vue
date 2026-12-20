@@ -6,108 +6,216 @@ const { locale } = useLocale()
 
 <template>
   <div v-if="locale === 'ja'">
-    <h1>7. ツール</h1>
+    <h1>ツール</h1>
 
     <h2>重複ファイル検出</h2>
     <p>
-      タイトルバー右の「Menu」ボタンにある「重複ファイル検出」から専用ウィンドウを開き、無駄なストレージ容量を占有している重複ファイルを見つけ出すことができます。
+      <strong>Menu</strong> &gt; <strong>重複ファイル検出</strong>
+      で、名前が違っても中身が同じファイルを探します。
     </p>
-    <ul>
+    <ol>
       <li>
-        <strong>ファイルのハッシュ値ベース</strong>:
-        ファイル名が異なっていても、中身が同じファイルを正確に検出します。
+        <strong>比較方法</strong> を選びます。<strong>先頭 1MB（高速）</strong>
+        は速い代わりに、まれに別のファイルを同じと判定することがあります。<strong
+          >ファイル全体（正確）</strong
+        >
+        は確実です。
       </li>
-      <li>
-        <strong>PreHashとFullHash</strong>:
-        高速な部分ハッシュ（PreHash）で概算の重複チェックを行い、疑わしいファイルに対して完全ハッシュ（FullHash）を行うことで、高速かつ正確な検出を実現しています。
-      </li>
-      <li>
-        重複グループ数や重複ファイル総数の分かりやすい表示により、不要なファイルの削除作業をサポートします。
-      </li>
-    </ul>
-
-    <h2>サムネイル管理</h2>
-    <p>MediaDeckのサムネイル生成と管理をサポートするツールです。</p>
-    <ul>
-      <li>
-        <strong>サムネイル一括再生成</strong>:
-        表示が崩れていたり、サイズを変更したい場合に、サムネイルをバックグラウンドで一括再生成できます。
-      </li>
-      <li>
-        <strong>サムネイルピッカー</strong>:
-        動画ファイルなどのサムネイルとして、自動抽出されたフレームではなく、好みのシーンをサムネイルとして選択・設定できます。
-      </li>
-    </ul>
-
-    <h2>ファイル変更の同期</h2>
+      <li><strong>検出開始</strong> を押すと、重複グループと、重複分の容量が表示されます。</li>
+      <li>残さないファイルはその場でごみ箱へ移動できます。</li>
+    </ol>
     <p>
-      エクスプローラーなど、MediaDeckの外部で行われたファイルの移動、削除、名前の変更を自動的に検出します。
+      比較に使うハッシュはバックグラウンドで計算します。まだ計算していないファイルは対象になりません。
+    </p>
+
+    <h2>ファイルの同期確認</h2>
+    <p>
+      エクスプローラーなど MediaDeck
+      の外でファイルが移動・名前変更・削除・追加されると、タイトルバーに
+      <strong>ファイル変更（N 件）</strong> が出ます。押すと <strong>ファイルの同期確認</strong>
+      が開きます。
     </p>
     <ul>
       <li>
-        変更が検出されると、タイトルバーにパルスアニメーション付きの通知ボタンが表示されます。
+        <strong>表示フィルター</strong> で、すべて・移動・削除・名前変更・追加を切り替えます。
       </li>
-      <li>通知をクリックすると同期ウィンドウが開き、変更内容をリストで確認できます。</li>
       <li>
-        変更内容をMediaDeckのデータベースに「反映」するか、または「無視」するかを個別、あるいは一括で選択できます。
+        項目ごとに <strong>反映</strong>（ライブラリを変更に合わせる）か
+        <strong>無視</strong> を選びます。<strong>表示中の項目をすべて反映</strong> /
+        <strong>表示中の項目をすべて無視</strong> でまとめて処理できます。
       </li>
-      <li>「移動のみ」「削除のみ」など、変更の種類に応じてフィルター表示が可能です。</li>
+      <li>移動や名前変更を反映すると、タグや評価はそのまま引き継がれます。</li>
+    </ul>
+
+    <h2>サムネイルを選ぶ</h2>
+    <p>
+      ファイルを 1 つ右クリックして <strong>サムネイルを再生成...</strong> を選ぶと、<strong
+        >サムネイル選択</strong
+      >
+      が開きます。
+    </p>
+    <ul>
+      <li>
+        動画: 好きな場面まで動かして <strong>再生成</strong>（<kbd>,</kbd> <kbd>.</kbd> で 1
+        コマ、<kbd>Shift</kbd>+<kbd>←</kbd> / <kbd>→</kbd> で 1 秒）
+      </li>
+      <li>PDF: ページ番号を指定</li>
+      <li>アーカイブ: 中の画像を選ぶ</li>
+      <li>フォルダグループ: 中のアイテムを選ぶ</li>
+      <li>どの種類でも <strong>別の画像を参照...</strong> で好きな画像を使えます</li>
+    </ul>
+    <p>新しいサムネイルを確認したら <strong>保存</strong> を押します。</p>
+
+    <h2>サムネイル一括再生成</h2>
+    <p>
+      複数のファイルを選んで <strong>サムネイルを再生成...</strong> を選ぶと、<strong
+        >サムネイル一括再生成</strong
+      >
+      が開きます。
+    </p>
+    <ul>
+      <li>メディアタイプごとに、動画の位置や PDF のページなどの作り方を設定します。</li>
+      <li>
+        <strong>今のサムネイルと同じ方法で作り直す</strong>:
+        今のサムネイルと同じ場面・ページ・画像で作り直します（サイズの設定を変えたときなど）。
+      </li>
+      <li>
+        <strong>読み込みエラーのファイルも再試行する</strong>:
+        以前読み込めなかったファイルも作り直します。
+      </li>
+    </ul>
+
+    <h2>統計</h2>
+    <p><strong>Menu</strong> &gt; <strong>統計</strong> で、ライブラリの内訳を見られます。</p>
+    <ul>
+      <li>
+        <strong>整理状況</strong>: タグなし・評価なし・見つからないファイル・撮影日時なしの件数
+      </li>
+      <li><strong>メディアタイプ別の件数と容量</strong></li>
+      <li><strong>撮影年別の件数</strong></li>
+      <li><strong>タグの使用回数（上位 30）</strong></li>
+    </ul>
+    <p>
+      項目をクリックすると、メインウィンドウの今のタブの検索条件がその条件に置き換わります。たとえば「タグなし」を押せば、タグを付けていないファイルの一覧になります。
+    </p>
+
+    <h2>バックグラウンドタスクとログ</h2>
+    <ul>
+      <li>
+        ステータスバーの <strong>バックグラウンドタスク</strong>
+        で、ファイルの登録・メタデータの更新・ハッシュの計算などの進み具合を確認できます。
+      </li>
+      <li>
+        エラーが記録されると、ステータスバーに件数が表示されます。押すと
+        <strong>ログコンソール</strong> が開きます（<strong>Menu</strong> &gt;
+        <strong>ヘルプ</strong> からも開けます）。
+      </li>
     </ul>
   </div>
 
   <div v-else>
-    <h1>7. Tools</h1>
+    <h1>Tools</h1>
 
-    <h2>Duplicate File Detection</h2>
+    <h2>Duplicate File Finder</h2>
     <p>
-      Open "Duplicate Detection" from the "Menu" button at the right of the title bar to locate
-      duplicate files consuming unnecessary storage space.
+      <strong>Menu</strong> &gt; <strong>Duplicate File Finder</strong> finds files with identical
+      content, even when their names differ.
+    </p>
+    <ol>
+      <li>
+        Choose how to <strong>Compare by</strong>. <strong>First 1 MB (fast)</strong> is quicker but
+        may occasionally treat different files as the same.
+        <strong>Whole file (accurate)</strong> is exact.
+      </li>
+      <li>
+        Select <strong>Start detection</strong> to see the duplicate groups and how much space the
+        duplicates take.
+      </li>
+      <li>Move the copies you don't need to the Recycle Bin right there.</li>
+    </ol>
+    <p>
+      The hashes used for comparison are calculated in the background. Files whose hash has not been
+      calculated yet are not included.
+    </p>
+
+    <h2>Review file changes</h2>
+    <p>
+      When files are moved, renamed, deleted, or added outside MediaDeck (for example in File
+      Explorer), <strong>File changes (N)</strong> appears in the title bar. Select it to open
+      <strong>Review file changes</strong>.
+    </p>
+    <ul>
+      <li>Use <strong>Show</strong> to switch between all, moved, deleted, renamed, and added.</li>
+      <li>
+        For each item, choose <strong>Apply</strong> (update the library to match) or
+        <strong>Ignore</strong>. <strong>Apply all shown</strong> and
+        <strong>Ignore all shown</strong> handle them together.
+      </li>
+      <li>When you apply a move or rename, tags and ratings are kept.</li>
+    </ul>
+
+    <h2>Choosing a thumbnail</h2>
+    <p>
+      Right-click one file and choose <strong>Regenerate thumbnail</strong> to open
+      <strong>Select thumbnail</strong>.
     </p>
     <ul>
       <li>
-        <strong>Hash-Based Comparison</strong>: Accurately identifies files with identical content
-        even if their filenames differ.
+        Videos: seek to a frame and select <strong>Regenerate</strong> (<kbd>,</kbd>
+        <kbd>.</kbd> move one frame, <kbd>Shift</kbd>+<kbd>←</kbd> / <kbd>→</kbd> one second)
       </li>
-      <li>
-        <strong>PreHash &amp; FullHash</strong>: Performs a fast partial hash check
-        (<code>PreHash</code>) first, followed by a complete hash verification
-        (<code>FullHash</code>) on potential matches for both speed and accuracy.
-      </li>
-      <li>
-        Displays duplicate group counts and total duplicate file counts to assist with cleanup.
-      </li>
+      <li>PDFs: enter a page number</li>
+      <li>Archives: choose an image inside</li>
+      <li>Folder groups: choose an item inside</li>
+      <li>For any type, <strong>Browse for image...</strong> lets you use any image</li>
     </ul>
+    <p>Check the new thumbnail, then select <strong>Save</strong>.</p>
 
-    <h2>Thumbnail Management</h2>
-    <p>Utilities for generating and customizing thumbnails in MediaDeck.</p>
-    <ul>
-      <li>
-        <strong>Bulk Thumbnail Regeneration</strong>: Regenerate thumbnails in the background when
-        appearances look broken or after changing thumbnail size settings.
-      </li>
-      <li>
-        <strong>Thumbnail Picker</strong>: Choose a specific frame from a video as its custom
-        thumbnail instead of relying on the automatically extracted frame.
-      </li>
-    </ul>
-
-    <h2>File Change Synchronization</h2>
+    <h2>Regenerating thumbnails in bulk</h2>
     <p>
-      Automatically detects file moves, deletions, and renames performed outside MediaDeck (such as
-      in File Explorer).
+      Select several files and choose <strong>Regenerate thumbnail</strong> to open
+      <strong>Regenerate thumbnails</strong>.
     </p>
     <ul>
       <li>
-        When external changes are detected, a pulsing notification button appears in the title bar.
+        Set how thumbnails are made for each media type, such as the video position or PDF page.
       </li>
       <li>
-        Clicking the notification opens the synchronization window where you can review all detected
-        changes in a list.
+        <strong>Recreate the same way as the current thumbnails</strong>: uses the same frame, page,
+        or image as each current thumbnail (useful after changing the thumbnail size).
       </li>
       <li>
-        Choose to "Apply" or "Ignore" changes in the MediaDeck database individually or in bulk.
+        <strong>Retry files with read errors</strong>: also tries files that could not be read
+        before.
       </li>
-      <li>Filter the list by change type (such as Moves only or Deletions only).</li>
+    </ul>
+
+    <h2>Statistics</h2>
+    <p><strong>Menu</strong> &gt; <strong>Statistics</strong> shows what is in your library.</p>
+    <ul>
+      <li>
+        <strong>Items to organize</strong>: counts of files with no tags, no rating, file not found,
+        and no date taken
+      </li>
+      <li><strong>Count and size by type</strong></li>
+      <li><strong>Count by year taken</strong></li>
+      <li><strong>Tag usage (top 30)</strong></li>
+    </ul>
+    <p>
+      Select an item to replace the search in the current tab of the main window with it. For
+      example, select "No tags" to list the files you have not tagged yet.
+    </p>
+
+    <h2>Background tasks and logs</h2>
+    <ul>
+      <li>
+        <strong>Background tasks</strong> in the status bar shows the progress of adding files,
+        updating metadata, calculating hashes, and more.
+      </li>
+      <li>
+        When errors are logged, their count appears in the status bar. Select it to open the
+        <strong>Log console</strong> (also in <strong>Menu</strong> &gt; <strong>Help</strong>).
+      </li>
     </ul>
   </div>
 </template>

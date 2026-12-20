@@ -6,77 +6,185 @@ const { locale } = useLocale()
 
 <template>
   <div v-if="locale === 'ja'">
-    <h1>6. 詳細情報・メタデータ</h1>
-
+    <h1>詳細ペインと評価</h1>
     <p>
-      メインウィンドウ右側の詳細ペイン（プロパティタブ）では、選択したファイルの詳細な情報を確認・編集できます。
+      右側の詳細ペインには、選択中のファイルの情報が表示されます。評価・説明・タグはここで編集します。
     </p>
 
-    <h2>プロパティの確認と編集</h2>
+    <h2>表示される情報</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>内容</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ファイル</strong></td>
+          <td>ファイル名と場所</td>
+        </tr>
+        <tr>
+          <td><strong>プロパティ</strong></td>
+          <td>
+            作成日時・更新日時・最終アクセス日時・登録日時・撮影日時、カメラ、レンズ、ファイルサイズ、解像度
+          </td>
+        </tr>
+        <tr>
+          <td><strong>評価</strong></td>
+          <td>クリックで設定します</td>
+        </tr>
+        <tr>
+          <td><strong>使用回数</strong></td>
+          <td>MediaDeck から開いた回数</td>
+        </tr>
+        <tr>
+          <td><strong>説明</strong></td>
+          <td>自由なメモ。<code>prop.Description</code> で検索できます</td>
+        </tr>
+        <tr>
+          <td><strong>タグ</strong></td>
+          <td><router-link to="/docs/tags">タグ</router-link> を参照</td>
+        </tr>
+        <tr>
+          <td><strong>メタデータ</strong></td>
+          <td>
+            展開すると、EXIF や動画の形式・コーデック・再生時間、PDF のページ数などを表示します
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      変更はすぐに保存されます。複数のファイルを選ぶと、評価・説明・タグをまとめて変えられます。値がファイルごとに違う項目は「（複数の値）」と表示されます。
+    </p>
+
+    <h2>撮影日時とカメラ</h2>
     <ul>
+      <li>撮影日時は、画像なら EXIF、動画ならファイルに記録された作成日時から読み取ります。</li>
       <li>
-        <strong>基本情報</strong>:
-        ファイル名、解像度、ファイルサイズ、作成日時などの基本的な情報を一目で確認できます。
+        記録がないファイルは空欄のままです（ファイルの作成日時などで代わりに埋めることはしません）。
       </li>
       <li>
-        <strong>複数選択時の集計</strong>:
-        複数のファイルを選択した状態では、合計ファイルサイズや共通のプロパティが集計されて表示されます。
-      </li>
-      <li>
-        <strong>評価 (Rate) の設定</strong>:
-        1〜5のスターでファイルを評価でき、フィルタリングやソートに活用できます。
-      </li>
-      <li>
-        <strong>説明 (Description) の編集</strong>:
-        ファイルごとに任意のテキスト説明を追加・編集できます。
-      </li>
-      <li>
-        <strong>使用回数</strong>: ファイルがプレビューされた回数などの統計情報も確認できます。
+        撮影日時・カメラ・レンズで並べ替え・グループ化・検索ができます（<code>prop.TakenTime</code>、<code
+          >prop.CameraModel</code
+        >
+        など）。
       </li>
     </ul>
 
-    <h2>メタデータの閲覧</h2>
+    <h2>メタデータを読み直す</h2>
     <p>
-      画像や動画ファイルに埋め込まれている高度なメタデータ（EXIF、XMP、IPTC等）を閲覧することができます。カメラの機種や撮影設定など、詳細な情報を確認したい場合に便利です。
+      ファイルを編集した後などは、右クリックの <strong>メタデータを更新</strong>
+      で情報を読み直します。地図で手動で設定した場所は、メタデータを更新しても残ります。
     </p>
+
+    <h2>読み込みエラー</h2>
+    <p>
+      壊れたファイルや中身を読めないアーカイブも、サムネイルなしで登録され、通知でお知らせします。詳細ペインには
+      <strong>読み込みエラー</strong> と、次のボタンが表示されます。
+    </p>
+    <ul>
+      <li>
+        <strong>再解析</strong>:
+        もう一度読み込みます。対応が改善された版に更新したあとにも使えます。
+      </li>
+      <li><strong>フォルダを開く</strong>: エクスプローラーでファイルを確認します。</li>
+    </ul>
+    <p>読み込みエラーのファイルは <code>prop.HealthStatus</code> で探せます。</p>
   </div>
 
   <div v-else>
-    <h1>6. Details &amp; Metadata</h1>
-
+    <h1>Details, ratings, and notes</h1>
     <p>
-      In the "Properties" tab of the right-hand Detail Pane, you can inspect and edit detailed
-      information for the selected files.
+      The detail pane on the right shows information about the selected files. Edit ratings,
+      descriptions, and tags here.
     </p>
 
-    <h2>Viewing &amp; Editing Properties</h2>
+    <h2>What it shows</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>File</strong></td>
+          <td>File name and location</td>
+        </tr>
+        <tr>
+          <td><strong>Properties</strong></td>
+          <td>
+            Date created, modified, accessed, added, and taken, camera, lens, file size, and
+            resolution
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Rating</strong></td>
+          <td>Select to set it</td>
+        </tr>
+        <tr>
+          <td><strong>Usage count</strong></td>
+          <td>How many times you opened the file from MediaDeck</td>
+        </tr>
+        <tr>
+          <td><strong>Description</strong></td>
+          <td>A free-form note. Search it with <code>prop.Description</code></td>
+        </tr>
+        <tr>
+          <td><strong>Tags</strong></td>
+          <td>See <router-link to="/docs/tags">Tags</router-link></td>
+        </tr>
+        <tr>
+          <td><strong>Metadata</strong></td>
+          <td>
+            Expand it to see EXIF, the format, codecs, and duration of videos, the page count of
+            PDFs, and more
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Changes are saved right away. Select several files to change their rating, description, or
+      tags together; fields that differ between them show "(Multiple values)".
+    </p>
+
+    <h2>Date taken and camera</h2>
     <ul>
       <li>
-        <strong>Basic Information</strong>: Check filename, resolution, file size, creation date,
-        and more at a glance.
+        The date taken comes from EXIF for images and from the creation date stored in the file for
+        videos.
       </li>
       <li>
-        <strong>Multi-Selection Aggregation</strong>: When multiple files are selected, total file
-        size and shared properties are summarized automatically.
+        If a file has none, it stays empty (MediaDeck does not fill it in with the file's own
+        dates).
       </li>
       <li>
-        <strong>Setting Ratings (Rate)</strong>: Rate files from 1 to 5 stars for use in filters and
-        sorting.
-      </li>
-      <li>
-        <strong>Editing Descriptions</strong>: Add or update custom text descriptions for individual
-        files.
-      </li>
-      <li>
-        <strong>Usage Count</strong>: View usage statistics such as how many times a file has been
-        previewed.
+        You can sort, group, and search by date taken, camera, and lens (for example
+        <code>prop.TakenTime</code> or <code>prop.CameraModel</code>).
       </li>
     </ul>
 
-    <h2>Viewing Embedded Metadata</h2>
+    <h2>Reading metadata again</h2>
     <p>
-      Browse rich metadata embedded in image and video files (EXIF, XMP, IPTC, etc.), making it easy
-      to check camera models, exposure settings, and other capture details.
+      After editing a file, choose <strong>Update metadata</strong> in its right-click menu to read
+      it again. A location you set by hand on the map is kept.
     </p>
+
+    <h2>Read errors</h2>
+    <p>
+      Broken files and archives whose contents cannot be read are still added, without a thumbnail,
+      and a notification tells you about them. The detail pane shows
+      <strong>Read error</strong> with these buttons:
+    </p>
+    <ul>
+      <li>
+        <strong>Reanalyze</strong>: reads the file again, for example after updating to a version
+        with better support.
+      </li>
+      <li><strong>Open file location</strong>: shows the file in File Explorer.</li>
+    </ul>
+    <p>Find files with read errors with <code>prop.HealthStatus</code>.</p>
   </div>
 </template>

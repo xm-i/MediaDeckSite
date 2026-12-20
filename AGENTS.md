@@ -79,7 +79,7 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
   - `frontend/src/router/index.ts` — ルート定義（`routes` と `scrollBehavior` を export。`/docs/*` は `docs/pages.ts` から生成）
   - `frontend/src/views/HomeView.vue` — ランディングページ（ヒーロー＋アプリ画面、主な機能、マップと表示モード、対応ファイル、動作環境）。文言は `messages`（ja / en）にまとめている
   - `frontend/src/views/DocsView.vue` — ドキュメント共通レイアウト（サイドバー、768px 未満のモバイルドロワー、`.docs-content` 向けグローバルスタイル）
-  - `frontend/src/views/docs/*.vue` — ドキュメント各ページ（9 ページ構成）
+  - `frontend/src/views/docs/*.vue` — ドキュメント各ページ（13 ページ。目次は `docs/pages.ts` の `group` で「使い始める／整理する／探す／見る／ツールと設定」に分かれる）
   - `frontend/src/images/` — ロゴなどサイト用の画像アセット（ES import で参照）
   - `frontend/src/assets/screenshots/` — アプリの画面写真（PNG）。`components/AppScreenshot.vue` の `name` で参照し、ビルド時に幅違いの WebP（srcset）へ変換される。未配置の画像は開発中だけ撮影内容のメモ枠を表示し、本番では表示しない
   - `frontend/public/` — そのまま配信するファイル（`favicon.ico`、共有用画像 `og.png`、`robots.txt`）
@@ -103,8 +103,9 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
 3. **UI・デザイン編集時のスキル適用**
    - UI の新規構築・CSS 調整・レスポンシブ改善・デザインレビューを行う場合は、ワークスペーススキル `.agents/skills/anti-slop-design/SKILL.md`（`anti-slop-design`）を読み込み、記載された設計原則・アクセシビリティ基準・品質ゲートに沿って作業する。
 4. **ドキュメントページの追加・更新**
-   - `frontend/src/views/docs/*.vue` は `<template>` 中心のシンプルな HTML（`h1`, `h2`, `h3`, `p`, `ul`, `table`, `code`）で記述し、スタイルは `frontend/src/views/DocsView.vue` の `.docs-content` ルールに合わせる。
-   - ページを追加・削除・パス変更する場合は **`frontend/src/docs/pages.ts`** だけを更新する（ルーター・目次・メタ情報・sitemap はここから作られる）。
+   - `frontend/src/views/docs/*.vue` は `<template>` 中心のシンプルな HTML（`h1`, `h2`, `h3`, `p`, `ul`, `ol`, `table`, `code`, `kbd`、補足は `<div class="note">`）で記述し、スタイルは `frontend/src/views/DocsView.vue` の `.docs-content` ルールに合わせる。
+   - ページを追加・削除・パス変更する場合は **`frontend/src/docs/pages.ts`** だけを更新する（ルーター・目次・メタ情報・sitemap はここから作られる）。公開済みのパスを変えるときは `router/index.ts` に旧パスからのリダイレクトを足す。
+   - 画面の項目名はアプリの表示（`MediaDeck/Strings/{ja,en}/Resources.resw`）と同じ言葉で書き、英語版は英語 UI の表記に合わせる。
    - MediaDeck 本体の仕様・機能に関する記述は `mediadeck_docs_info.md` と整合性を取り、確認できない機能や仕様を推測で追加しない。
 5. **配列・インデックスアクセス**
    - `noUncheckedIndexedAccess` が有効なため、配列や Record へのインデックスアクセス時は `undefined` の可能性を考慮して型安全に扱う。

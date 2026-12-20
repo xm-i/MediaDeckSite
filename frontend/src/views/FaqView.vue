@@ -80,9 +80,9 @@ const messages: Record<Locale, { title: string; lead: string; groups: FaqGroup[]
             },
             {
               id: 'delete',
-              q: '「ライブラリから外す」と「ごみ箱へ移動」の違いは？',
+              q: '「データベースから削除」と「ごみ箱へ移動」の違いは？',
               a: [
-                'Delete キーなどで行う「ライブラリから外す」は、ライブラリの登録だけを消し、ファイル自体は残します。「ごみ箱へ移動」は、ファイルを Windows のごみ箱へ移動します。',
+                '「データベースから削除」（Delete キー）は、ライブラリの登録だけを消し、ファイル自体は残します。「ごみ箱へ移動」は、ファイルを Windows のごみ箱へ移動します。どちらも、MediaDeck に登録したタグや評価などの情報は消えます。',
               ],
             },
             {
@@ -204,9 +204,9 @@ const messages: Record<Locale, { title: string; lead: string; groups: FaqGroup[]
             },
             {
               id: 'delete',
-              q: 'What is the difference between "remove from library" and "move to Recycle Bin"?',
+              q: 'What is the difference between "Remove from database" and "Move to Recycle Bin"?',
               a: [
-                'Removing from the library (for example with the Delete key) only drops the file from the library and keeps the file itself. Moving to the Recycle Bin sends the file to the Windows Recycle Bin.',
+                '"Remove from database" (the Delete key) only removes the file from the library and keeps the file itself. "Move to Recycle Bin" sends the file to the Windows Recycle Bin. Either way, the tags, rating, and other information in MediaDeck are lost.',
               ],
             },
             {

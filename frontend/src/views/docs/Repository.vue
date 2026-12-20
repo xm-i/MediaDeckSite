@@ -6,67 +6,182 @@ const { locale } = useLocale()
 
 <template>
   <div v-if="locale === 'ja'">
-    <h1>3. リポジトリ管理</h1>
-
+    <h1>フォルダとアルバム</h1>
     <p>
-      MediaDeckでは、メディアファイルを管理するために「フォルダリポジトリ」と「アルバムリポジトリ」の2つのモードを利用できます。これらは左上のリポジトリペインから切り替えることができます。
+      左ペインの <strong>フォルダ</strong> と <strong>アルバム</strong>
+      で、表示する範囲を選びます。選んだ範囲には、検索欄の条件やフィルターがさらにかかります。
     </p>
 
-    <h2>フォルダリポジトリ</h2>
-    <p>ファイルシステムのディレクトリ構造をそのままツリー表示するモードです。</p>
+    <h2>フォルダ管理</h2>
+    <p>
+      <strong>Menu</strong> &gt; <strong>フォルダ管理</strong>
+      で、ライブラリに入れるフォルダを登録します。
+    </p>
     <ul>
-      <li>フォルダを選択すると、そのフォルダ内のファイルが表示範囲として絞り込まれます。</li>
-      <li>サブフォルダ内のファイルを含めるかどうかの選択も可能です。</li>
-      <li>スキャン対象のフォルダは「フォルダマネージャー」から登録・編集・削除できます。</li>
+      <li><strong>追加</strong>: フォルダを登録します。</li>
+      <li>
+        <strong>すべてスキャン</strong> / <strong>このフォルダをスキャン</strong>:
+        新しいファイルを探して登録します。
+      </li>
+      <li>
+        <strong>起動時に自動でスキャンする</strong>: MediaDeck
+        の起動時にそのフォルダをスキャンします。
+      </li>
+      <li>
+        <strong>サブフォルダをグループ化</strong>: すぐ下のサブフォルダを、それぞれ 1
+        つのアイテム（フォルダグループ）として登録します。1
+        話ずつのフォルダに分かれた動画や、ページの画像が入ったフォルダを 1
+        つの作品として扱うときに使います。
+      </li>
+      <li>
+        <strong>このフォルダの登録を解除</strong>:
+        フォルダをライブラリから外します。ファイル自体は削除されません。
+      </li>
     </ul>
+    <p>
+      登録後は、エクスプローラーなどでのファイルの追加・移動・名前変更・削除も検出します（<router-link
+        to="/docs/tools"
+        >ファイルの同期確認</router-link
+      >）。
+    </p>
 
-    <h2>アルバムリポジトリ</h2>
-    <p>ユーザーが自由に作成できる仮想的なグループ（アルバム）でファイルを管理するモードです。</p>
+    <h2>フォルダの一覧</h2>
     <ul>
       <li>
-        ファイルを右クリックして「アルバムへ追加」から、既存のアルバムや新しいアルバムに追加できます。
+        登録フォルダがツリーで表示されます。フォルダをクリックすると、その中のファイルに切り替わります。
       </li>
-      <li>アルバムは階層構造（<code>/</code> 区切り）に対応しており、整理しやすくなっています。</li>
+      <li><strong>サブフォルダを含める</strong>: 下の階層のファイルもまとめて表示します。</li>
+      <li>
+        <strong>フォルダグループの中身も表示</strong>:
+        フォルダグループの中のファイルは普段は隠れています。オンにすると個別のファイルとしても表示します（そのフォルダグループのフォルダを開いたときは自動で表示されます）。
+      </li>
+      <li>右クリックの <strong>エクスプローラーで開く</strong> でフォルダを開けます。</li>
     </ul>
 
-    <h2>フォルダマネージャー</h2>
+    <h2>アルバム</h2>
     <p>
-      タイトルバー右の「Menu」ボタンにある「フォルダマネージャー」から、MediaDeckに読み込ませる対象のルートフォルダを一元管理できます。ここで登録されたフォルダがスキャンされ、データベースに情報が構築されます。
+      アルバムは、フォルダとは別にファイルをまとめる入れ物です。ファイルは移動せず、1
+      つのファイルを複数のアルバムに入れられます。
     </p>
+    <ul>
+      <li>
+        <strong>アルバムを作成</strong>（右クリックでは
+        <strong>アルバムを新規作成...</strong>）で作ります。<strong>アルバムパス</strong> に
+        <code>旅行/2024</code> のように入れると階層にできます。
+      </li>
+      <li>
+        ファイルを右クリックして <strong>アルバムへ追加</strong>
+        を選ぶか、ファイルを左ペインのアルバムにドロップして追加します。
+      </li>
+      <li><strong>サブアルバムを含める</strong> で、下の階層のアルバムもまとめて表示します。</li>
+      <li>
+        アルバムの右クリックで <strong>名前を変更...</strong>・<strong>アルバムを削除...</strong>
+        ができます。アルバムを削除してもファイルは消えません。
+      </li>
+    </ul>
+
+    <h2>スマートアルバム</h2>
+    <p>
+      スマートアルバムは、検索条件を保存したアルバムです。開くたびにその条件で検索し直すので、新しく登録したファイルも自動で入ります。アルバムの一覧に、通常のアルバムとはアイコンを変えて表示されます。
+    </p>
+    <ul>
+      <li>
+        検索欄に条件を入れてから、ツールバーの保存ボタン、またはアルバムの右クリックの
+        <strong>現在の検索条件をスマートアルバムとして保存...</strong> で作ります。
+      </li>
+      <li>
+        条件を変えたいときは、検索し直してからスマートアルバムを右クリックし、<strong
+          >現在の検索条件で更新</strong
+        >
+        を選びます。
+      </li>
+    </ul>
   </div>
 
   <div v-else>
-    <h1>3. Repository Management</h1>
-
+    <h1>Folders and albums</h1>
     <p>
-      MediaDeck provides two repository modes for organizing your media files: "Folder Repository"
-      and "Album Repository". You can switch between them in the top-left Repository Pane.
+      Use <strong>folders</strong> and <strong>albums</strong> in the left pane to choose what to
+      show. Search conditions and filters are then applied within that selection.
     </p>
-
-    <h2>Folder Repository</h2>
-    <p>Displays your filesystem directory structure directly as a navigable tree.</p>
-    <ul>
-      <li>Selecting a folder narrows the displayed view to the files inside that folder.</li>
-      <li>You can toggle whether files inside subfolders are included.</li>
-      <li>Scan target folders can be registered, edited, and removed in the "Folder Manager".</li>
-    </ul>
-
-    <h2>Album Repository</h2>
-    <p>Organizes files into flexible, virtual groups (albums) that you can create freely.</p>
-    <ul>
-      <li>
-        Right-click files and choose "Add to Album" to add them to an existing album or a new one.
-      </li>
-      <li>
-        Albums support hierarchical nesting using <code>/</code> separators for clean organization.
-      </li>
-    </ul>
 
     <h2>Folder Manager</h2>
     <p>
-      Open "Folder Manager" from the "Menu" button at the right of the title bar to centrally manage
-      the root folders scanned by MediaDeck. Registered folders are scanned and indexed into the
-      library database.
+      Add the folders for your library in <strong>Menu</strong> &gt;
+      <strong>Folder Manager</strong>.
     </p>
+    <ul>
+      <li><strong>Add</strong>: adds a folder.</li>
+      <li>
+        <strong>Scan all</strong> / <strong>Scan this folder</strong>: looks for new files and adds
+        them.
+      </li>
+      <li>
+        <strong>Scan automatically on startup</strong>: scans the folder each time MediaDeck starts.
+      </li>
+      <li>
+        <strong>Group subfolders</strong>: adds each subfolder directly below as one item (a folder
+        group). Use it for a series split into one folder per episode, or a folder of page images
+        that belong together.
+      </li>
+      <li>
+        <strong>Remove this folder</strong>: removes the folder from the library. The files
+        themselves are not deleted.
+      </li>
+    </ul>
+    <p>
+      Once a folder is added, files added, moved, renamed, or deleted in File Explorer are detected
+      too (see <router-link to="/docs/tools">Review file changes</router-link>).
+    </p>
+
+    <h2>Folder list</h2>
+    <ul>
+      <li>Your library folders appear as a tree. Select a folder to show the files in it.</li>
+      <li><strong>Include subfolders</strong>: also shows files in folders below it.</li>
+      <li>
+        <strong>Show folder group contents</strong>: files inside a folder group are normally
+        hidden. Turn this on to show them as individual files too (they are shown automatically when
+        you open the folder group's own folder).
+      </li>
+      <li>Right-click a folder and choose <strong>Open in File Explorer</strong> to open it.</li>
+    </ul>
+
+    <h2>Albums</h2>
+    <p>
+      Albums collect files independently of folders. Files are not moved, and one file can be in
+      several albums.
+    </p>
+    <ul>
+      <li>
+        Create one with <strong>Create album</strong> (or <strong>Create new album...</strong> in
+        the right-click menu). Enter an <strong>Album path</strong> such as
+        <code>Travel/2024</code> to nest it.
+      </li>
+      <li>
+        Add files with <strong>Add to album</strong> in their right-click menu, or drop them onto an
+        album in the left pane.
+      </li>
+      <li><strong>Include subalbums</strong> also shows files in albums below it.</li>
+      <li>
+        Right-click an album to <strong>Rename...</strong> or <strong>Delete album...</strong>.
+        Deleting an album does not delete its files.
+      </li>
+    </ul>
+
+    <h2>Smart albums</h2>
+    <p>
+      A smart album is a saved search. It runs the search again each time you open it, so newly
+      added files appear automatically. Smart albums sit in the album list with their own icon.
+    </p>
+    <ul>
+      <li>
+        Enter conditions in the search bar, then use the save button in the toolbar, or right-click
+        the album list and choose <strong>Save current search as smart album...</strong>.
+      </li>
+      <li>
+        To change the conditions, search again, right-click the smart album, and choose
+        <strong>Update with current search</strong>.
+      </li>
+    </ul>
   </div>
 </template>
