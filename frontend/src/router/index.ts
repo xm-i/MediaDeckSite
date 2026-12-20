@@ -27,6 +27,11 @@ export const routes: RouteRecordRaw[] = [
     name: 'feedback',
     component: () => import('../views/FeedbackView.vue'),
   },
+  {
+    path: '/privacy',
+    name: 'privacy',
+    component: () => import('../views/PrivacyView.vue'),
+  },
   // ページを移動・改名したときは、旧パスからのリダイレクトをここに追加する
   // 例: { path: '/docs/old-name', redirect: '/docs/new-name' },
   {

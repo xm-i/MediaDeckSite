@@ -141,6 +141,7 @@ const t = computed(() =>
         sendAnother: '別のフィードバックを送る',
         backHome: 'トップページへ戻る',
         privacyNote: '送信された内容は開発者へ通知され、製品改善の目的でのみ利用されます。',
+        privacyLink: 'プライバシーポリシー',
       }
     : {
         heading: 'Send Feedback',
@@ -204,6 +205,7 @@ const t = computed(() =>
         sendAnother: 'Send another feedback',
         backHome: 'Back to home',
         privacyNote: 'Your submission is sent to the developer and used only to improve MediaDeck.',
+        privacyLink: 'Privacy Policy',
       },
 )
 
@@ -884,7 +886,10 @@ onUnmounted(() => {
         </div>
 
         <div class="form-footer">
-          <p class="privacy-note">{{ t.privacyNote }}</p>
+          <p class="privacy-note">
+            {{ t.privacyNote }}
+            <router-link to="/privacy" class="privacy-link">{{ t.privacyLink }}</router-link>
+          </p>
           <button type="submit" class="btn btn-primary btn-lg submit-btn" :disabled="!canSubmit">
             <svg
               v-if="isSubmitting"
@@ -1325,6 +1330,12 @@ onUnmounted(() => {
   gap: 16px;
   padding-top: 8px;
   border-top: 1px solid var(--border-subtle);
+}
+
+.privacy-link {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .privacy-note {

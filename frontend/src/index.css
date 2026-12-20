@@ -395,6 +395,11 @@ kbd {
   border-top: 1px solid var(--border-subtle);
 }
 
+.prose td:first-child,
+.prose th:first-child {
+  min-width: 7em;
+}
+
 .prose th {
   color: var(--text-primary);
   font-weight: 600;

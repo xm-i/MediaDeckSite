@@ -33,6 +33,13 @@ export const staticPages: Record<string, PageMeta> = {
       en: 'Download MediaDeck from Microsoft Store or as a portable zip. Free, for Windows 10 (1809) or later and Windows 11, x64 and ARM64.',
     },
   },
+  '/privacy': {
+    title: { ja: 'プライバシーポリシー', en: 'Privacy Policy' },
+    description: {
+      ja: 'MediaDeck のアプリ本体とサイトで扱う情報（フィードバックで受け取る内容、外部との通信）について。',
+      en: 'What information the MediaDeck app and website handle, including feedback and network connections.',
+    },
+  },
   '/feedback': {
     title: { ja: 'フィードバック', en: 'Feedback' },
     description: {
