@@ -59,13 +59,13 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
 
 - `MediaDeckSite.sln` — .NET ソリューションファイル
 - `frontend/` — Vue 3 + Vite フロントエンド
-  - `frontend/index.html` — エントリー HTML（`lang="ja"`、Google Fonts `Inter` / `Outfit` 読み込み）
+  - `frontend/index.html` — エントリー HTML（`lang="ja"`、`color-scheme: light dark`、Windows 以外向けに Google Fonts `Noto Sans JP` を読み込み）
   - `frontend/vite.config.ts` — Vite 設定（`/api` を `http://localhost:5000` へプロキシ）
   - `frontend/src/main.ts` — アプリ初期化とルーター登録
   - `frontend/src/App.vue` — 共通レイアウト（固定ナビゲーションバー、768px 未満のモバイルメニュー、フッター、`<router-view />`）
-  - `frontend/src/index.css` — ダークテーマの CSS 変数（`--bg-color: #0c0e12`, `--accent-color: #00a3ff` 等）、`.glass-panel`、アニメーション定義
+  - `frontend/src/index.css` — デザイントークン（Fluent 準拠。OS のライト／ダークに `light-dark()` で追従、Windows 既定アクセント `#005fb8` / `#60cdff`、角丸 4/8px、4px グリッドの余白、文字サイズ）とボタン等の共通クラス。色は各コンポーネントに直接書かずトークンを使う
   - `frontend/src/router/index.ts` — `/`（`HomeView`）および `/docs/*`（遅延読み込み）のルート定義
-  - `frontend/src/views/HomeView.vue` — ランディングページ（ヒーロー、スクリーンショット、機能カード、マップ紹介、対応メディア、技術スタック）
+  - `frontend/src/views/HomeView.vue` — ランディングページ（ヒーロー＋アプリ画面、主な機能、マップと表示モード、対応ファイル、動作環境）。文言は `messages`（ja / en）にまとめている
   - `frontend/src/views/DocsView.vue` — ドキュメント共通レイアウト（サイドバー、768px 未満のモバイルドロワー、`.docs-content` 向けグローバルスタイル）
   - `frontend/src/views/docs/*.vue` — ドキュメント各ページ（9 ページ構成）
   - `frontend/src/images/` — サイト・ロゴ用の画像アセット（ES import で参照）
@@ -83,20 +83,22 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
 
 1. **日本語での記述**
    - サイト上の UI テキスト・ドキュメント本文は日本語で記述する（`prop.Width` やツール名・技術固有名詞などの識別子は原語のまま）。
-2. **UI・デザイン編集時のスキル適用**
+2. **デザインの方向性**
+   - サイトはアプリ本体（WinUI 3 / Fluent）と同じ見た目の言葉で作る（Issue #11）。OS のライト／ダーク両方で確認し、アイコン入りカードの並び・方眼背景・見出し上の小ラベル・偽のミニ UI は使わず、アプリの実画面と罫線・余白で構成する。
+3. **UI・デザイン編集時のスキル適用**
    - UI の新規構築・CSS 調整・レスポンシブ改善・デザインレビューを行う場合は、ワークスペーススキル `.agents/skills/anti-slop-design/SKILL.md`（`anti-slop-design`）を読み込み、記載された設計原則・アクセシビリティ基準・品質ゲートに沿って作業する。
-3. **ドキュメントページの追加・更新**
+4. **ドキュメントページの追加・更新**
    - `frontend/src/views/docs/*.vue` は `<template>` 中心のシンプルな HTML（`h1`, `h2`, `h3`, `p`, `ul`, `table`, `code`）で記述し、スタイルは `frontend/src/views/DocsView.vue` の `.docs-content` ルールに合わせる。
    - ページを追加・削除・パス変更する場合は、**`frontend/src/router/index.ts` の `children`** と **`frontend/src/views/DocsView.vue` の `navItems`** を必ず両方同時に更新する。
    - MediaDeck 本体の仕様・機能に関する記述は `mediadeck_docs_info.md` と整合性を取り、確認できない機能や仕様を推測で追加しない。
-4. **配列・インデックスアクセス**
+5. **配列・インデックスアクセス**
    - `noUncheckedIndexedAccess` が有効なため、配列や Record へのインデックスアクセス時は `undefined` の可能性を考慮して型安全に扱う。
-5. **生成物の扱い**
+6. **生成物の扱い**
    - `frontend/dist/`、`*.tsbuildinfo`、`bin/`、`obj/`、`publish/` などのビルド生成物・キャッシュは `.gitignore` 対象のためコミットしない。
 
 ## Git・デプロイ運用
 
-- **デフォルトブランチ**: `main`
+- **デフォルトブランチ**: `develop`（PR は develop 向け）
 - **自動デプロイの注意点**: `.github/workflows/deploy.yml` により、**任意の Git タグのプッシュ（`tags: "*"`）または `workflow_dispatch` がトリガーとなって本番サーバー（`/opt/mediadeck.xm-i.net/`）へ `publish/`（ASP.NET Core 発行成果物＋`wwwroot/`）が `rsync -avz --delete` でデプロイ**されます。
   - タグ形式の例: `v1.0.0`, `v1.0.1`, `v1.0.2`, `v1.0.3`
   - CI では `frontend/` で `VITE_APP_ENV=production` を指定して `npm ci` → `npm run build` を実行した後、`dotnet publish backend/MediaDeckSite.csproj -c Release -o publish` を実行します。

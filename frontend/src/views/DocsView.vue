@@ -190,7 +190,7 @@ onUnmounted(() => {
     <main class="docs-main">
       <div class="docs-article-column">
         <nav class="docs-breadcrumb" :aria-label="t.breadcrumbAriaLabel">
-          <router-link to="/docs" class="breadcrumb-root mono">Docs</router-link>
+          <router-link to="/docs" class="breadcrumb-root">Docs</router-link>
           <span class="breadcrumb-sep" aria-hidden="true">/</span>
           <span class="breadcrumb-current">{{ currentTitle }}</span>
         </nav>
@@ -309,20 +309,20 @@ onUnmounted(() => {
   font-size: 0.875rem;
   font-weight: 500;
   transition:
-    color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+    color 140ms var(--ease-out),
+    background-color 140ms var(--ease-out),
+    border-color 140ms var(--ease-out);
 }
 
 .docs-nav a:hover {
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: var(--fill-hover);
   color: var(--text-primary);
 }
 
 .docs-nav a.active {
   background-color: var(--accent-subtle);
-  border-left-color: var(--accent-primary);
-  color: var(--accent-primary);
+  border-left-color: var(--accent-text);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -349,7 +349,7 @@ onUnmounted(() => {
 }
 
 .breadcrumb-root:hover {
-  color: var(--accent-primary);
+  color: var(--accent-text);
 }
 
 .breadcrumb-current {
@@ -376,9 +376,9 @@ onUnmounted(() => {
   border-radius: var(--radius-md);
   text-decoration: none;
   transition:
-    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 80ms cubic-bezier(0.23, 1, 0.32, 1);
+    border-color 140ms var(--ease-out),
+    background-color 140ms var(--ease-out),
+    transform 80ms var(--ease-out);
 }
 
 .pager-card:hover {
@@ -411,7 +411,7 @@ onUnmounted(() => {
 
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: opacity 180ms var(--ease-out);
 }
 
 .fade-enter-from,
@@ -453,11 +453,11 @@ onUnmounted(() => {
     font-size: 0.875rem;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--shadow-flyout);
     transition:
-      border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-      background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-      transform 80ms cubic-bezier(0.23, 1, 0.32, 1);
+      border-color 140ms var(--ease-out),
+      background-color 140ms var(--ease-out),
+      transform 80ms var(--ease-out);
   }
 
   .docs-mobile-menu-btn:hover {
@@ -505,12 +505,12 @@ onUnmounted(() => {
     z-index: 2000;
     padding: 16px;
     transform: translateX(-100%);
-    transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    transition: transform 200ms var(--ease-out);
     display: flex;
     flex-direction: column;
     gap: 12px;
     overflow-y: auto;
-    box-shadow: 16px 0 40px rgba(0, 0, 0, 0.65);
+    box-shadow: var(--shadow-flyout);
   }
 
   .docs-sidebar.mobile-open {
@@ -543,13 +543,13 @@ onUnmounted(() => {
     align-items: center;
     justify-content: center;
     transition:
-      color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-      background-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+      color 140ms var(--ease-out),
+      background-color 140ms var(--ease-out);
   }
 
   .close-btn:hover {
     color: var(--text-primary);
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: var(--fill-hover);
   }
 
   .docs-nav a {
@@ -559,7 +559,7 @@ onUnmounted(() => {
   .docs-mobile-overlay {
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: var(--overlay);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     z-index: 1999;
@@ -631,12 +631,11 @@ onUnmounted(() => {
 
 .docs-content code {
   font-family: var(--font-mono);
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  color: var(--accent-primary);
-  padding: 2px 6px;
-  border-radius: var(--radius-xs);
-  font-size: 0.85em;
+  background-color: var(--fill-hover);
+  color: var(--text-primary);
+  padding: 1px 4px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875em;
 }
 
 .docs-content table {
