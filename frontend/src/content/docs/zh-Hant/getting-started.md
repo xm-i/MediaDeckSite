@@ -11,14 +11,14 @@ MediaDeck 是一款適用於 Windows 的應用程式，只要登錄電腦上存�
 
 - Windows 10 版本 1809 以上，或 Windows 11
 - x64 或 ARM64
-- 顯示語言: 英文、日文、簡體中文、繁體中文、韓文、德文、西班牙文、法文、葡萄牙文（巴西）、俄文、義大利文
+- 顯示語言：英文、日文、簡體中文、繁體中文、韓文、德文、西班牙文、法文、葡萄牙文（巴西）、俄文、義大利文
 
 ## 安裝
 
 請選擇以下其中一種方式。兩者功能完全相同，也都能直接從應用程式內更新。
 
-- **Microsoft Store 版（推薦）**: 從 [Microsoft Store](https://apps.microsoft.com/detail/9p4g7d3p2xm4) 安裝。
-- **可攜版**: 從[下載](/download)頁面下載 zip 檔案，解壓縮到任意位置後執行 `MediaDeck.exe`。首次啟動時可能會顯示 SmartScreen 警告（依序按一下 [其他資訊] → [仍要執行]）。
+- **Microsoft Store 版（推薦）**：從 [Microsoft Store](https://apps.microsoft.com/detail/9p4g7d3p2xm4) 安裝。
+- **可攜版**：從[下載](/download)頁面下載 zip 檔案，解壓縮到任意位置後執行 `MediaDeck.exe`。首次啟動時可能會顯示 SmartScreen 警告（依序按一下 [其他資訊] → [仍要執行]）。
 
 ## 第一次登錄資料夾
 

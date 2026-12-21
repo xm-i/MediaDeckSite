@@ -20,6 +20,7 @@ const common: CommonMessages = {
   faq: '常见问题',
   changelog: '更新日志',
   privacy: '隐私政策',
+  separator: '·',
   licenseTemplate: 'MediaDeck 是基于 {license} 发布的自由软件。',
   notFound: {
     title: '找不到页面',

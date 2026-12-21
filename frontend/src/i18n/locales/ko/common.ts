@@ -20,7 +20,8 @@ const common: CommonMessages = {
   faq: '자주 묻는 질문',
   changelog: '변경 로그',
   privacy: '개인정보 처리방침',
-  licenseTemplate: 'MediaDeck은 {license}에 따라 배포되는 무료 소프트웨어입니다.',
+  separator: '·',
+  licenseTemplate: 'MediaDeck은 {license}에 따라 배포되는 자유 소프트웨어입니다.',
   notFound: {
     title: '페이지를 찾을 수 없습니다',
     body: '찾으시는 페이지가 이동되었거나 삭제되었을 수 있습니다. URL을 확인하거나 아래 링크를 이용해 주세요.',

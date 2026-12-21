@@ -20,6 +20,7 @@ const common: CommonMessages = {
   faq: 'Частые вопросы',
   changelog: 'История изменений',
   privacy: 'Конфиденциальность',
+  separator: '·',
   licenseTemplate:
     'MediaDeck — свободное программное обеспечение, распространяемое по лицензии {license}.',
   notFound: {

@@ -39,6 +39,8 @@ export interface CommonMessages {
   faq: string
   changelog: string
   privacy: string
+  /** 同じ行に並べるリンクの区切り記号（ja は「・」、ほかは「·」） */
+  separator: string
   /** `{license}` プレースホルダーに GNU GPL v3.0 のリンクを差し込む */
   licenseTemplate: string
   notFound: {
@@ -204,7 +206,8 @@ export interface FeedbackMessages {
 export interface ChangelogMessages {
   title: string
   lead: string
-  released: string
+  /** 公開日（その言語の書き方に整形済み）を含む「公開: 〜」の文 */
+  released: (date: string) => string
   onGitHub: string
   untranslatedEnOnly: string
   untranslatedJaOnly: string

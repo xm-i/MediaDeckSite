@@ -7,6 +7,8 @@ lastUpdated: '2026-12-21'
 
 Última actualización: 2026-12-21
 
+Esta página es una traducción del original en japonés. En caso de discrepancia, prevalecerá la versión japonesa.
+
 ## La aplicación
 
 MediaDeck crea la biblioteca leyendo los archivos de las carpetas que usted registra en su PC. El contenido de la biblioteca (archivos, etiquetas, clasificaciones, notas, ubicaciones de fotos, base de datos y miniaturas) se guarda únicamente en su PC y nunca se envía fuera, ni siquiera al desarrollador. Tampoco incluye telemetría ni envío automático de estadísticas de uso.

@@ -23,10 +23,15 @@ const SITE_URL = 'https://mediadeck.xm-i.net'
 /** sitemap に載せる論理パスごとの存在言語 */
 const sitemapEntries = new Map<string, Set<string>>()
 
-/** 404 ページを dist/404.html に置く（vite-ssg は dist/404/index.html に書き出す） */
-function moveNotFoundPage(): void {
-  renameSync(`${distDir}/404/index.html`, `${distDir}/404.html`)
-  rmSync(`${distDir}/404`, { recursive: true })
+/** 404 ページの書き出し元（プレフィックスなしと各言語） */
+const notFoundRoutes = ['/404', ...LOCALE_LIST.map((config) => `/${config.slug}/404`)]
+
+/** 404 ページを dist/404.html・dist/<lang>/404.html に置く（vite-ssg は <パス>/index.html に書き出す） */
+function moveNotFoundPages(): void {
+  for (const route of notFoundRoutes) {
+    renameSync(`${distDir}${route}/index.html`, `${distDir}${route}.html`)
+    rmSync(`${distDir}${route}`, { recursive: true })
+  }
 }
 
 /** hreflang（xhtml:link）付きの sitemap.xml を書き出す */
@@ -92,12 +97,13 @@ export default defineConfig({
       return html
     },
     // 動的ルートは書き出されないので、404 ページ用にどのルートにも当たらないパスを足す
+    // （言語プレフィックス付きの 404 は、その言語の文言で書き出してサーバーが出し分ける）
     includedRoutes: (paths) => [
       ...new Set(paths.filter((path) => !path.includes(':'))),
-      '/404',
+      ...notFoundRoutes,
     ],
     onFinished() {
-      moveNotFoundPage()
+      moveNotFoundPages()
       writeSitemap()
     },
   },

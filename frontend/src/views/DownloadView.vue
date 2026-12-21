@@ -5,13 +5,14 @@ import { useLocale } from '@/i18n'
 import { GITHUB_URL, PORTABLE_ZIP_URL, RELEASES_URL, STORE_URL } from '@/links'
 import { formatReleaseDate, latestRelease } from '@/data/releases'
 
-const { messages } = useLocale()
+const { localeConfig, messages } = useLocale()
 const t = computed(() => messages.value.download)
-const latestText = computed(() =>
-  latestRelease
-    ? t.value.latest(latestRelease.tag, formatReleaseDate(latestRelease.publishedAt))
-    : '',
-)
+const separator = computed(() => messages.value.common.separator)
+const latestText = computed(() => {
+  if (!latestRelease) return ''
+  const date = formatReleaseDate(latestRelease.publishedAt, localeConfig.value.bcp47)
+  return t.value.latest(latestRelease.tag, date)
+})
 </script>
 
 <template>
@@ -22,7 +23,8 @@ const latestText = computed(() =>
       <template v-if="latestText">
         <br />
         <span class="latest">{{ latestText }}</span>
-        ・<LocaleLink to="/changelog" class="text-link">{{ t.changelog }}</LocaleLink>
+        {{ separator }}
+        <LocaleLink to="/changelog" class="text-link">{{ t.changelog }}</LocaleLink>
       </template>
     </p>
 
@@ -84,7 +86,7 @@ const latestText = computed(() =>
       <p>{{ t.sourceBody }}</p>
       <p>
         <a :href="GITHUB_URL" target="_blank" rel="noopener noreferrer">{{ t.sourceLink }}</a>
-        ・
+        {{ separator }}
         <a :href="RELEASES_URL" target="_blank" rel="noopener noreferrer">{{ t.olderLink }}</a>
       </p>
     </div>

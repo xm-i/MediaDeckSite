@@ -98,6 +98,14 @@ const onListKeydown = (e: KeyboardEvent) => {
   }
 }
 
+/** Tab キーでメニューの外へフォーカスが移ったら閉じる（クリックで外れた場合は handleOutsidePointer が閉じる） */
+const handleFocusOut = (e: FocusEvent) => {
+  if (props.variant !== 'dropdown' || !isOpen.value) return
+  const next = e.relatedTarget as Node | null
+  if (!next || rootRef.value?.contains(next)) return
+  closeMenu(false)
+}
+
 const handleOutsidePointer = (e: MouseEvent) => {
   if (props.variant !== 'dropdown' || !isOpen.value) return
   const target = e.target as Node | null
@@ -123,14 +131,13 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div ref="rootRef" :class="['lang-menu', `lang-menu-${variant}`]">
+  <div ref="rootRef" :class="['lang-menu', `lang-menu-${variant}`]" @focusout="handleFocusOut">
     <button
       ref="triggerRef"
       type="button"
       :class="variant === 'dropdown' ? 'lang-trigger' : 'mobile-lang-trigger'"
       :aria-expanded="isOpen"
       :aria-controls="panelId"
-      :aria-haspopup="variant === 'dropdown' ? 'true' : undefined"
       :aria-label="`${t.selectLanguageLabel}: ${localeConfig.nativeName}`"
       @click="toggleMenu"
       @keydown="onTriggerKeydown"
@@ -319,6 +326,8 @@ onUnmounted(() => {
   gap: var(--space-3);
   padding: 8px 12px;
   border-radius: var(--radius-sm);
+  /* 各言語名に付けた lang の :lang(...) フォントを効かせるため、継承ではなくここで指定する */
+  font-family: var(--font-sans);
   font-size: var(--text-small);
   font-weight: 500;
   color: var(--text-secondary);

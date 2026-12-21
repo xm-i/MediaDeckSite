@@ -120,7 +120,7 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
 3. **UI・デザイン編集時のスキル適用**
    - UI の新規構築・CSS 調整・レスポンシブ改善・デザインレビューを行う場合は、ワークスペーススキル `.agents/skills/anti-slop-design/SKILL.md`（`anti-slop-design`）を読み込み、記載された設計原則・アクセシビリティ基準・品質ゲートに沿って作業する。
 4. **多言語対応とドキュメントページの追加・更新**
-   - 全ページに言語プレフィックス（`/<lang>/...`、スラッグは小文字統一）を付ける。`/` や旧プレフィックス無し URL は `LocaleRedirectView` で優先言語へ振り分ける。
+   - 全ページに言語プレフィックス（`/<lang>/...`、スラッグは小文字統一）を付ける。`/` は `LocaleRedirectView` で優先言語へ振り分ける。旧プレフィックス無し URL（`/docs/...`・`/download` など）は、本番では nginx（`infra/mediadeck.xm-i.net.conf`）が `/ja/...`（`?lang=en` 付きは `/en/...`）へ 301 で転送する（それ以外の環境では `LocaleRedirectView` が振り分ける）。404 ページは言語ごとに `dist/<lang>/404.html` として書き出し、言語プレフィックスに合わせて返す。
    - UI 文言は `frontend/src/i18n/locales/<locale>/` の型付き TS 辞書で管理し、文中にリンクを入れる場合は連結せず `RichText` を使う。内部リンクには `<LocaleLink to="/...">` を使う。
    - ドキュメント本文（13 ページ）とプライバシーポリシーは `frontend/src/content/docs/<locale>/<slug>.md` / `frontend/src/content/pages/<locale>/privacy.md` に書く。frontmatter（`title`, `description` 等）、`::: note`、`::: figure <name>` を使い、内部リンクには言語プレフィックスを書かない（ビルド時に自動付与される）。
    - ドキュメントの図版の縦横比・撮影メモ・番号マーカー座標は `frontend/src/docs/figures.ts` にだけ書く。Markdown には翻訳が必要な `alt` / `caption` / `items` だけを書く。

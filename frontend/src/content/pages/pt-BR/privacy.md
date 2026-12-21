@@ -7,6 +7,8 @@ lastUpdated: '2026-12-21'
 
 Última atualização: 2026-12-21
 
+Esta página é uma tradução do original em japonês. Em caso de divergência, prevalece a versão em japonês.
+
 ## O aplicativo
 
 O MediaDeck cria sua biblioteca lendo os arquivos das pastas que você adiciona no seu PC. O conteúdo da biblioteca (arquivos, marcas, classificações, notas, localização das fotos, banco de dados e miniaturas) fica armazenado somente no seu computador e nunca é enviado para fora, nem mesmo ao desenvolvedor. O aplicativo não possui telemetria.

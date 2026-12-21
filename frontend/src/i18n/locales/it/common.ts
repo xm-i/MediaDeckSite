@@ -20,6 +20,7 @@ const common: CommonMessages = {
   faq: 'FAQ',
   changelog: 'Note sulla versione',
   privacy: 'Privacy',
+  separator: '·',
   licenseTemplate: 'MediaDeck è un software libero rilasciato con licenza {license}.',
   notFound: {
     title: 'Pagina non trovata',

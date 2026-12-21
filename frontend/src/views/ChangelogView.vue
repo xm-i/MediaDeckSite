@@ -4,16 +4,19 @@ import { useLocale } from '@/i18n'
 import { RELEASES_URL } from '@/links'
 import { formatReleaseDate, releases } from '@/data/releases'
 
-const { locale, messages } = useLocale()
+const { locale, localeConfig, messages } = useLocale()
 const t = computed(() => messages.value.changelog)
+const separator = computed(() => messages.value.common.separator)
 
 /**
  * GitHub Releases は英・日の 2 言語運用のため、
  * ja は日本語（なければ英語＋注記）、en は英語（なければ日本語＋注記）、
  * それ以外の 9 言語は英語（なければ日本語）を注記付きで表示する。
+ * 本文には実際に表示する言語の lang を付ける（読み上げやフォントをページの言語に引きずらせない）。
  */
 const entries = computed(() =>
   releases.map((release) => {
+    const date = formatReleaseDate(release.publishedAt, localeConfig.value.bcp47)
     const isJa = locale.value === 'ja'
     const isEn = locale.value === 'en'
     if (isJa) {
@@ -21,9 +24,10 @@ const entries = computed(() =>
       return {
         ...release,
         html: hasOwn ? release.bodyHtml.ja : release.bodyHtml.en,
+        htmlLang: hasOwn ? 'ja' : 'en',
         isFallback: !hasOwn && !!release.bodyHtml.en,
         fallbackNote: t.value.untranslatedEnOnly,
-        date: formatReleaseDate(release.publishedAt),
+        date,
       }
     }
     if (isEn) {
@@ -31,18 +35,20 @@ const entries = computed(() =>
       return {
         ...release,
         html: hasOwn ? release.bodyHtml.en : release.bodyHtml.ja,
+        htmlLang: hasOwn ? 'en' : 'ja',
         isFallback: !hasOwn && !!release.bodyHtml.ja,
         fallbackNote: t.value.untranslatedJaOnly,
-        date: formatReleaseDate(release.publishedAt),
+        date,
       }
     }
     const useEn = !!release.bodyHtml.en
     return {
       ...release,
       html: useEn ? release.bodyHtml.en : release.bodyHtml.ja,
+      htmlLang: useEn ? 'en' : 'ja',
       isFallback: !!(release.bodyHtml.en || release.bodyHtml.ja),
       fallbackNote: useEn ? t.value.untranslatedEnOnly : t.value.untranslatedJaOnly,
-      date: formatReleaseDate(release.publishedAt),
+      date,
     }
   }),
 )
@@ -62,15 +68,15 @@ const entries = computed(() =>
       <header class="release-head">
         <h2 :id="entry.tag" class="release-title">{{ entry.tag }}</h2>
         <p class="release-meta">
-          <time :datetime="entry.publishedAt">{{ t.released }} {{ entry.date }}</time>
-          ・
+          <time :datetime="entry.publishedAt">{{ t.released(entry.date) }}</time>
+          {{ separator }}
           <a :href="entry.url" target="_blank" rel="noopener noreferrer">{{ t.onGitHub }}</a>
         </p>
       </header>
       <p v-if="entry.isFallback" class="fallback-note">{{ entry.fallbackNote }}</p>
       <!-- 本文は開発者自身の GitHub Releases をビルド時に Markdown から変換したもの（生の HTML は通さない） -->
       <!-- eslint-disable-next-line vue/no-v-html -->
-      <div class="prose release-body" v-html="entry.html"></div>
+      <div class="prose release-body" :lang="entry.htmlLang" v-html="entry.html"></div>
     </article>
   </main>
 </template>

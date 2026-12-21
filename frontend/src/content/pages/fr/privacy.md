@@ -7,6 +7,8 @@ lastUpdated: '2026-12-21'
 
 Dernière mise à jour : 2026-12-21
 
+Cette page est une traduction de l’original japonais. En cas de divergence, la version japonaise fait foi.
+
 ## L’application
 
 MediaDeck construit sa bibliothèque en lisant les fichiers présents dans les dossiers ajoutés sur votre PC. Le contenu de la bibliothèque (fichiers, étiquettes, classements, notes, coordonnées des photos, base de données et miniatures) reste exclusivement sur votre PC et n’est jamais transmis à l’extérieur, pas même au développeur. L’application ne comporte aucune télémétrie.

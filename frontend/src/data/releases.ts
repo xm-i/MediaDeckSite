@@ -17,7 +17,11 @@ export const releases: Release[] = releasesJson
 
 export const latestRelease: Release | undefined = releases[0]
 
-/** 公開日を「2026-12-13」の形にする（タイムゾーンは日本時間） */
-export function formatReleaseDate(iso: string): string {
-  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date(iso))
+/**
+ * 公開日を表示言語の書き方にする（例: ja「2026年12月13日」、en「December 13, 2026」、de「13. Dezember 2026」）。
+ * タイムゾーンは日本時間。`locale` には BCP-47 の言語タグを渡す。
+ */
+export function formatReleaseDate(iso: string, locale: string): string {
+  const formatter = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'Asia/Tokyo' })
+  return formatter.format(new Date(iso))
 }

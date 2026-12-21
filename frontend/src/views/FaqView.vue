@@ -6,6 +6,7 @@ import { ISSUES_URL } from '@/links'
 
 const { messages } = useLocale()
 const t = computed(() => messages.value.faq)
+const separator = computed(() => messages.value.common.separator)
 </script>
 
 <template>
@@ -40,7 +41,7 @@ const t = computed(() => messages.value.faq)
       <p class="more">
         {{ t.more }}
         <LocaleLink to="/feedback">{{ t.feedbackLink }}</LocaleLink>
-        ・
+        {{ separator }}
         <a :href="ISSUES_URL" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
       </p>
     </div>

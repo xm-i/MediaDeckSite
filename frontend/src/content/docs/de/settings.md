@@ -5,7 +5,7 @@ description: 'Alle Seiten des Einstellungsfensters und Änderung des Speicherort
 
 # Einstellungen
 
-Öffnen Sie das Fenster über **Menu** &gt; **Einstellungen / Settings**. Damit die Spracheinstellung auch in einer unverständlichen Sprache auffindbar bleibt, ist der Weg dorthin zusätzlich auf Englisch beschriftet. Änderungen werden sofort gespeichert.
+Öffnen Sie das Fenster über **Menu** &gt; **Einstellungen / Settings**. Änderungen werden sofort gespeichert.
 
 ## Umgebung
 
