@@ -145,7 +145,7 @@ const messages: Record<Locale, HomeMessages> = {
         shots: [
           {
             name: 'home-map',
-            alt: 'MediaDeck の地図表示。写真のピンが撮影地点ごとにまとまっている。',
+            alt: '地図の上に写真のピンが並び、まとまった枚数が数字で付いている。右上に「List items in this area」ボタン。',
             todo: '地図の一部を拡大（枚数付きのピン 3 つほどと「この範囲を一覧表示」ボタン）',
           },
         ],
@@ -382,7 +382,7 @@ const messages: Record<Locale, HomeMessages> = {
         shots: [
           {
             name: 'home-map',
-            alt: 'MediaDeck map view with photo pins clustered by location.',
+            alt: 'Photo pins on the map with the number of photos at each place, and the List items in this area button at the top right.',
             todo: '',
           },
         ],
