@@ -5,7 +5,7 @@ description: Todas as páginas da janela de configurações e como alterar o loc
 
 # Configurações
 
-Abra em **Menu** &gt; **Configurações / Settings**. As opções que levam ao ajuste de idioma também exibem o nome em inglês para facilitar o acesso mesmo em outro idioma. As alterações são salvas imediatamente.
+Abra em **Menu** &gt; **Configurações / Settings**. As alterações são salvas imediatamente.
 
 ## Ambiente
 

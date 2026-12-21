@@ -7,7 +7,7 @@ const common: CommonMessages = {
   footerNavLabel: 'Fußzeilennavigation',
   features: 'Funktionen',
   formats: 'Formate',
-  docs: 'Doku',
+  docs: 'Dokumentation',
   docsFooter: 'Dokumentation',
   feedback: 'Feedback',
   download: 'Download',
@@ -20,6 +20,7 @@ const common: CommonMessages = {
   faq: 'FAQ',
   changelog: 'Versionsverlauf',
   privacy: 'Datenschutz',
+  separator: '·',
   licenseTemplate: 'MediaDeck ist freie Software, veröffentlicht unter der {license}.',
   notFound: {
     title: 'Seite nicht gefunden',

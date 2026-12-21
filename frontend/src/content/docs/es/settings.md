@@ -5,7 +5,7 @@ description: Opciones de cada página de la ventana de Configuración y cómo ca
 
 # Configuración
 
-Se abre desde **Menu** &gt; **Configuración / Settings**. Las opciones necesarias para llegar al ajuste de idioma muestran también su nombre en inglés para que pueda encontrarlas aunque no comprenda el idioma actual. Los cambios se guardan inmediatamente.
+Se abre desde **Menu** &gt; **Configuración / Settings**. Los cambios se guardan inmediatamente.
 
 ## Entorno
 

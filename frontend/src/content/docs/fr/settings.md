@@ -5,7 +5,7 @@ description: 'Présentation de chaque page de la fenêtre Paramètres et modific
 
 # Paramètres
 
-Ouvrez cette fenêtre depuis **Menu** &gt; **Paramètres / Settings**. Les libellés menant au choix de la langue conservent leur nom anglais afin que vous puissiez les retrouver même dans une langue inconnue. Les modifications sont enregistrées immédiatement.
+Ouvrez cette fenêtre depuis **Menu** &gt; **Paramètres / Settings**. Les modifications sont enregistrées immédiatement.
 
 ## Environnement
 

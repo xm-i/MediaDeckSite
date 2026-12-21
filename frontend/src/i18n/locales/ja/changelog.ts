@@ -3,7 +3,7 @@ import type { ChangelogMessages } from '../../types'
 const changelog: ChangelogMessages = {
   title: '更新履歴',
   lead: 'MediaDeck の各バージョンで追加・変更された内容です。',
-  released: '公開',
+  released: (date) => `${date} 公開`,
   onGitHub: 'GitHub で見る',
   untranslatedEnOnly: 'この版の更新内容は英語のみです。',
   untranslatedJaOnly: 'この版の更新内容は日本語のみです。',

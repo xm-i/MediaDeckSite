@@ -5,7 +5,7 @@
 ## ファイル一覧
 
 - `mediadeck.service` — systemd サービス定義ファイル（`/opt/dotnet10/dotnet` 使用、ポート `5001` 待受）
-- `mediadeck.xm-i.net.conf` — Nginx 設定ファイル（静的ファイル `/opt/mediadeck.xm-i.net/wwwroot/` 配信（プリレンダリング済みの `<パス>/index.html`、該当なしは `404.html` を 404 で返す、`/assets/` は長期キャッシュ）+ `/api/` を `http://127.0.0.1:5001` へ転送、上限 `15M`、Cloudflare Origin SSL 使用）
+- `mediadeck.xm-i.net.conf` — Nginx 設定ファイル（静的ファイル `/opt/mediadeck.xm-i.net/wwwroot/` 配信（プリレンダリング済みの `<パス>/index.html`、該当なしは言語プレフィックスに合わせた `/<lang>/404.html`（プレフィックスなしは `404.html`）を 404 で返す、多言語化前のプレフィックスなし URL（`/docs/...`・`/download` など）は `/ja/...`（`?lang=en` 付きは `/en/...`）へ 301、`/assets/` は長期キャッシュ）+ `/api/` を `http://127.0.0.1:5001` へ転送、上限 `15M`、Cloudflare Origin SSL 使用）
 - `mediadeck-security-headers.conf` — セキュリティヘッダ（CSP・HSTS・Referrer-Policy など）の snippet。`/etc/nginx/snippets/` に置き、上の設定から include する
 - `mediadeck-deploy.sudoers` — GitHub Actions（`deploy` ユーザー）がパスワードなしで `mediadeck.service` を再起動するための sudoers 設定
 - `init-db.sql` — PostgreSQL データベース・ユーザー・`feedbacks` テーブル初期作成用 SQL スクリプト

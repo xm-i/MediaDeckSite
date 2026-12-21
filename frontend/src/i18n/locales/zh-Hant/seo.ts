@@ -15,7 +15,7 @@ const seo: SeoMessages = {
     '/faq': {
       title: '常見問題',
       description:
-        '關於 MediaDeck 的常見問題: 費用、Store 版與可攜版的差別、媒體櫃儲存位置與備份、支援格式等。',
+        '關於 MediaDeck 的常見問題：費用、Store 版與可攜版的差別、媒體櫃儲存位置與備份、支援格式等。',
     },
     '/changelog': {
       title: '更新記錄',

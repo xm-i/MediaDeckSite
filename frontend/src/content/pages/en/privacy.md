@@ -7,6 +7,8 @@ lastUpdated: '2026-12-21'
 
 Last updated: 2026-12-21
 
+This page is a translation of the Japanese original. If the two differ, the Japanese version prevails.
+
 ## The app
 
 MediaDeck builds its library by reading the files in the folders you register on your PC. The contents of the library (files, tags, ratings, notes, photo locations, the database, and thumbnails) stay on your PC and are never sent anywhere, including to the developer. The app has no telemetry.

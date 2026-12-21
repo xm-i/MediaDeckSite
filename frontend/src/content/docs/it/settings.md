@@ -5,7 +5,7 @@ description: 'Tutte le sezioni della finestra Impostazioni e come modificare il 
 
 # Impostazioni
 
-Si apre da **Menu** &gt; **Impostazioni / Settings**. Per permettere di raggiungere il cambio lingua anche se l'interfaccia è in una lingua non comprensibile, il percorso fino alle impostazioni linguistiche include l'etichetta inglese. Le modifiche vengono salvate immediatamente.
+Si apre da **Menu** &gt; **Impostazioni / Settings**. Le modifiche vengono salvate immediatamente.
 
 ## Ambiente
 

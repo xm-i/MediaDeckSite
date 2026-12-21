@@ -7,6 +7,8 @@ lastUpdated: '2026-12-21'
 
 Ultimo aggiornamento: 2026-12-21
 
+Questa pagina è una traduzione dell'originale giapponese. In caso di discrepanze, prevale la versione giapponese.
+
 ## L'applicazione
 
 MediaDeck crea la raccolta leggendo i file presenti nelle cartelle aggiunte sul PC. Il contenuto della raccolta (file, tag, classificazioni, note, posizioni delle foto, database e miniature) resta salvato unicamente sul PC e non viene mai inviato all'esterno, nemmeno allo sviluppatore. Non è presente alcuna telemetria automatica.

@@ -7,6 +7,8 @@ lastUpdated: '2026-12-21'
 
 Zuletzt aktualisiert: 2026-12-21
 
+Diese Seite ist eine Übersetzung des japanischen Originals. Bei Abweichungen ist die japanische Fassung maßgeblich.
+
 ## Die App
 
 MediaDeck erstellt die Bibliothek, indem es die Dateien in den von Ihnen hinzugefügten Ordnern lokal auf Ihrem PC liest. Der Inhalt Ihrer Bibliothek (Dateien, Tags, Bewertungen, Notizen, Foto-Standortdaten, Datenbank und Miniaturansichten) bleibt ausschließlich auf Ihrem PC und wird niemals nach außen oder an den Entwickler gesendet. Die App enthält keine Telemetrie.

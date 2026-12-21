@@ -20,6 +20,7 @@ const common: CommonMessages = {
   faq: '常見問題',
   changelog: '更新記錄',
   privacy: '隱私權政策',
+  separator: '·',
   licenseTemplate: 'MediaDeck 是依據 {license} 發行的自由軟體。',
   notFound: {
     title: '找不到頁面',

@@ -51,7 +51,7 @@ const faq: FaqMessages = {
           id: 'library-location',
           q: '媒體櫃儲存在哪裡？',
           a: [
-            '可從設定中的「環境」→「資料」，按一下 [開啟資料儲存位置] 來開啟。可攜版的預設儲存位置為 %AppData%\\MediaDeck，Microsoft Store 版則儲存在 Store 應用程式專用的資料資料夾。可攜版若於啟動時加上 --base 選項指定資料夾，設定、資料庫與縮圖就會全部儲存在該資料夾底下（例: MediaDeck.exe --base C:\\MediaDeckData）。',
+            '可從設定中的「環境」→「資料」，按一下 [開啟資料儲存位置] 來開啟。可攜版的預設儲存位置為 %AppData%\\MediaDeck，Microsoft Store 版則儲存在 Store 應用程式專用的資料資料夾。可攜版若於啟動時加上 --base 選項指定資料夾，設定、資料庫與縮圖就會全部儲存在該資料夾底下（例：MediaDeck.exe --base C:\\MediaDeckData）。',
           ],
         },
         {

@@ -114,10 +114,21 @@ app.MapGet("/api/health", () => Results.Ok(new
 
 app.Map("/api/{**slug}", () => Results.NotFound(new { error = "Not Found" }));
 
+// URL 先頭の言語スラッグ（en, ja, zh-hans, pt-br など）らしいか。英字とハイフンだけなので、そのままファイルパスに使える
+static bool IsLocaleSlug(string segment) =>
+    segment.Length is >= 2 and <= 7 && segment.All(c => char.IsAsciiLetter(c) || c == '-');
+
 // ページはすべてビルド時に書き出しているので、どれにも当たらないパスは 404 ページを 404 で返す
+// （/ja/... のように言語プレフィックスがあれば、その言語の /<lang>/404.html を返す）
 app.MapFallback(async context =>
 {
-    var notFoundPage = app.Environment.WebRootFileProvider.GetFileInfo("404.html");
+    var firstSegment = context.Request.Path.Value?.Split('/', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
+    var localizedPage = firstSegment is not null && IsLocaleSlug(firstSegment)
+        ? app.Environment.WebRootFileProvider.GetFileInfo($"{firstSegment.ToLowerInvariant()}/404.html")
+        : null;
+    var notFoundPage = localizedPage is { Exists: true }
+        ? localizedPage
+        : app.Environment.WebRootFileProvider.GetFileInfo("404.html");
     context.Response.StatusCode = StatusCodes.Status404NotFound;
     if (notFoundPage.Exists)
     {
