@@ -49,6 +49,7 @@ const common: CommonMessages = {
       find: 'Find',
       view: 'View',
       tools: 'Tools and settings',
+      advanced: 'Advanced',
     },
   },
 }

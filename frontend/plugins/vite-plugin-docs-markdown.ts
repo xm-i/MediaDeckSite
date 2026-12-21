@@ -139,6 +139,7 @@ function compileMarkdownToSfc(source: string, locale: KnownLocale, id: string): 
   const lines = body.split('\n')
   const outLines: string[] = []
   const figures: ParsedFigure[] = []
+  const diagrams: ParsedFigure[] = []
   const notes: string[] = []
 
   for (let i = 0; i < lines.length; i++) {
@@ -163,6 +164,33 @@ function compileMarkdownToSfc(source: string, locale: KnownLocale, id: string): 
       const idx = figures.length
       figures.push(parseFigureBlock(figName, blockLines))
       outLines.push('', `<!--__DOC_FIGURE_${idx}__-->`, '')
+      continue
+    }
+
+    const diagramMatch = /^::: diagram ([a-z0-9-]+)\s*$/.exec(line)
+    if (diagramMatch) {
+      const diagramName = diagramMatch[1]
+      if (!diagramName) throw new Error(`[docs-markdown] Invalid diagram directive in ${id}`)
+      const blockLines: string[] = []
+      let closed = false
+      for (i = i + 1; i < lines.length; i++) {
+        const inner = lines[i] ?? ''
+        if (/^:::\s*$/.test(inner)) {
+          closed = true
+          break
+        }
+        blockLines.push(inner)
+      }
+      if (!closed) {
+        throw new Error(`[docs-markdown] Unclosed "::: diagram ${diagramName}" in ${id}`)
+      }
+      const parsed = parseFigureBlock(diagramName, blockLines)
+      if (parsed.items.length > 0) {
+        throw new Error(`[docs-markdown] "::: diagram ${diagramName}" does not take items in ${id}`)
+      }
+      const idx = diagrams.length
+      diagrams.push(parsed)
+      outLines.push('', `<!--__DOC_DIAGRAM_${idx}__-->`, '')
       continue
     }
 
@@ -202,12 +230,27 @@ function compileMarkdownToSfc(source: string, locale: KnownLocale, id: string): 
       `<DocFigure :name="__fig${rawIdx}.name" :alt="__fig${rawIdx}.alt" :caption="__fig${rawIdx}.caption" :items="__fig${rawIdx}.items" />`,
   )
 
+  html = html.replace(
+    /<!--__DOC_DIAGRAM_(\d+)__-->/g,
+    (_match, rawIdx: string) =>
+      `<DocDiagram :name="__diagram${rawIdx}.name" :alt="__diagram${rawIdx}.alt" :caption="__diagram${rawIdx}.caption" />`,
+  )
+
   const scriptLines: string[] = []
-  if (figures.length > 0) {
+  if (figures.length > 0 || diagrams.length > 0) {
     scriptLines.push('<script setup lang="ts">')
-    scriptLines.push("import DocFigure from '@/components/DocFigure.vue'")
+    if (figures.length > 0) {
+      scriptLines.push("import DocFigure from '@/components/DocFigure.vue'")
+    }
+    if (diagrams.length > 0) {
+      scriptLines.push("import DocDiagram from '@/components/DocDiagram.vue'")
+    }
     figures.forEach((fig, idx) => {
       scriptLines.push(`const __fig${idx} = ${JSON.stringify(fig)} as const`)
+    })
+    diagrams.forEach((diagram, idx) => {
+      const { name, alt, caption } = diagram
+      scriptLines.push(`const __diagram${idx} = ${JSON.stringify({ name, alt, caption })} as const`)
     })
     scriptLines.push('</script>')
     scriptLines.push('')

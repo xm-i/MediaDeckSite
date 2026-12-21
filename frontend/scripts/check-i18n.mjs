@@ -3,6 +3,7 @@
 // - 全有効ロケールの辞書・ドキュメント Markdown・プライバシーポリシーの存在と過不足
 // - frontmatter の必須項目
 // - ::: figure <name> の存在確認、alt 必須、markers と items の件数一致、マスター（ja）との図版順一致
+// - ::: diagram <name> の存在確認（src/docs/diagrams.ts）、alt 必須、キャプションの {version} を含めてマスター（ja）と順番が一致
 // - Markdown 内の内部リンク切れと言語プレフィックス直書きの禁止
 // - マスター（ja）との ## 見出し数、外部 URL 集合、主要コードスパン集合の一致
 // - UI 辞書のテンプレートプレースホルダー一致
@@ -67,6 +68,12 @@ function parseFigureRegistry() {
   return registry
 }
 
+function parseDiagramRegistry() {
+  const source = readText(path.join(srcDir, 'docs', 'diagrams.ts'))
+  const block = /export const docDiagrams = \{([\s\S]*?)\n\}/.exec(source)?.[1] ?? ''
+  return new Set([...block.matchAll(/^\s{2}'([^']+)':/gm)].map((m) => m[1]))
+}
+
 function unquoteYaml(raw) {
   const trimmed = raw.trim()
   if (trimmed.length >= 2 && trimmed.startsWith("'") && trimmed.endsWith("'")) {
@@ -91,9 +98,17 @@ function parseFrontmatter(content) {
   return { data, body: content.slice(end + 5) }
 }
 
-function parseMarkdownFeatures(fileLabel, body, figureRegistry, knownLocaleSlugs, validPaths) {
+function parseMarkdownFeatures(
+  fileLabel,
+  body,
+  figureRegistry,
+  diagramRegistry,
+  knownLocaleSlugs,
+  validPaths,
+) {
   const lines = body.split('\n')
   const figures = []
+  const diagrams = []
   let h2Count = 0
 
   for (let i = 0; i < lines.length; i++) {
@@ -148,6 +163,43 @@ function parseMarkdownFeatures(fileLabel, body, figureRegistry, knownLocaleSlugs
         fail(`${fileLabel}: figure "${name}" is missing non-empty alt`)
       }
       figures.push(name)
+      continue
+    }
+
+    const diagramMatch = /^::: diagram ([a-z0-9-]+)\s*$/.exec(line)
+    if (diagramMatch?.[1]) {
+      const name = diagramMatch[1]
+      const block = []
+      let closed = false
+      for (i = i + 1; i < lines.length; i++) {
+        const inner = lines[i] ?? ''
+        if (/^:::\s*$/.test(inner)) {
+          closed = true
+          break
+        }
+        block.push(inner)
+      }
+      if (!closed) {
+        fail(`${fileLabel}: unclosed "::: diagram ${name}"`)
+        continue
+      }
+      let alt = ''
+      let caption = ''
+      for (const bl of block) {
+        const trimmed = bl.trim()
+        if (trimmed.startsWith('alt:')) {
+          alt = unquoteYaml(trimmed.slice(4))
+        } else if (trimmed.startsWith('caption:')) {
+          caption = unquoteYaml(trimmed.slice(8))
+        }
+      }
+      if (!diagramRegistry.has(name)) {
+        fail(`${fileLabel}: unknown diagram "${name}" (not in src/docs/diagrams.ts)`)
+      }
+      if (!alt.trim()) {
+        fail(`${fileLabel}: diagram "${name}" is missing non-empty alt`)
+      }
+      diagrams.push(caption.includes('{version}') ? `${name}{version}` : name)
       continue
     }
 
@@ -213,7 +265,7 @@ function parseMarkdownFeatures(fileLabel, body, figureRegistry, knownLocaleSlugs
     tm = rawTagRe.exec(withoutCode)
   }
 
-  return { figures, h2Count, externalUrls, techTokens }
+  return { figures, diagrams, h2Count, externalUrls, techTokens }
 }
 
 function compareSets(fileLabel, label, expected, actual) {
@@ -461,6 +513,7 @@ function main() {
   const knownLocaleSlugs = new Set(parseKnownSlugs())
   const docSlugs = parseDocSlugs()
   const figureRegistry = parseFigureRegistry()
+  const diagramRegistry = parseDiagramRegistry()
 
   const validPaths = new Set([...STATIC_LOGICAL_PATHS, ...docSlugs.map((slug) => `/docs/${slug}`)])
 
@@ -498,7 +551,14 @@ function main() {
       if (!data.description?.trim()) fail(`${rel}: missing frontmatter "description"`)
       docFeatures.set(
         `${locale}:${slug}`,
-        parseMarkdownFeatures(rel, body, figureRegistry, knownLocaleSlugs, validPaths),
+        parseMarkdownFeatures(
+          rel,
+          body,
+          figureRegistry,
+          diagramRegistry,
+          knownLocaleSlugs,
+          validPaths,
+        ),
       )
     }
 
@@ -519,7 +579,14 @@ function main() {
     }
     docFeatures.set(
       `${locale}:__privacy`,
-      parseMarkdownFeatures(privacyRel, body, figureRegistry, knownLocaleSlugs, validPaths),
+      parseMarkdownFeatures(
+        privacyRel,
+        body,
+        figureRegistry,
+        diagramRegistry,
+        knownLocaleSlugs,
+        validPaths,
+      ),
     )
   }
 
@@ -544,6 +611,11 @@ function main() {
       if (master.figures.join(',') !== current.figures.join(',')) {
         fail(
           `${label}: figure sequence mismatch (expected [${master.figures.join(', ')}], got [${current.figures.join(', ')}])`,
+        )
+      }
+      if (master.diagrams.join(',') !== current.diagrams.join(',')) {
+        fail(
+          `${label}: diagram sequence mismatch (expected [${master.diagrams.join(', ')}], got [${current.diagrams.join(', ')}])`,
         )
       }
       compareSets(label, 'external URL', master.externalUrls, current.externalUrls)

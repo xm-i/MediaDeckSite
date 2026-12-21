@@ -41,6 +41,12 @@ jobs:
       - name: Check i18n consistency
         run: npm run check:i18n
 
+      - name: Check database page against MediaDeck
+        env:
+          # scripts/check-db-schema.mjs が MediaDeck 本体のソースを取得する
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run check:db-schema
+
       - name: Type-check and build
         env:
           VITE_APP_ENV: production

@@ -41,6 +41,10 @@ npm run format:check
 # 多言語コンテンツの整合性検証（CI と同じチェック）
 npm run check:i18n
 
+# データベースのページ（ER 図）と MediaDeck 本体の DB バージョン・テーブルの一致を検証（CI と同じチェック。
+# 本体のソースを GitHub から取得する。MEDIADECK_REPO_DIR に本体のパスを渡すとローカルを読む）
+npm run check:db-schema
+
 # 型チェックと本番ビルドを並列実行し frontend/dist/ へ出力
 npm run build
 
@@ -64,7 +68,7 @@ dotnet run --project backend/MediaDeckSite.csproj
 dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
 ```
 
-コードを変更した後は、完了前にフロントエンド変更時は `frontend/` で **`npm run lint:check`・`npm run format:check`・`npm run check:i18n`・`npm run build`**、バックエンド変更時は **`dotnet build MediaDeckSite.sln`** を実行してエラーがないことを確認してください。
+コードを変更した後は、完了前にフロントエンド変更時は `frontend/` で **`npm run lint:check`・`npm run format:check`・`npm run check:i18n`・`npm run check:db-schema`・`npm run build`**、バックエンド変更時は **`dotnet build MediaDeckSite.sln`** を実行してエラーがないことを確認してください。
 
 ## リポジトリ構成
 
@@ -74,6 +78,8 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
   - `frontend/vite.config.ts` — Vite 設定（`plugins/vite-plugin-docs-markdown.ts`、`/api` を `http://localhost:5000` へプロキシ、vite-ssg の `ssgOptions`、hreflang 付き `sitemap.xml` の書き出し）
   - `frontend/plugins/vite-plugin-docs-markdown.ts` — `src/content/(docs|pages)/<locale>/*.md` を Vue SFC へ変換し（`::: figure` / `::: note` 展開、内部リンクの言語プレフィックス自動付与、`{{` エスケープ）、frontmatter を `virtual:content-meta/<locale>` として公開する Vite プラグイン
   - `frontend/scripts/check-i18n.mjs` — 多言語辞書・Markdown・図版座標・内部リンク・見出し数・技術トークンの整合性を検証するスクリプト（`npm run check:i18n`）
+  - `frontend/scripts/check-db-schema.mjs` — ER 図（`src/docs/db-schema/`）が MediaDeck 本体の `DatabaseMigrationRegistry.LatestVersion` と `MediaDeckDbContext` の `DbSet` に追いついているかを検証するスクリプト（`npm run check:db-schema`、CI で実行）
+  - `frontend/plugins/vite-plugin-er-diagram.ts` — `*.mmd?er-diagram` の Mermaid `erDiagram` をビルド時に `beautiful-mermaid` で SVG 化する Vite プラグイン（外部フォントを外し、ライト／ダークは SVG 内の `prefers-color-scheme` で切り替える。実行時に Mermaid は読み込まない）
   - `frontend/src/main.ts` — `ViteSSG` によるアプリ初期化。`router.beforeEach` で遷移先ロケールの辞書を動的 `import()` し、ビルド時に全言語ルートを `dist/<lang>/<パス>/index.html` に静的 HTML として書き出す
   - `frontend/src/i18n/locales.ts` — ロケール定義（将来 11 言語拡張用の `ALL_LOCALE_CONFIGS`、公開中の `LOCALES`、URL スラッグ・BCP-47・`og:locale`・自称名・DOM 非依存の URL 変換ヘルパー）
   - `frontend/src/i18n/index.ts` — 現在のルート（URL プレフィックス）を唯一の正とする `useLocale()`、動的辞書ローダー `ensureLocaleLoaded()`、入口ページ用の `resolvePreferredLocale()`
@@ -82,7 +88,9 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
   - `frontend/src/seo.ts` — ロード済み辞書とルート情報から `<title>`・description・canonical・hreflang・`x-default`・OGP（`og:locale` / `og:locale:alternate`）を計算する純粋関数
   - `frontend/src/docs/pages.ts` — ドキュメントのページ構造定義（`slug`・`group`）と動的 Markdown ローダー。タイトル・説明は各 `.md` の frontmatter から取得する
   - `frontend/src/docs/figures.ts` — ドキュメント全 24 図版の共通メタデータ（`aspect`・`todo`・番号マーカー座標 `markers`）。全言語で共用する
-  - `frontend/src/content/docs/<locale>/*.md` — ドキュメント本文 Markdown（13 ページ）
+  - `frontend/src/docs/diagrams.ts` — ドキュメントの図（Mermaid から作る SVG）の登録。全言語で共用する（`components/DocDiagram.vue` が表示）
+  - `frontend/src/docs/db-schema/` — データベースの ER 図（`schema.mmd`）と、図とページが対応する DB バージョン（`version.ts`）
+  - `frontend/src/content/docs/<locale>/*.md` — ドキュメント本文 Markdown（14 ページ）
   - `frontend/src/content/pages/<locale>/privacy.md` — プライバシーポリシー本文 Markdown
   - `frontend/src/content/pages.ts` — プライバシーポリシーの動的 Markdown ローダー
   - `frontend/src/data/homeStructure.ts` — トップページの言語非依存な構造データ（画像名・縦横比・撮影メモ・入力例・リンク先）
@@ -122,8 +130,10 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
 4. **多言語対応とドキュメントページの追加・更新**
    - 全ページに言語プレフィックス（`/<lang>/...`、スラッグは小文字統一）を付ける。`/` は `LocaleRedirectView` で優先言語へ振り分ける。旧プレフィックス無し URL（`/docs/...`・`/download` など）は、本番では nginx（`infra/mediadeck.xm-i.net.conf`）が `/ja/...`（`?lang=en` 付きは `/en/...`）へ 301 で転送する（それ以外の環境では `LocaleRedirectView` が振り分ける）。404 ページは言語ごとに `dist/<lang>/404.html` として書き出し、言語プレフィックスに合わせて返す。
    - UI 文言は `frontend/src/i18n/locales/<locale>/` の型付き TS 辞書で管理し、文中にリンクを入れる場合は連結せず `RichText` を使う。内部リンクには `<LocaleLink to="/...">` を使う。
-   - ドキュメント本文（13 ページ）とプライバシーポリシーは `frontend/src/content/docs/<locale>/<slug>.md` / `frontend/src/content/pages/<locale>/privacy.md` に書く。frontmatter（`title`, `description` 等）、`::: note`、`::: figure <name>` を使い、内部リンクには言語プレフィックスを書かない（ビルド時に自動付与される）。
+   - ドキュメント本文（14 ページ）とプライバシーポリシーは `frontend/src/content/docs/<locale>/<slug>.md` / `frontend/src/content/pages/<locale>/privacy.md` に書く。frontmatter（`title`, `description` 等）、`::: note`、`::: figure <name>`、`::: diagram <name>` を使い、内部リンクには言語プレフィックスを書かない（ビルド時に自動付与される）。
    - ドキュメントの図版の縦横比・撮影メモ・番号マーカー座標は `frontend/src/docs/figures.ts` にだけ書く。Markdown には翻訳が必要な `alt` / `caption` / `items` だけを書く。
+   - Mermaid の図は `frontend/src/docs/diagrams.ts` に登録し、Markdown からは `::: diagram <name>` に `alt` / `caption` だけを書く（キャプションの `{version}` は登録した図の `version` に置き換わる）。
+   - MediaDeck 本体に DB マイグレーションが追加されたら、`frontend/src/docs/db-schema/schema.mmd`・全有効言語の `database.md`（テーブル・列の説明とバージョンごとの変更の表）を直してから `frontend/src/docs/db-schema/version.ts` を上げる（`npm run check:db-schema` が不一致を検出する）。
    - ドキュメントのページを追加・削除・並べ替えする場合は `frontend/src/docs/pages.ts` と全有効言語の `.md` を更新する（ルーター・目次・メタ情報・sitemap はここから作られる）。
    - 未翻訳フォールバックは設けず、全有効言語で全ページを揃える（`vue-tsc` と `npm run check:i18n` で検証する）。ただし GitHub Releases 由来の更新履歴本文のみ英・日 2 言語のため、`ja` 以外は英語本文へフォールバックする。
    - 画面の項目名はアプリの表示（`MediaDeck/Strings/<locale>/Resources.resw`）と同じ言葉で書く。
