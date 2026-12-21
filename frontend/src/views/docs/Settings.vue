@@ -74,13 +74,13 @@ const placeholders: { name: string; ja: string; en: string }[] = [
         <strong>アクセント色</strong>: Windows
         の設定に従う・ミュートブルー・スレート・セージティール・ソフトインディゴ。選択状態や強調ボタンの色です
       </li>
-      <li><strong>背景効果</strong>: ウィンドウ背景の透過効果（Mica・Acrylic など）</li>
+      <li><strong>背景効果</strong>: ウィンドウ背景の透過効果（Mica・Acrylic）</li>
+      <li>
+        <strong>データフォルダを開く</strong>: 設定やデータベースが保存されているフォルダを開きます
+      </li>
       <li>
         <strong>新しいバージョンを自動で確認する</strong>: 起動時と、起動中は 6
         時間ごとに確認し、新しい版があれば通知とタイトルバーのボタンでお知らせします。更新はアプリの中から行えます
-      </li>
-      <li>
-        <strong>データフォルダを開く</strong>: 設定やデータベースが保存されているフォルダを開きます
       </li>
     </ul>
 
@@ -164,8 +164,11 @@ const placeholders: { name: string; ja: string; en: string }[] = [
 
     <h2>データの保存場所を変える</h2>
     <p>
-      設定・状態・サムネイル・データベースは既定で
-      <code>%AppData%\MediaDeck</code> に保存されます。別のフォルダに置くには
+      設定・状態・サムネイル・データベースの保存先は、設定の <strong>環境</strong> &gt;
+      <strong>データ</strong> の
+      <strong>データフォルダを開く</strong> で開けます（ポータブル版の既定は
+      <code>%AppData%\MediaDeck</code>、Microsoft Store 版は Store
+      アプリ用のデータフォルダに保存されます）。ポータブル版で別のフォルダに置くには
       <code>--base</code> を付けて起動します。
     </p>
     <p><code>MediaDeck.exe --base C:\MediaDeckData</code></p>
@@ -191,17 +194,16 @@ const placeholders: { name: string; ja: string; en: string }[] = [
         indigo. Used for selections and primary buttons
       </li>
       <li>
-        <strong>Background effect</strong>: the transparency effect of windows (Mica, Acrylic, and
-        so on)
+        <strong>Background effect</strong>: the transparency effect of windows (Mica or Acrylic)
+      </li>
+      <li>
+        <strong>Open data folder</strong>: opens the folder where settings and the database are
+        stored
       </li>
       <li>
         <strong>Check for updates automatically</strong>: checks at startup and every 6 hours while
         running, and tells you with a notification and a title bar button. You can update from
         inside the app
-      </li>
-      <li>
-        <strong>Open data folder</strong>: opens the folder where settings and the database are
-        stored
       </li>
     </ul>
 
@@ -285,9 +287,11 @@ const placeholders: { name: string; ja: string; en: string }[] = [
 
     <h2>Changing where your library is stored</h2>
     <p>
-      Settings, state files, thumbnails, and the database are stored in
-      <code>%AppData%\MediaDeck</code> by default. Start MediaDeck with <code>--base</code> to use
-      another folder.
+      Open the folder where settings, state files, thumbnails, and the database are stored with
+      <strong>Open data folder</strong> in Settings under <strong>Environment</strong> &gt;
+      <strong>Data</strong> (the portable version uses <code>%AppData%\MediaDeck</code> by default;
+      the Microsoft Store version stores them in its Store app data folder). With the portable
+      version, start MediaDeck with <code>--base</code> to use another folder.
     </p>
     <p><code>MediaDeck.exe --base C:\MediaDeckData</code></p>
   </div>

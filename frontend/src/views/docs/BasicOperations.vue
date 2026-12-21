@@ -59,7 +59,7 @@ const { locale } = useLocale()
         <tr>
           <td><strong>ツールバー</strong></td>
           <td>
-            戻る／進む、検索欄、<strong>並べ替え</strong>・<strong>グループ化</strong>・<strong
+            検索欄、<strong>並べ替え</strong>・<strong>グループ化</strong>・<strong
               >フィルター</strong
             >
           </td>
@@ -172,11 +172,10 @@ const { locale } = useLocale()
         表示に切り替えます。
       </li>
       <li>
-        右クリックの
-        <strong>外部プログラムで開く</strong>
-        から、登録したほかのアプリを選んで開くこともできます（<router-link to="/docs/settings"
-          >設定</router-link
-        >）。
+        設定の <router-link to="/docs/settings">外部プログラム</router-link>
+        に登録したほかのアプリは、右クリックメニューに
+        <strong>〈ツール名〉 で開く</strong>（ツール名が空欄のときは
+        <strong>外部プログラムで開く</strong>）として並びます。
       </li>
       <li>
         動画は <strong>サムネイルの位置から再生</strong>、PDF とアーカイブは
@@ -251,10 +250,10 @@ const { locale } = useLocale()
 
     <h2>戻る・進む</h2>
     <p>
-      検索条件を変えるたびに履歴が残ります。ツールバーの戻る／進むボタン、<kbd>Alt</kbd>+<kbd
-        >←</kbd
+      検索条件を変えるたびに履歴が残ります。<kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd
+        >→</kbd
       >
-      / <kbd>Alt</kbd>+<kbd>→</kbd>、マウスの戻る／進むボタンで前の条件に戻れます。
+      やマウスの戻る／進むボタンで前の条件に戻れます。
     </p>
   </div>
 
@@ -309,7 +308,7 @@ const { locale } = useLocale()
         <tr>
           <td><strong>Toolbar</strong></td>
           <td>
-            Back and forward, the search bar, <strong>Sort</strong>, <strong>Group by</strong>, and
+            The search bar, <strong>Sort</strong>, <strong>Group by</strong>, and
             <strong>Filter</strong>
           </td>
         </tr>
@@ -418,8 +417,10 @@ const { locale } = useLocale()
         <router-link to="/docs/viewer">Detail</router-link> view.
       </li>
       <li>
-        <strong>Open with external program</strong> in the right-click menu lets you pick another
-        registered app (see <router-link to="/docs/settings">Settings</router-link>).
+        Other apps registered under
+        <router-link to="/docs/settings">External programs</router-link> appear directly in the
+        right-click menu as <strong>Open with &lt;tool name&gt;</strong> (or
+        <strong>Open with external program</strong> if the tool name is empty).
       </li>
       <li>
         <strong>Play from thumbnail position</strong> (videos) and
@@ -493,9 +494,8 @@ const { locale } = useLocale()
 
     <h2>Back and forward</h2>
     <p>
-      Every change to the search is kept in a history. Go back with the back and forward buttons in
-      the toolbar, <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd>, or the back and
-      forward buttons on your mouse.
+      Every change to the search is kept in a history. Go back with <kbd>Alt</kbd>+<kbd>←</kbd> /
+      <kbd>Alt</kbd>+<kbd>→</kbd> or the back and forward buttons on your mouse.
     </p>
   </div>
 </template>

@@ -24,6 +24,7 @@ const t = computed(() =>
   locale.value === 'ja'
     ? {
         docsFallback: 'ドキュメント',
+        breadcrumbRoot: 'ドキュメント',
         mobilePrefix: '目次',
         sidebarTitle: 'ドキュメント目次',
         closeAriaLabel: '閉じる',
@@ -34,6 +35,7 @@ const t = computed(() =>
       }
     : {
         docsFallback: 'Documentation',
+        breadcrumbRoot: 'Docs',
         mobilePrefix: 'Contents',
         sidebarTitle: 'Documentation',
         closeAriaLabel: 'Close',
@@ -200,7 +202,7 @@ onUnmounted(() => {
     <main id="main" class="docs-main">
       <div class="docs-article-column">
         <nav class="docs-breadcrumb" :aria-label="t.breadcrumbAriaLabel">
-          <router-link to="/docs" class="breadcrumb-root">Docs</router-link>
+          <router-link to="/docs" class="breadcrumb-root">{{ t.breadcrumbRoot }}</router-link>
           <span class="breadcrumb-sep" aria-hidden="true">/</span>
           <span class="breadcrumb-current">{{ currentTitle }}</span>
         </nav>

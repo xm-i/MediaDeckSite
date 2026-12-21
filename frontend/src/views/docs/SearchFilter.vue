@@ -109,7 +109,7 @@ const properties: { name: string; ja: string; en: string }[] = [
       <li>1 つの行に並んだ条件は、すべてを満たすもの（AND）を探します。</li>
       <li>
         <strong>＋ OR</strong>
-        で行を追加すると、行どうしはどれかを満たすもの（OR）になり、間に「または」と表示されます。空になった行は自動で消えます。
+        で行を追加すると、行どうしはどれかを満たすもの（OR）になります。空になった行は自動で消えます。
       </li>
       <li>左ペインで選んだフォルダ・アルバムとフィルターは、すべての行にかかります。</li>
     </ul>
@@ -126,7 +126,7 @@ const properties: { name: string; ja: string; en: string }[] = [
       :markers="[
         { x: 2.6, y: 7.3 },
         { x: 33.0, y: 7.3 },
-        { x: 50.2, y: 16.8 },
+        { x: 50.5, y: 7.3 },
         { x: 23.8, y: 20.5 },
       ]"
       :items="[
@@ -142,7 +142,7 @@ const properties: { name: string; ja: string; en: string }[] = [
       トークンを右クリックして
       <strong>除外する</strong> を選ぶと、その条件に当てはまらないものを探します。単語は先頭に
       <code>-</code> を付けて入力しても除外になります（例:
-      <code>-draft</code>）。単語・タグ・プロパティを除外できます。
+      <code>-draft</code>）。単語・タグ・プロパティ・メタデータ・地図の範囲を除外できます。
     </p>
 
     <h2>プロパティ（<code>prop.</code>）</h2>
@@ -182,7 +182,7 @@ const properties: { name: string; ja: string; en: string }[] = [
 
     <h2>検索を保存する</h2>
     <p>
-      よく使う検索は、ツールバーの保存ボタンで
+      よく使う検索は、検索欄の左端の保存ボタンで
       <router-link to="/docs/repository">スマートアルバム</router-link>
       にできます。並べ替えやフィルターの組み合わせはプリセットとして保存できます（<router-link
         to="/docs/sort-filter-group"
@@ -192,10 +192,10 @@ const properties: { name: string; ja: string; en: string }[] = [
 
     <h2>履歴</h2>
     <p>
-      検索条件を変えるたびに履歴が残ります。ツールバーの戻る／進むボタン、<kbd>Alt</kbd>+<kbd
-        >←</kbd
+      検索条件を変えるたびに履歴が残ります。<kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd
+        >→</kbd
       >
-      / <kbd>Alt</kbd>+<kbd>→</kbd>、マウスの戻る／進むボタンで行き来できます。
+      やマウスの戻る／進むボタンで行き来できます。
     </p>
   </div>
 
@@ -258,8 +258,8 @@ const properties: { name: string; ja: string; en: string }[] = [
     <ul>
       <li>Conditions in one row must all match (AND).</li>
       <li>
-        Add a row with <strong>+ OR</strong>, and files that match any row are shown (OR). Rows are
-        separated by "or", and empty rows are removed automatically.
+        Add a row with <strong>+ OR</strong>, and files that match any row are shown (OR). Empty
+        rows are removed automatically.
       </li>
       <li>The folder or album selected in the left pane and the filter apply to every row.</li>
     </ul>
@@ -275,7 +275,7 @@ const properties: { name: string; ja: string; en: string }[] = [
       :markers="[
         { x: 2.6, y: 7.3 },
         { x: 33.0, y: 7.3 },
-        { x: 50.2, y: 16.8 },
+        { x: 50.5, y: 7.3 },
         { x: 23.8, y: 20.5 },
       ]"
       :items="[
@@ -290,7 +290,7 @@ const properties: { name: string; ja: string; en: string }[] = [
     <p>
       Right-click a token and choose <strong>Exclude</strong> to find files that do not match it.
       You can also type a word starting with <code>-</code> (for example <code>-draft</code>).
-      Words, tags, and properties can be excluded.
+      Words, tags, properties, metadata, and map areas can be excluded.
     </p>
 
     <h2>Properties (<code>prop.</code>)</h2>
@@ -325,16 +325,17 @@ const properties: { name: string; ja: string; en: string }[] = [
     <h2>Saving a search</h2>
     <p>
       Save a search you use often as a
-      <router-link to="/docs/repository">smart album</router-link> with the save button in the
-      toolbar. Sort orders and filters can be saved as presets (see
+      <router-link to="/docs/repository">smart album</router-link> with the save button at the left
+      of the search bar. Sort orders and filters can be saved as presets (see
       <router-link to="/docs/sort-filter-group">Sort, filter, and group</router-link>).
     </p>
 
     <h2>History</h2>
     <p>
-      Every change to the search is kept in a history. Move through it with the back and forward
-      buttons in the toolbar, <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd>, or the back
-      and forward buttons on your mouse.
+      Every change to the search is kept in a history. Move through it with <kbd>Alt</kbd>+<kbd
+        >←</kbd
+      >
+      / <kbd>Alt</kbd>+<kbd>→</kbd> or the back and forward buttons on your mouse.
     </p>
   </div>
 </template>

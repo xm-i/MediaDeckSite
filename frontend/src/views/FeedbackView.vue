@@ -83,7 +83,7 @@ const t = computed(() =>
         lead: '不具合の報告、機能のご要望、導入前のご質問などをお送りください。アプリが起動しない場合や別端末からでも送信できます。',
         appTipTitle: 'アプリが起動している場合',
         appTipBody:
-          'MediaDeck 本体の「ヘルプ」→「フィードバック」から送ると、OS・アプリバージョン・ライブラリ統計（件数などの数値のみ）・ログを簡単に添付できます。',
+          'MediaDeck 本体の「Menu」→「ヘルプ」→「フィードバックを送信」から送ると、OS・アプリバージョン・ライブラリ統計（件数などの数値のみ）・ログを簡単に添付できます。',
         categoryLabel: '種別',
         required: '必須',
         optional: '任意',
@@ -148,7 +148,7 @@ const t = computed(() =>
         lead: 'Report bugs, request features, or ask questions before getting started—even if MediaDeck cannot launch or from another device.',
         appTipTitle: 'If MediaDeck is running',
         appTipBody:
-          'Sending from Help → Feedback inside the app lets you easily attach your OS/app version, numeric-only library statistics, and recent logs.',
+          'Sending from Menu → Help → Send feedback inside the app lets you easily attach your OS/app version, numeric-only library statistics, and recent logs.',
         categoryLabel: 'Category',
         required: 'Required',
         optional: 'Optional',

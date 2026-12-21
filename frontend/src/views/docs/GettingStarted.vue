@@ -86,7 +86,7 @@ const { locale } = useLocale()
       <tbody>
         <tr>
           <td><strong>画像</strong></td>
-          <td>JPEG, PNG, GIF, BMP, TIFF, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm など</td>
+          <td>JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm など</td>
         </tr>
         <tr>
           <td><strong>動画</strong></td>
@@ -105,23 +105,24 @@ const { locale } = useLocale()
     <div class="note">
       <p>
         7z と RAR
-        は、新しくインストールした場合だけ最初から対象になります。以前の版から使っている場合は、設定の
-        <strong>スキャン</strong> &gt; <strong>対象拡張子</strong> に <code>.7z</code> と
-        <code>.rar</code> を追加してください。
+        は、新しくインストールした場合だけ最初から対象になります。以前の版から使っている場合や、既定の画像拡張子（JPEG・PNG・GIF・BMP・TIFF・HEIF/HEIC）以外の形式（WebP・PSD・RAW
+        など）を読み込みたい場合は、設定の <strong>スキャン</strong> &gt;
+        <strong>対象拡張子</strong> に該当する拡張子を追加してください。
       </p>
     </div>
 
     <h2>ライブラリの保存場所</h2>
     <p>
-      設定・状態・サムネイル・データベースは、既定で
-      <code>%AppData%\MediaDeck</code> に保存されます。設定の <strong>環境</strong> &gt;
-      <strong>データ</strong> にある <strong>データフォルダを開く</strong> で開けます。
+      設定・状態・サムネイル・データベースの保存先は、設定の <strong>環境</strong> &gt;
+      <strong>データ</strong> にある
+      <strong>データフォルダを開く</strong> で開けます（ポータブル版の既定は
+      <code>%AppData%\MediaDeck</code>、Microsoft Store 版は Store
+      アプリ用のデータフォルダに保存されます）。
     </p>
     <p>
-      別の場所に置きたい場合は、起動時に <code>--base</code> でフォルダを指定します（<code
-        >--base=&lt;パス&gt;</code
-      >
-      と <code>/base:&lt;パス&gt;</code> も使えます）。
+      ポータブル版で別の場所に置きたい場合は、起動時に
+      <code>--base</code> でフォルダを指定します（<code>--base=&lt;パス&gt;</code> と
+      <code>/base:&lt;パス&gt;</code> も使えます）。
     </p>
     <p><code>MediaDeck.exe --base C:\MediaDeckData</code></p>
   </div>
@@ -203,7 +204,9 @@ const { locale } = useLocale()
       <tbody>
         <tr>
           <td><strong>Images</strong></td>
-          <td>JPEG, PNG, GIF, BMP, TIFF, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm, and more</td>
+          <td>
+            JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm, and more
+          </td>
         </tr>
         <tr>
           <td><strong>Videos</strong></td>
@@ -225,20 +228,23 @@ const { locale } = useLocale()
     <div class="note">
       <p>
         7z and RAR are included by default for new installs only. If you have used an earlier
-        version, add <code>.7z</code> and <code>.rar</code> in Settings under
+        version, or want to scan image formats not included by default (JPEG, PNG, GIF, BMP, TIFF,
+        HEIF/HEIC — for example WebP, PSD, or RAW), add their extensions in Settings under
         <strong>Scan</strong> &gt; <strong>File extensions to scan</strong>.
       </p>
     </div>
 
     <h2>Where your library is stored</h2>
     <p>
-      Settings, state files, thumbnails, and the database are stored in
-      <code>%AppData%\MediaDeck</code> by default. Open it with <strong>Open data folder</strong> in
-      Settings under <strong>Environment</strong> &gt; <strong>Data</strong>.
+      Open the folder where settings, state files, thumbnails, and the database are stored with
+      <strong>Open data folder</strong> in Settings under <strong>Environment</strong> &gt;
+      <strong>Data</strong> (the portable version uses <code>%AppData%\MediaDeck</code> by default;
+      the Microsoft Store version stores them in its Store app data folder).
     </p>
     <p>
-      To keep the library somewhere else, start MediaDeck with <code>--base</code> and a folder
-      (<code>--base=&lt;path&gt;</code> and <code>/base:&lt;path&gt;</code> also work).
+      With the portable version, start MediaDeck with <code>--base</code> and a folder to keep the
+      library somewhere else (<code>--base=&lt;path&gt;</code> and <code>/base:&lt;path&gt;</code>
+      also work).
     </p>
     <p><code>MediaDeck.exe --base C:\MediaDeckData</code></p>
   </div>

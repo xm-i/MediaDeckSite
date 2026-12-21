@@ -19,20 +19,20 @@ const { locale } = useLocale()
       todo="詳細ペイン全体（EXIF のある写真を選択、評価・説明・タグ入り、メタデータを展開）。詳細ペインだけ縦長に切り抜き"
       aspect="5 / 6"
       :markers="[
+        { x: 29, y: 13.7 },
         { x: 9.5, y: 19 },
         { x: 15.5, y: 30.2 },
-        { x: 29, y: 13.7 },
+        { x: 69, y: 56.8 },
         { x: 17, y: 63.2 },
         { x: 19, y: 80.7 },
-        { x: 69, y: 56.8 },
       ]"
       :items="[
+        '評価',
         'ファイル',
         'プロパティ（撮影日時・カメラなど）',
-        '評価',
+        'メタデータ',
         '説明',
         'タグ',
-        'メタデータ',
       ]"
       caption="詳細ペイン（右はメタデータを開いたところ）"
     />
@@ -45,8 +45,16 @@ const { locale } = useLocale()
       </thead>
       <tbody>
         <tr>
+          <td><strong>評価</strong></td>
+          <td>クリックで設定します</td>
+        </tr>
+        <tr>
           <td><strong>ファイル</strong></td>
           <td>ファイル名と場所</td>
+        </tr>
+        <tr>
+          <td><strong>使用回数</strong></td>
+          <td>MediaDeck から開いた回数</td>
         </tr>
         <tr>
           <td><strong>プロパティ</strong></td>
@@ -55,12 +63,10 @@ const { locale } = useLocale()
           </td>
         </tr>
         <tr>
-          <td><strong>評価</strong></td>
-          <td>クリックで設定します</td>
-        </tr>
-        <tr>
-          <td><strong>使用回数</strong></td>
-          <td>MediaDeck から開いた回数</td>
+          <td><strong>メタデータ</strong></td>
+          <td>
+            展開すると、EXIF や動画の形式・コーデック・再生時間、PDF のページ数などを表示します
+          </td>
         </tr>
         <tr>
           <td><strong>説明</strong></td>
@@ -69,12 +75,6 @@ const { locale } = useLocale()
         <tr>
           <td><strong>タグ</strong></td>
           <td><router-link to="/docs/tags">タグ</router-link> を参照</td>
-        </tr>
-        <tr>
-          <td><strong>メタデータ</strong></td>
-          <td>
-            展開すると、EXIF や動画の形式・コーデック・再生時間、PDF のページ数などを表示します
-          </td>
         </tr>
       </tbody>
     </table>
@@ -130,20 +130,20 @@ const { locale } = useLocale()
       alt="The detail pane with file information, rating, description, and tags. On the right, the same pane with the metadata expanded"
       aspect="5 / 6"
       :markers="[
+        { x: 29, y: 13.7 },
         { x: 9.5, y: 19 },
         { x: 15.5, y: 30.2 },
-        { x: 29, y: 13.7 },
+        { x: 69, y: 56.8 },
         { x: 17, y: 63.2 },
         { x: 19, y: 80.7 },
-        { x: 69, y: 56.8 },
       ]"
       :items="[
+        'Rating',
         'File',
         'Properties (date taken, camera, and more)',
-        'Rating',
+        'Metadata',
         'Description',
         'Tags',
-        'Metadata',
       ]"
       caption="The detail pane (right: with the metadata expanded)"
     />
@@ -156,8 +156,16 @@ const { locale } = useLocale()
       </thead>
       <tbody>
         <tr>
+          <td><strong>Rating</strong></td>
+          <td>Select to set it</td>
+        </tr>
+        <tr>
           <td><strong>File</strong></td>
           <td>File name and location</td>
+        </tr>
+        <tr>
+          <td><strong>Usage count</strong></td>
+          <td>How many times you opened the file from MediaDeck</td>
         </tr>
         <tr>
           <td><strong>Properties</strong></td>
@@ -167,12 +175,11 @@ const { locale } = useLocale()
           </td>
         </tr>
         <tr>
-          <td><strong>Rating</strong></td>
-          <td>Select to set it</td>
-        </tr>
-        <tr>
-          <td><strong>Usage count</strong></td>
-          <td>How many times you opened the file from MediaDeck</td>
+          <td><strong>Metadata</strong></td>
+          <td>
+            Expand it to see EXIF, the format, codecs, and duration of videos, the page count of
+            PDFs, and more
+          </td>
         </tr>
         <tr>
           <td><strong>Description</strong></td>
@@ -181,13 +188,6 @@ const { locale } = useLocale()
         <tr>
           <td><strong>Tags</strong></td>
           <td>See <router-link to="/docs/tags">Tags</router-link></td>
-        </tr>
-        <tr>
-          <td><strong>Metadata</strong></td>
-          <td>
-            Expand it to see EXIF, the format, codecs, and duration of videos, the page count of
-            PDFs, and more
-          </td>
         </tr>
       </tbody>
     </table>

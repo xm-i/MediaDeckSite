@@ -62,8 +62,8 @@ const groups: { ja: string; en: string; shortcuts: Shortcut[] }[] = [
     ],
   },
   {
-    ja: '動画',
-    en: 'Videos',
+    ja: '動画（詳細ビューア）',
+    en: 'Videos (detail viewer)',
     shortcuts: [
       {
         keys: [
@@ -73,7 +73,21 @@ const groups: { ja: string; en: string; shortcuts: Shortcut[] }[] = [
         ja: '5 秒戻す / 進める',
         en: 'Back / forward 5 seconds',
       },
+    ],
+  },
+  {
+    ja: 'サムネイル選択（動画）',
+    en: 'Select thumbnail (videos)',
+    shortcuts: [
       { keys: [[','], ['.']], ja: '前 / 次のフレーム', en: 'Previous / next frame' },
+      {
+        keys: [
+          ['Shift', '←'],
+          ['Shift', '→'],
+        ],
+        ja: '1 秒戻す / 進める',
+        en: 'Back / forward 1 second',
+      },
     ],
   },
   {

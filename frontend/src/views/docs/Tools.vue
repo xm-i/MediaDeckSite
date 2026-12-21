@@ -115,15 +115,13 @@ const { locale } = useLocale()
     <h2>統計</h2>
     <p><strong>Menu</strong> &gt; <strong>統計</strong> で、ライブラリの内訳を見られます。</p>
     <ul>
-      <li>
-        <strong>整理状況</strong>: タグなし・評価なし・見つからないファイル・撮影日時なしの件数
-      </li>
+      <li><strong>整理状況</strong>: タグなし・評価なし・見つからないファイルの件数</li>
       <li><strong>メディアタイプ別の件数と容量</strong></li>
-      <li><strong>撮影年別の件数</strong></li>
+      <li><strong>撮影年別の件数</strong>（撮影日時なしの件数も末尾に表示されます）</li>
       <li><strong>タグの使用回数（上位 30）</strong></li>
     </ul>
     <p>
-      項目をクリックすると、メインウィンドウの今のタブの検索条件がその条件に置き換わります。たとえば「タグなし」を押せば、タグを付けていないファイルの一覧になります。
+      項目をクリックすると、メインウィンドウの今のタブの検索条件がその条件に置き換わります（「撮影日時なし」はクリックできません）。たとえば「タグなし」を押せば、タグを付けていないファイルの一覧になります。
     </p>
 
     <DocFigure
@@ -250,16 +248,19 @@ const { locale } = useLocale()
     <p><strong>Menu</strong> &gt; <strong>Statistics</strong> shows what is in your library.</p>
     <ul>
       <li>
-        <strong>Items to organize</strong>: counts of files with no tags, no rating, file not found,
-        and no date taken
+        <strong>Items to organize</strong>: counts of files with no tags, no rating, and file not
+        found
       </li>
       <li><strong>Count and size by type</strong></li>
-      <li><strong>Count by year taken</strong></li>
+      <li>
+        <strong>Count by year taken</strong> (files with no date taken are also counted at the end)
+      </li>
       <li><strong>Tag usage (top 30)</strong></li>
     </ul>
     <p>
-      Select an item to replace the search in the current tab of the main window with it. For
-      example, select "No tags" to list the files you have not tagged yet.
+      Select an item to replace the search in the current tab of the main window with it ("No date
+      taken" cannot be clicked). For example, select "No tags" to list the files you have not tagged
+      yet.
     </p>
 
     <DocFigure

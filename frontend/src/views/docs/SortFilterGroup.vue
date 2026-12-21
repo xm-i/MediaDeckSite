@@ -23,7 +23,7 @@ const { locale } = useLocale()
       ファイルパス、作成日時、更新日時、最終アクセス日時、登録日時、撮影日時、ファイルサイズ、再生時間、位置情報、評価、解像度、使用回数、ランダム
     </p>
     <p>
-      <strong>並べ替え設定</strong> のボタンで <strong>並べ替えの管理</strong>
+      メニューの <strong>並べ替えの設定...</strong> で <strong>並べ替えの管理</strong>
       を開くと、複数の項目を組み合わせた並べ替え（例: 評価の降順 →
       撮影日時の昇順）を名前を付けて保存できます。項目ごとに昇順・降順を選べ、一覧に出る順番も並べ替えられます。
     </p>
@@ -37,7 +37,7 @@ const { locale } = useLocale()
 
     <h2>フィルター</h2>
     <p>
-      フィルターは、よく使う絞り込みを名前を付けて保存しておき、ワンクリックで切り替える機能です。複数を同時に適用でき、ツールバーでは適用中のフィルターがチップで表示されます。<strong
+      フィルターは、よく使う絞り込みを名前を付けて保存しておき、ワンクリックで切り替える機能です。複数を同時に適用でき、ツールバーのフィルターボタンには適用中の件数が表示されます。<strong
         >すべて解除</strong
       >
       で外せます。
@@ -89,7 +89,7 @@ const { locale } = useLocale()
           <td>位置情報の有無、範囲</td>
         </tr>
         <tr>
-          <td><strong>存在</strong></td>
+          <td><strong>ファイルの有無</strong></td>
           <td>ファイルが存在する／しない</td>
         </tr>
         <tr>
@@ -105,7 +105,7 @@ const { locale } = useLocale()
       alt="フォルダでグループ化したグリッドと、右側のグループ一覧"
       todo="グループ化（撮影日時 または フォルダ）したグリッド、右側にグループ一覧を開いた状態"
       :markers="[
-        { x: 59.8, y: 5.2 },
+        { x: 66.2, y: 5.2 },
         { x: 48.5, y: 12 },
         { x: 71.5, y: 12 },
       ]"
@@ -119,7 +119,10 @@ const { locale } = useLocale()
         右側に折りたためるグループの一覧が出て、クリックでそのグループへ移動します。一覧を閉じているときは
         <strong>グループへジャンプ</strong> ボタンを使います。
       </li>
-      <li><strong>グループ化管理</strong> で、一覧に出る項目の順番を変えられます。</li>
+      <li>
+        <strong>グループ化の設定...</strong> で <strong>グループ化管理</strong>
+        を開くと、一覧に出る項目の順番を変えられます。
+      </li>
     </ul>
     <p>管理ウィンドウでの変更はすぐに反映され、ウィンドウを閉じると保存されます。</p>
   </div>
@@ -139,9 +142,9 @@ const { locale } = useLocale()
       duration, location, rating, resolution, usage count, and random
     </p>
     <p>
-      Open the <strong>Sort Manager</strong> with the <strong>Sort settings</strong> button to save
-      a named sort that combines several keys (for example rating descending, then date taken
-      ascending). Each key can be ascending or descending, and you can reorder the list.
+      Open the <strong>Sort Manager</strong> with <strong>Sort settings...</strong> to save a named
+      sort that combines several keys (for example rating descending, then date taken ascending).
+      Each key can be ascending or descending, and you can reorder the list.
     </p>
 
     <DocFigure
@@ -153,8 +156,8 @@ const { locale } = useLocale()
     <h2>Filter</h2>
     <p>
       Filters are named sets of conditions you can switch on with one click. You can apply several
-      at once; the toolbar shows active filters as chips, and <strong>Clear all</strong> removes
-      them.
+      at once; the Filter button in the toolbar shows how many are active, and
+      <strong>Clear all</strong> removes them.
     </p>
     <p>
       Create filter conditions in the <strong>Filter Manager</strong>, opened with
@@ -213,7 +216,7 @@ const { locale } = useLocale()
       name="docs-grouping"
       alt="A grid grouped by folder, with the group list on the right"
       :markers="[
-        { x: 59.8, y: 5.2 },
+        { x: 66.2, y: 5.2 },
         { x: 48.5, y: 12 },
         { x: 71.5, y: 12 },
       ]"
@@ -228,7 +231,10 @@ const { locale } = useLocale()
         A collapsible list of groups appears on the right; select a group to jump to it. When the
         list is collapsed, use the <strong>Jump to group</strong> button.
       </li>
-      <li>Change the order of the grouping options in the <strong>Group Manager</strong>.</li>
+      <li>
+        Open the <strong>Group Manager</strong> with <strong>Group settings...</strong> to change
+        the order of the grouping options.
+      </li>
     </ul>
     <p>Changes in the manager windows take effect immediately and are saved when you close them.</p>
   </div>

@@ -69,10 +69,6 @@ const { locale } = useLocale()
           <td><kbd>Shift</kbd>+<kbd>←</kbd> / <kbd>Shift</kbd>+<kbd>→</kbd> では 5 秒</td>
         </tr>
         <tr>
-          <td><strong>前のフレーム</strong> / <strong>次のフレーム</strong></td>
-          <td><kbd>,</kbd> / <kbd>.</kbd></td>
-        </tr>
-        <tr>
           <td><strong>再生速度</strong>・<strong>ミュート</strong></td>
           <td>音量とミュートは次の動画にも引き継がれます</td>
         </tr>
@@ -89,7 +85,9 @@ const { locale } = useLocale()
       <li><strong>ループ再生</strong>、<strong>A-B リピート</strong>（A 地点・B 地点を設定）</li>
       <li><strong>音声トラック</strong>、<strong>字幕</strong> の切り替え</li>
       <li><strong>現在のフレームをサムネイルに設定</strong></li>
-      <li><strong>静止画を保存</strong>（ピクチャ フォルダに保存します）</li>
+      <li>
+        <strong>静止画を保存</strong>（<code>ピクチャ\MediaDeck</code> フォルダに PNG で保存します）
+      </li>
     </ul>
 
     <h2>PDF とアーカイブ</h2>
@@ -110,11 +108,10 @@ const { locale } = useLocale()
       設定の <strong>外部プログラム</strong> に登録したアプリでも開けます。<strong
         >位置指定の引数</strong
       >
-      を設定したアプリなら、<strong>外部プログラムでサムネイルの位置から開く</strong> /
-      <strong>サムネイルのページから開く</strong>
-      で、動画の再生位置や PDF・アーカイブのページを指定して開けます（<router-link
-        to="/docs/settings"
-        >設定</router-link
+      を設定したアプリなら、<strong>〈ツール名〉でサムネイルの位置から開く</strong> /
+      <strong>〈ツール名〉でサムネイルのページから開く</strong
+      >（ツール名が空欄のときは「外部プログラムで〜」）で、動画の再生位置や
+      PDF・アーカイブのページを指定して開けます（<router-link to="/docs/settings">設定</router-link
       >）。
     </p>
   </div>
@@ -180,10 +177,6 @@ const { locale } = useLocale()
           <td><kbd>Shift</kbd>+<kbd>←</kbd> / <kbd>Shift</kbd>+<kbd>→</kbd> skip 5 seconds</td>
         </tr>
         <tr>
-          <td><strong>Previous frame</strong> / <strong>Next frame</strong></td>
-          <td><kbd>,</kbd> / <kbd>.</kbd></td>
-        </tr>
-        <tr>
           <td><strong>Playback speed</strong>, <strong>Mute</strong></td>
           <td>Volume and mute carry over to the next video</td>
         </tr>
@@ -202,7 +195,10 @@ const { locale } = useLocale()
       </li>
       <li><strong>Audio track</strong> and <strong>Subtitles</strong></li>
       <li><strong>Set current frame as thumbnail</strong></li>
-      <li><strong>Save still image</strong> (saved in your Pictures folder)</li>
+      <li>
+        <strong>Save still image</strong> (saved as PNG in your
+        <code>Pictures\MediaDeck</code> folder)
+      </li>
     </ul>
 
     <h2>PDFs and archives</h2>
@@ -222,9 +218,10 @@ const { locale } = useLocale()
     <p>
       You can also open files in apps registered under <strong>External programs</strong> in
       Settings. For apps with <strong>Arguments with position</strong>, use
-      <strong>Open with external program from thumbnail position</strong> or
-      <strong>from thumbnail page</strong> to open a video at a point in time, or a PDF or archive
-      at a page (see <router-link to="/docs/settings">Settings</router-link>).
+      <strong>Open with &lt;tool name&gt; from thumbnail position</strong> or
+      <strong>from thumbnail page</strong> (or "Open with external program..." if no tool name is
+      set) to open a video at a point in time, or a PDF or archive at a page (see
+      <router-link to="/docs/settings">Settings</router-link>).
     </p>
   </div>
 </template>

@@ -84,7 +84,7 @@ const messages: Record<Locale, HomeMessages> = {
     readDocs: 'ドキュメントを読む',
     heroShot: {
       name: 'home-hero',
-      alt: 'MediaDeck のメイン画面。左にフォルダの一覧、中央に写真のサムネイル、右に選択した写真の詳細とタグ。',
+      alt: 'MediaDeck のメイン画面。左にフォルダの一覧、中央に写真のサムネイル、右に選択したファイルの詳細とタグ。',
       todo: 'メイン画面全体（グリッド表示、写真が多いライブラリ、詳細ペインにタグ）',
     },
     featuresTitle: '主な機能',
@@ -224,7 +224,7 @@ const messages: Record<Locale, HomeMessages> = {
       },
       {
         title: '動画の操作',
-        body: '再生速度、10 秒スキップ、コマ送り、A-B リピート、音声と字幕の切り替え、静止画の保存。',
+        body: '再生速度、10 秒スキップ、A-B リピート、音声と字幕の切り替え、静止画の保存。',
         to: '/docs/viewer',
       },
       {
@@ -278,7 +278,8 @@ const messages: Record<Locale, HomeMessages> = {
     media: [
       {
         kind: '画像',
-        formats: 'JPEG, PNG, GIF, BMP, TIFF, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm など',
+        formats:
+          'JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm など',
         note: '撮影日時・カメラ・位置情報などを自動で読み取ります',
       },
       {
@@ -294,7 +295,7 @@ const messages: Record<Locale, HomeMessages> = {
       },
     ],
     mediaNote:
-      '7z と RAR は新しくインストールした場合に最初から対象になります。以前の版から使っている場合は、設定の「対象拡張子」に追加してください。',
+      '7z と RAR は新しくインストールした場合に最初から対象になります。以前の版から使っている場合や、既定の対象に含まれない画像形式（WebP・PSD・RAW など）を読み込みたい場合は、設定の「対象拡張子」に追加してください。',
     specsTitle: '動作環境',
     specsLead: 'インストール方法と使い方はドキュメントにまとめています。',
     specs: [
@@ -321,7 +322,7 @@ const messages: Record<Locale, HomeMessages> = {
     readDocs: 'Read the docs',
     heroShot: {
       name: 'home-hero',
-      alt: 'MediaDeck main window: the folder list on the left, photo thumbnails in the middle, and details and tags of the selected photo on the right.',
+      alt: 'MediaDeck main window: the folder list on the left, photo thumbnails in the middle, and details and tags of the selected file on the right.',
       todo: '',
     },
     featuresTitle: 'Features',
@@ -461,7 +462,7 @@ const messages: Record<Locale, HomeMessages> = {
       },
       {
         title: 'Video controls',
-        body: 'Playback speed, 10-second skips, frame stepping, A-B repeat, audio and subtitle tracks, and still images.',
+        body: 'Playback speed, 10-second skips, A-B repeat, audio and subtitle tracks, and still images.',
         to: '/docs/viewer',
       },
       {
@@ -515,7 +516,8 @@ const messages: Record<Locale, HomeMessages> = {
     media: [
       {
         kind: 'Images',
-        formats: 'JPEG, PNG, GIF, BMP, TIFF, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm, and more',
+        formats:
+          'JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm, and more',
         note: 'Date taken, camera, location, and more are read automatically',
       },
       {
@@ -531,7 +533,7 @@ const messages: Record<Locale, HomeMessages> = {
       },
     ],
     mediaNote:
-      '7z and RAR are included by default for new installs. If you have used an earlier version, add them under "File extensions to scan" in Settings.',
+      '7z and RAR are included by default for new installs. If you have used an earlier version, or want to scan image formats not included by default (such as WebP, PSD, or RAW), add their extensions under "File extensions to scan" in Settings.',
     specsTitle: 'System requirements',
     specsLead: 'Installation and usage are covered in the documentation.',
     specs: [

@@ -3,7 +3,7 @@ import { useLocale } from '@/i18n'
 import { ISSUES_URL } from '@/links'
 
 const { locale } = useLocale()
-const LAST_UPDATED = '2026-12-20'
+const LAST_UPDATED = '2026-12-21'
 const OSM_PRIVACY_URL = 'https://osmfoundation.org/wiki/Privacy_Policy'
 const TURNSTILE_PRIVACY_URL = 'https://www.cloudflare.com/turnstile-privacy-policy/'
 </script>
@@ -38,12 +38,12 @@ const TURNSTILE_PRIVACY_URL = 'https://www.cloudflare.com/turnstile-privacy-poli
               <td>更新の確認</td>
               <td>
                 新しい版があるかを、ポータブル版は GitHub、Microsoft Store 版は Microsoft Store
-                に問い合わせます。更新内容の説明は、どちらの版も GitHub
-                から取得します。ライブラリの内容は送りません。
+                に問い合わせます（その際、アプリのバージョンを送信します）。更新内容の説明は、どちらの版も
+                GitHub から取得します。ライブラリの内容は送りません。
               </td>
             </tr>
             <tr>
-              <td>マップ表示</td>
+              <td>地図表示</td>
               <td>
                 地図の画像を OpenStreetMap
                 のタイルサーバーから取得します。表示している範囲の地図画像を要求するため、IP
@@ -154,7 +154,7 @@ const TURNSTILE_PRIVACY_URL = 'https://www.cloudflare.com/turnstile-privacy-poli
           <li>アクセス解析や広告のための Cookie・トラッキングは使っていません。</li>
           <li>表示言語の選択は、ブラウザ（localStorage）にだけ保存します。</li>
           <li>
-            日本語フォント（Windows 以外の環境向け）を Google Fonts から読み込むため、ブラウザが
+            Windows 以外での表示に使う日本語フォントを Google Fonts から読み込むため、ブラウザが
             Google のサーバーに接続します。
           </li>
           <li>サーバーは障害対応と不正アクセス対策のために、一般的なアクセスログを記録します。</li>
@@ -198,8 +198,8 @@ const TURNSTILE_PRIVACY_URL = 'https://www.cloudflare.com/turnstile-privacy-poli
               <td>Update check</td>
               <td>
                 The portable version asks GitHub, and the Microsoft Store version asks the Store,
-                whether a new version is available. Both versions get the release notes from GitHub.
-                No library data is sent.
+                whether a new version is available (sending the app version). Both versions get the
+                release notes from GitHub. No library data is sent.
               </td>
             </tr>
             <tr>
@@ -315,8 +315,8 @@ const TURNSTILE_PRIVACY_URL = 'https://www.cloudflare.com/turnstile-privacy-poli
           <li>No cookies or tracking are used for analytics or advertising.</li>
           <li>Your language choice is stored only in your browser (localStorage).</li>
           <li>
-            Japanese fonts (for systems other than Windows) are loaded from Google Fonts, so your
-            browser connects to Google's servers.
+            The site loads Japanese fonts (used on systems other than Windows) from Google Fonts, so
+            your browser connects to Google's servers.
           </li>
           <li>The server keeps standard access logs for troubleshooting and to prevent abuse.</li>
         </ul>

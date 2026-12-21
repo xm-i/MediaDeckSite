@@ -95,7 +95,7 @@ const { locale } = useLocale()
     </p>
     <ul>
       <li>
-        検索欄に条件を入れてから、ツールバーの保存ボタン、またはアルバムの右クリックの
+        検索欄に条件を入れてから、検索欄の左端の保存ボタン、またはアルバムの右クリックの
         <strong>現在の検索条件をスマートアルバムとして保存...</strong> で作ります。
       </li>
       <li>
@@ -191,8 +191,9 @@ const { locale } = useLocale()
     </p>
     <ul>
       <li>
-        Enter conditions in the search bar, then use the save button in the toolbar, or right-click
-        the album list and choose <strong>Save current search as smart album...</strong>.
+        Enter conditions in the search bar, then use the save button at the left of the search bar,
+        or right-click the album list and choose
+        <strong>Save current search as smart album...</strong>.
       </li>
       <li>
         To change the conditions, search again, right-click the smart album, and choose

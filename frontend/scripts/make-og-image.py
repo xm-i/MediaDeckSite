@@ -1,8 +1,18 @@
 # 共有用画像 public/og.png（1200x630）を作る。
 # 使い方: python3 scripts/make-og-image.py <アプリ画面.png> src/images/Square150x150Logo.scale-200.png public/og.png
-# 必要なもの: Pillow、Inter フォント（パスは下の truetype() で指定）
+# 必要なもの: Pillow、Inter フォント（Linux）または Segoe UI フォント（Windows）
+import os
 import sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+
+def load_font(candidates, size):
+    for path in candidates:
+        if os.path.exists(path):
+            return ImageFont.truetype(path, size)
+    raise FileNotFoundError(f"フォントが見つかりません: {candidates}")
+
+
 src, logo_p, out = sys.argv[1:4]
 W,H=1200,630
 bg=Image.new('RGB',(W,H),(32,32,32))
@@ -18,8 +28,8 @@ mask=Image.new('L',(sw,sh),0); ImageDraw.Draw(mask).rounded_rectangle((0,0,sw-1,
 bg.paste(shot,(x,y),mask)
 logo=Image.open(logo_p).convert('RGBA').resize((96,96),Image.LANCZOS)
 bg.paste(logo,(72,150),logo)
-f1=ImageFont.truetype('/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf',72)
-f2=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Regular.otf',30)
+f1=load_font(['/usr/share/fonts/opentype/inter/InterDisplay-SemiBold.otf', r'C:\Windows\Fonts\seguisb.ttf'], 72)
+f2=load_font(['/usr/share/fonts/opentype/inter/Inter-Regular.otf', r'C:\Windows\Fonts\segoeui.ttf'], 30)
 d.text((72,276),'MediaDeck',font=f1,fill=(255,255,255))
 d.text((74,372),'Media manager',font=f2,fill=(207,207,207))
 d.text((74,412),'for Windows',font=f2,fill=(207,207,207))

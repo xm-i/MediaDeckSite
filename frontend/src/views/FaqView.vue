@@ -68,7 +68,7 @@ const messages: Record<Locale, { title: string; lead: string; groups: FaqGroup[]
               id: 'library-location',
               q: 'ライブラリはどこに保存されますか？',
               a: [
-                'ポータブル版の既定の保存先は %AppData%\\MediaDeck です。起動時に --base オプションでフォルダを指定すると、設定・データベース・サムネイルがすべてそのフォルダの下に保存されます（例: MediaDeck.exe --base C:\\MediaDeckData）。',
+                '設定の「環境」→「データ」にある「データフォルダを開く」から開けます。ポータブル版の既定の保存先は %AppData%\\MediaDeck、Microsoft Store 版は Store アプリ用のデータフォルダです。ポータブル版では起動時に --base オプションでフォルダを指定すると、設定・データベース・サムネイルがすべてそのフォルダの下に保存されます（例: MediaDeck.exe --base C:\\MediaDeckData）。',
               ],
             },
             {
@@ -134,7 +134,7 @@ const messages: Record<Locale, { title: string; lead: string; groups: FaqGroup[]
               id: 'report',
               q: '不具合を見つけたときは？',
               a: [
-                'アプリの「フィードバック」から送ると、アプリのバージョンや OS などの情報を添えられるので調査が早くなります。アプリが起動しない場合は、このサイトのフィードバックページや GitHub の Issues からお送りください。',
+                'アプリの「Menu」→「ヘルプ」→「フィードバックを送信」から送ると、アプリのバージョンや OS などの情報を添えられるので調査が早くなります。アプリが起動しない場合は、このサイトのフィードバックページや GitHub の Issues からお送りください。',
               ],
             },
           ],
@@ -192,7 +192,7 @@ const messages: Record<Locale, { title: string; lead: string; groups: FaqGroup[]
               id: 'library-location',
               q: 'Where is the library stored?',
               a: [
-                'The portable version stores it in %AppData%\\MediaDeck by default. Start MediaDeck with the --base option to keep the settings, database, and thumbnails under a folder of your choice (for example: MediaDeck.exe --base C:\\MediaDeckData).',
+                'You can open it with "Open data folder" in Settings under Environment > Data. The portable version stores it in %AppData%\\MediaDeck by default, and the Microsoft Store version uses its Store app data folder. With the portable version, start MediaDeck with the --base option to keep the settings, database, and thumbnails under a folder of your choice (for example: MediaDeck.exe --base C:\\MediaDeckData).',
               ],
             },
             {
@@ -258,7 +258,7 @@ const messages: Record<Locale, { title: string; lead: string; groups: FaqGroup[]
               id: 'report',
               q: 'I found a bug. What should I do?',
               a: [
-                'Send it from Feedback in the app: it can attach the app version and OS, which speeds up the investigation. If the app does not start, use the Feedback page on this website or GitHub Issues.',
+                'Send it from Menu → Help → Send feedback in the app: it can attach the app version and OS, which speeds up the investigation. If the app does not start, use the Feedback page on this website or GitHub Issues.',
               ],
             },
           ],

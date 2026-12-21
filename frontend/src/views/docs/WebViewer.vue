@@ -62,7 +62,7 @@ const { locale } = useLocale()
     <ul>
       <li>キーワードでの検索（タグとフォルダの候補が出ます）</li>
       <li>メディアタイプでの絞り込み（すべて・画像・動画・PDF・アーカイブ）</li>
-      <li>並べ替え（既定は登録日時。逆順にもできます）</li>
+      <li>並べ替え（既定は登録日時。アプリ本体で登録した並べ替え条件も選べ、逆順にもできます）</li>
       <li>写真・動画の表示、前へ／次へ、ダウンロード</li>
       <li>
         HEIC・RAW・MKV・WMV
@@ -114,7 +114,8 @@ const { locale } = useLocale()
       </tbody>
     </table>
     <p>
-      <strong>QR コードと PIN の再発行</strong>
+      「PIN を必須にする」がオンのとき、<strong>QR コードと PIN の再発行</strong> の
+      <strong>再発行</strong>
       を押すと、接続中のすべての端末がログアウトします。MediaDeck を再起動したときも再発行されます。
     </p>
 
@@ -184,7 +185,10 @@ const { locale } = useLocale()
     <ul>
       <li>Search by keyword, with tag and folder suggestions</li>
       <li>Filter by media type (all, images, videos, PDF, archives)</li>
-      <li>Sort (by date added by default, or in reverse)</li>
+      <li>
+        Sort (by date added by default, or with the sort orders saved in the app; can also be
+        reversed)
+      </li>
       <li>View photos and videos, go to the previous or next one, and download them</li>
       <li>
         Formats that browsers cannot show, such as HEIC, RAW, MKV, and WMV, are converted on the
@@ -234,6 +238,7 @@ const { locale } = useLocale()
       </tbody>
     </table>
     <p>
+      When <strong>Require a PIN</strong> is on, selecting <strong>Reissue</strong> under
       <strong>Reissue the QR code and PIN</strong> signs out every connected device. They are also
       reissued when you restart MediaDeck.
     </p>
