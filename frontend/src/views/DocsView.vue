@@ -257,16 +257,25 @@ onUnmounted(() => {
   overflow-y: auto;
 }
 
+/* グループの間に罫線を引き、見出しから次のグループが始まることを示す */
 .docs-nav-group + .docs-nav-group {
-  margin-top: 20px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
 }
 
+/*
+ * グループ見出し（押せない）: 小さめ・色を落とした文字で、リンクより左に置く。
+ * リンクは見出しの下に字下げし、縦の罫線でぶら下げる（Fluent の NavigationView の見出しと項目に合わせる）。
+ */
 .docs-nav-heading {
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
   font-weight: 600;
+  line-height: 1.4;
   color: var(--text-muted);
-  padding: 0 12px 6px;
+  padding: 0 12px 8px;
   margin: 0;
+  cursor: default;
 }
 
 .mobile-sidebar-header,
@@ -277,22 +286,26 @@ onUnmounted(() => {
 .docs-nav ul {
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 0 0 0 12px;
+  border-left: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
+/* 開けるページ: 見出しより大きく濃い文字、行全体が押せる範囲。ホバーで背景と左の線が出る */
 .docs-nav a {
   display: flex;
   align-items: center;
+  margin-left: -1px;
   padding: 8px 12px;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   text-decoration: none;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   border-left: 2px solid transparent;
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: var(--text-small);
+  font-weight: 400;
+  line-height: 1.4;
   transition:
     color 140ms var(--ease-out),
     background-color 140ms var(--ease-out),
@@ -301,7 +314,16 @@ onUnmounted(() => {
 
 .docs-nav a:hover {
   background-color: var(--fill-hover);
-  color: var(--text-primary);
+  border-left-color: var(--border-strong);
+}
+
+.docs-nav a:active {
+  background-color: var(--fill-pressed);
+}
+
+/* サイドバーは overflow で切れるため、フォーカス枠は内側に描く */
+.docs-nav a:focus-visible {
+  outline-offset: -2px;
 }
 
 .docs-nav a.active {
