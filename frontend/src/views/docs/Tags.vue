@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import DocFigure from '@/components/DocFigure.vue'
 import { useLocale } from '@/i18n'
 
 const { locale } = useLocale()
@@ -6,42 +7,241 @@ const { locale } = useLocale()
 
 <template>
   <div v-if="locale === 'ja'">
-    <h1>5. タグ管理</h1>
+    <h1>タグ</h1>
+    <p>
+      タグには読みとエイリアス（別名）を付けられるので、「富士山」「ふじさん」「Mt.
+      Fuji」のどれで入力しても同じタグが見つかります。カテゴリでの分類と、親子関係も使えます。
+    </p>
 
-    <h2>タグの追加・削除</h2>
-    <p>メインウィンドウ右側の詳細ペインにある「タグ」タブから、選択したファイルに対してタグの追加や削除が行えます。</p>
+    <h2>ファイルにタグを付ける</h2>
+    <ol>
+      <li>ファイルを選びます。複数選ぶと、まとめて付けられます。</li>
+      <li>
+        詳細ペインの <strong>タグを追加...</strong>
+        に入力すると、名前・読み・エイリアスに一致するタグが候補に出ます。選ぶと付きます。
+      </li>
+      <li>
+        まだないタグ名を確定すると <strong>新しいタグの作成</strong>
+        が開きます。読み・カテゴリ・説明・タグエイリアスを入れて作成します。カテゴリはその場で新しく作ることもできます。
+      </li>
+    </ol>
+    <p>
+      詳細ペインのタグを右クリックすると、<strong>タグ名をコピー</strong>・<strong>タグ管理を開く</strong>・<strong
+        >タグを外す</strong
+      >
+      を選べます。
+    </p>
+
+    <DocFigure
+      name="docs-tag-input"
+      alt="詳細ペインのタグ入力欄に候補が出ている様子"
+      todo="詳細ペインの「タグを追加...」に読みで入力し候補が出た状態（例: ふじ → 富士山）。詳細ペインだけ切り抜き"
+      aspect="4 / 5"
+    />
+
+    <h2>サイドバーのタグ一覧</h2>
     <ul>
-      <li>入力中にはサジェストが表示され、タグ名、読み仮名、ローマ字、エイリアスから効率よく入力できます。</li>
-      <li>ファイルに付与されているタグをクリックすると、そのタグが付いた他のファイルを即座に検索できます。</li>
+      <li>
+        左ペインの
+        <strong>タグ</strong>
+        タブに、タグの一覧が表示されます。使用数順・名前順の切り替え、名前での絞り込み、カテゴリへのジャンプができます。
+      </li>
+      <li>
+        タグをクリックすると、そのタグのファイルに切り替わります。<kbd>Ctrl</kbd>
+        を押しながらクリックすると、今の条件にそのタグを AND で加えます。
+      </li>
+      <li>ファイルをタグにドロップすると、そのタグを付けます。</li>
     </ul>
 
-    <h2>タグマネージャー</h2>
-    <p>タイトルバー右の「Menu」ボタンにある「タグマネージャー」から専用ウィンドウを開き、タグ全体を高度に管理できます。</p>
+    <h2>タグ管理</h2>
+    <p><strong>Menu</strong> &gt; <strong>タグ管理</strong> で、タグをまとめて整理します。</p>
+    <DocFigure
+      name="docs-tag-manager"
+      alt="タグ管理ウィンドウ。左にカテゴリ、中央にタグの一覧、右に選択したタグの詳細"
+      todo="タグ管理: カテゴリ数個、親子になったタグ（動物 > 猫）、読みとエイリアス 2 件のあるタグを選択"
+      :markers="[
+        { x: 12, y: 30 },
+        { x: 40, y: 40 },
+        { x: 75, y: 25 },
+        { x: 75, y: 45 },
+        { x: 75, y: 72 },
+      ]"
+      :items="[
+        'タグカテゴリ',
+        'タグの一覧（子のタグは親の下に字下げ）',
+        'タグ名・読み',
+        '親タグ',
+        'タグエイリアス',
+      ]"
+    />
+    <table>
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>内容</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>タグカテゴリ</strong></td>
+          <td>
+            「人物」「場所」のような分類。カテゴリを削除すると、中のタグは「カテゴリなし」に移ります
+          </td>
+        </tr>
+        <tr>
+          <td><strong>タグ名</strong></td>
+          <td>同じ名前のタグは作れません</td>
+        </tr>
+        <tr>
+          <td><strong>読み</strong></td>
+          <td>ふりがな。読みでも検索できます</td>
+        </tr>
+        <tr>
+          <td><strong>親タグ</strong></td>
+          <td>下の「親タグ」を参照</td>
+        </tr>
+        <tr>
+          <td><strong>説明</strong></td>
+          <td>メモ</td>
+        </tr>
+        <tr>
+          <td><strong>タグエイリアス</strong></td>
+          <td>別名（読みも付けられます）。エイリアスでも検索できます</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      <strong>タグを削除</strong> すると、そのタグはすべてのファイルから外れます。元には戻せません。
+    </p>
+
+    <h2>親タグ</h2>
+    <p>
+      「動物」の下に「猫」「犬」のように、タグを親子にできます。親のタグで検索・フィルターすると、子のタグが付いたファイルも見つかります。
+    </p>
     <ul>
-      <li><strong>タグの作成・編集・削除</strong>: 誤って作成したタグの修正や不要なタグの整理が可能です。</li>
-      <li><strong>タグカテゴリ</strong>: 膨大なタグをカテゴリごとに分類し、整理しやすくします。</li>
-      <li><strong>タグ属性</strong>: タグには名前だけでなく、読み仮名(Ruby)、ローマ字(自動変換)、説明、使用回数などのメタデータを保持できます。</li>
-      <li><strong>タグエイリアス</strong>: タグの別名（エイリアス）を追加でき、表記ゆれを吸収して検索性を向上させます。</li>
+      <li>
+        タグ管理の一覧でタグを別のタグにドラッグすると、その子になります。空いている所にドロップすると親を外します。
+      </li>
+      <li>タグの <strong>親タグ</strong> 欄で、親にするタグを検索して選ぶこともできます。</li>
+      <li>子のあるタグを削除すると、子のタグは削除したタグの親につながります。</li>
     </ul>
   </div>
 
   <div v-else>
-    <h1>5. Tag Management</h1>
+    <h1>Tags</h1>
+    <p>
+      Tags can have a reading and aliases, so "Mt. Fuji", "Fujisan", and "富士山" all find the same
+      tag. You can sort tags into categories and nest them under parent tags.
+    </p>
 
-    <h2>Adding &amp; Removing Tags</h2>
-    <p>Use the "Tags" tab in the right-hand Detail Pane to add or remove tags on the currently selected files.</p>
+    <h2>Tagging files</h2>
+    <ol>
+      <li>Select files. Select several to tag them all at once.</li>
+      <li>
+        Type in <strong>Add tags...</strong> in the detail pane. Tags whose name, reading, or alias
+        matches are suggested; choose one to add it.
+      </li>
+      <li>
+        If you enter a name that does not exist yet, <strong>Create new tag</strong> opens. Fill in
+        the reading, category, description, and tag aliases, then create it. You can create a new
+        category right there too.
+      </li>
+    </ol>
+    <p>
+      Right-click a tag in the detail pane to <strong>Copy tag name</strong>,
+      <strong>Open Tag Manager</strong>, or <strong>Remove tag</strong>.
+    </p>
+
+    <DocFigure
+      name="docs-tag-input"
+      alt="Tag suggestions in the tag box of the detail pane"
+      aspect="4 / 5"
+    />
+
+    <h2>Tag list in the sidebar</h2>
     <ul>
-      <li>Live suggestions appear while typing, matching against tag names, phonetic readings (Ruby), Romaji, and aliases for fast entry.</li>
-      <li>Clicking an existing tag on a file immediately searches for other files sharing that tag.</li>
+      <li>
+        The <strong>Tags</strong> tab in the left pane lists your tags. Sort them by usage count or
+        name, filter them by name, or jump to a category.
+      </li>
+      <li>
+        Select a tag to show its files. <kbd>Ctrl</kbd>+click adds the tag to the current search
+        with AND.
+      </li>
+      <li>Drop files onto a tag to tag them.</li>
     </ul>
 
     <h2>Tag Manager</h2>
-    <p>Open "Tag Manager" from the "Menu" button at the right of the title bar to manage your entire tag taxonomy in a dedicated window.</p>
+    <p>Organize tags in <strong>Menu</strong> &gt; <strong>Tag Manager</strong>.</p>
+    <DocFigure
+      name="docs-tag-manager"
+      alt="The Tag Manager window: categories on the left, the tag list in the middle, and the selected tag on the right"
+      :markers="[
+        { x: 12, y: 30 },
+        { x: 40, y: 40 },
+        { x: 75, y: 25 },
+        { x: 75, y: 45 },
+        { x: 75, y: 72 },
+      ]"
+      :items="[
+        'Tag categories',
+        'Tag list (child tags are indented under their parent)',
+        'Tag name and reading',
+        'Parent tag',
+        'Tag aliases',
+      ]"
+    />
+    <table>
+      <thead>
+        <tr>
+          <th>Field</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tag categories</strong></td>
+          <td>
+            Groups such as "People" or "Places". When you delete a category, its tags move to "No
+            category"
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Tag name</strong></td>
+          <td>Each tag needs a unique name</td>
+        </tr>
+        <tr>
+          <td><strong>Reading</strong></td>
+          <td>How the name is read. You can search by it</td>
+        </tr>
+        <tr>
+          <td><strong>Parent tag</strong></td>
+          <td>See "Parent tags" below</td>
+        </tr>
+        <tr>
+          <td><strong>Description</strong></td>
+          <td>A note</td>
+        </tr>
+        <tr>
+          <td><strong>Tag aliases</strong></td>
+          <td>Other names, each with an optional reading. You can search by them</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Delete tag</strong> removes the tag from every file. This cannot be undone.</p>
+
+    <h2>Parent tags</h2>
+    <p>
+      Nest tags, for example "Cat" and "Dog" under "Animal". Searching or filtering by the parent
+      also finds files tagged with its children.
+    </p>
     <ul>
-      <li><strong>Create, Edit &amp; Delete Tags</strong>: Fix typos or clean up unused tags across your library.</li>
-      <li><strong>Tag Categories</strong>: Group large tag collections into categories to keep them structured and easy to browse.</li>
-      <li><strong>Tag Attributes</strong>: Each tag can store metadata beyond its name, including phonetic reading (Ruby), auto-converted Romaji, description, and usage count.</li>
-      <li><strong>Tag Aliases</strong>: Add alternate names (aliases) to unify spelling variations and improve searchability.</li>
+      <li>
+        In the Tag Manager list, drag a tag onto another tag to make it a child. Drop it on an empty
+        area to remove its parent.
+      </li>
+      <li>You can also search for and pick a tag in the <strong>Parent tag</strong> field.</li>
+      <li>When you delete a tag that has children, they move up to the deleted tag's parent.</li>
     </ul>
   </div>
 </template>

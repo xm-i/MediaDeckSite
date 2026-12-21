@@ -2,10 +2,18 @@
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useLocale } from '@/i18n'
+import { docGroupTitles, docPages, docPath, type DocGroup } from '@/docs/pages'
 
 interface NavItem {
   path: string
   title: string
+  group: DocGroup
+}
+
+interface NavGroup {
+  id: DocGroup
+  title: string
+  items: NavItem[]
 }
 
 const route = useRoute()
@@ -33,34 +41,34 @@ const t = computed(() =>
         pagerAriaLabel: 'Page navigation',
         prevLabel: 'Previous',
         nextLabel: 'Next',
-      }
+      },
 )
 
 const navItems = computed<NavItem[]>(() =>
-  locale.value === 'ja'
-    ? [
-        { path: '/docs/getting-started', title: '1. はじめに' },
-        { path: '/docs/basic-operations', title: '2. 基本操作' },
-        { path: '/docs/repository', title: '3. リポジトリ管理' },
-        { path: '/docs/search-filter', title: '4. 検索・フィルタリング' },
-        { path: '/docs/tags', title: '5. タグ管理' },
-        { path: '/docs/metadata', title: '6. 詳細情報・メタデータ' },
-        { path: '/docs/tools', title: '7. ツール' },
-        { path: '/docs/settings', title: '8. 設定' },
-        { path: '/docs/map', title: '9. マップビュー' },
-      ]
-    : [
-        { path: '/docs/getting-started', title: '1. Getting Started' },
-        { path: '/docs/basic-operations', title: '2. Basic Operations' },
-        { path: '/docs/repository', title: '3. Repository Management' },
-        { path: '/docs/search-filter', title: '4. Search & Filtering' },
-        { path: '/docs/tags', title: '5. Tag Management' },
-        { path: '/docs/metadata', title: '6. Details & Metadata' },
-        { path: '/docs/tools', title: '7. Tools' },
-        { path: '/docs/settings', title: '8. Settings' },
-        { path: '/docs/map', title: '9. Map View' },
-      ]
+  docPages.map((page) => ({
+    path: docPath(page),
+    title: page.title[locale.value],
+    group: page.group,
+  })),
 )
+
+// pages.ts の順のまま、同じグループが続く範囲を 1 つの見出しにまとめる
+const navGroups = computed<NavGroup[]>(() => {
+  const groups: NavGroup[] = []
+  for (const item of navItems.value) {
+    const last = groups[groups.length - 1]
+    if (last && last.id === item.group) {
+      last.items.push(item)
+    } else {
+      groups.push({
+        id: item.group,
+        title: docGroupTitles[item.group][locale.value],
+        items: [item],
+      })
+    }
+  }
+  return groups
+})
 
 const currentIndex = computed(() => navItems.value.findIndex((item) => item.path === route.path))
 
@@ -90,7 +98,7 @@ watch(
   () => route.path,
   () => {
     isDocsMenuOpen.value = false
-  }
+  },
 )
 
 onMounted(() => {
@@ -109,9 +117,9 @@ onUnmounted(() => {
       <button
         type="button"
         class="docs-mobile-menu-btn"
-        @click="isDocsMenuOpen = !isDocsMenuOpen"
         :aria-expanded="isDocsMenuOpen"
         aria-controls="docs-sidebar-nav"
+        @click="isDocsMenuOpen = !isDocsMenuOpen"
       >
         <span class="docs-mobile-label-group">
           <span class="docs-mobile-prefix">{{ t.mobilePrefix }}</span>
@@ -140,8 +148,8 @@ onUnmounted(() => {
         <button
           type="button"
           class="close-btn"
-          @click="isDocsMenuOpen = false"
           :aria-label="t.closeAriaLabel"
+          @click="isDocsMenuOpen = false"
         >
           <svg
             width="20"
@@ -160,19 +168,21 @@ onUnmounted(() => {
         </button>
       </div>
 
-      <div class="sidebar-section-label">{{ t.sidebarTitle }}</div>
       <nav class="docs-nav" :aria-label="t.sidebarTitle">
-        <ul>
-          <li v-for="item in navItems" :key="item.path">
-            <router-link
-              :to="item.path"
-              :class="{ active: route.path === item.path }"
-              @click="isDocsMenuOpen = false"
-            >
-              {{ item.title }}
-            </router-link>
-          </li>
-        </ul>
+        <section v-for="group in navGroups" :key="group.id" class="docs-nav-group">
+          <h2 :id="`docs-nav-${group.id}`" class="docs-nav-heading">{{ group.title }}</h2>
+          <ul :aria-labelledby="`docs-nav-${group.id}`">
+            <li v-for="item in group.items" :key="item.path">
+              <router-link
+                :to="item.path"
+                :class="{ active: route.path === item.path }"
+                @click="isDocsMenuOpen = false"
+              >
+                {{ item.title }}
+              </router-link>
+            </li>
+          </ul>
+        </section>
       </nav>
     </aside>
 
@@ -181,13 +191,13 @@ onUnmounted(() => {
       <div
         v-if="isDocsMenuOpen"
         class="docs-mobile-overlay"
-        @click="isDocsMenuOpen = false"
         aria-hidden="true"
+        @click="isDocsMenuOpen = false"
       ></div>
     </transition>
 
     <!-- Main Content Area -->
-    <main class="docs-main">
+    <main id="main" class="docs-main">
       <div class="docs-article-column">
         <nav class="docs-breadcrumb" :aria-label="t.breadcrumbAriaLabel">
           <router-link to="/docs" class="breadcrumb-root">Docs</router-link>
@@ -199,16 +209,8 @@ onUnmounted(() => {
           <router-view />
         </article>
 
-        <nav
-          v-if="prevItem || nextItem"
-          class="docs-pager"
-          :aria-label="t.pagerAriaLabel"
-        >
-          <router-link
-            v-if="prevItem"
-            :to="prevItem.path"
-            class="pager-card pager-prev"
-          >
+        <nav v-if="prevItem || nextItem" class="docs-pager" :aria-label="t.pagerAriaLabel">
+          <router-link v-if="prevItem" :to="prevItem.path" class="pager-card pager-prev">
             <span class="pager-dir">
               <svg
                 width="14"
@@ -229,11 +231,7 @@ onUnmounted(() => {
           </router-link>
           <div v-else class="pager-spacer" aria-hidden="true"></div>
 
-          <router-link
-            v-if="nextItem"
-            :to="nextItem.path"
-            class="pager-card pager-next"
-          >
+          <router-link v-if="nextItem" :to="nextItem.path" class="pager-card pager-next">
             <span class="pager-dir">
               {{ t.nextLabel }}
               <svg
@@ -273,15 +271,20 @@ onUnmounted(() => {
   flex-shrink: 0;
   position: sticky;
   top: 84px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
 }
 
-.sidebar-section-label {
+.docs-nav-group + .docs-nav-group {
+  margin-top: 20px;
+}
+
+.docs-nav-heading {
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-muted);
-  padding: 0 12px 10px;
-  margin-bottom: 6px;
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 12px 6px;
+  margin: 0;
 }
 
 .mobile-sidebar-header,
@@ -424,10 +427,6 @@ onUnmounted(() => {
     flex-direction: column;
     padding-top: 76px;
     gap: 16px;
-  }
-
-  .sidebar-section-label {
-    display: none;
   }
 
   .docs-mobile-header {
@@ -619,6 +618,55 @@ onUnmounted(() => {
   font-size: 0.9375rem;
 }
 
+.docs-content ol {
+  margin-bottom: 20px;
+  padding-left: 24px;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.docs-content li > ul,
+.docs-content li > ol {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.docs-content a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.docs-content kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 6px;
+  border: 1px solid var(--border-hover);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.8125em;
+  line-height: 1.6;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 補足・注意（Fluent の InfoBar に寄せた罫線のみの囲み） */
+.docs-content .note {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+}
+
+.docs-content .note p:last-child,
+.docs-content .note ul:last-child {
+  margin-bottom: 0;
+}
+
 .docs-content li {
   margin-bottom: 8px;
   line-height: 1.65;
@@ -678,6 +726,10 @@ onUnmounted(() => {
 
 .docs-content td {
   color: var(--text-secondary);
+}
+
+.docs-content td:first-child {
+  min-width: 7em;
 }
 
 .docs-content td strong {

@@ -5,7 +5,8 @@
 ## ファイル一覧
 
 - `mediadeck.service` — systemd サービス定義ファイル（`/opt/dotnet10/dotnet` 使用、ポート `5001` 待受）
-- `mediadeck.xm-i.net.conf` — Nginx 設定ファイル（静的ファイル `/opt/mediadeck.xm-i.net/wwwroot/` 配信 + `/api/` を `http://127.0.0.1:5001` へ転送、上限 `15M`、Cloudflare Origin SSL 使用）
+- `mediadeck.xm-i.net.conf` — Nginx 設定ファイル（静的ファイル `/opt/mediadeck.xm-i.net/wwwroot/` 配信（プリレンダリング済みの `<パス>/index.html`、該当なしは `404.html` を 404 で返す、`/assets/` は長期キャッシュ）+ `/api/` を `http://127.0.0.1:5001` へ転送、上限 `15M`、Cloudflare Origin SSL 使用）
+- `mediadeck-security-headers.conf` — セキュリティヘッダ（CSP・HSTS・Referrer-Policy など）の snippet。`/etc/nginx/snippets/` に置き、上の設定から include する
 - `mediadeck-deploy.sudoers` — GitHub Actions（`deploy` ユーザー）がパスワードなしで `mediadeck.service` を再起動するための sudoers 設定
 - `init-db.sql` — PostgreSQL データベース・ユーザー・`feedbacks` テーブル初期作成用 SQL スクリプト
 - `migrations/001_add_statistics_and_source.sql` — 既存本番 DB に `source` / `statistics_info` カラムおよびインデックスを追加する冪等マイグレーション SQL
@@ -56,6 +57,7 @@ sudo visudo -cf /etc/sudoers.d/mediadeck-deploy
 （スクリーンショット添付時の大容量リクエストを受け付けるため、`location /api/` に `client_max_body_size 15M;` を設定しています。）
 
 ```bash
+sudo cp infra/mediadeck-security-headers.conf /etc/nginx/snippets/mediadeck-security-headers.conf
 sudo cp infra/mediadeck.xm-i.net.conf /etc/nginx/sites-available/mediadeck.xm-i.net.conf
 sudo nginx -t
 sudo systemctl reload nginx

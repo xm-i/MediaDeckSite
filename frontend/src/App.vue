@@ -1,18 +1,30 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { ref, computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { useHead } from '@unhead/vue'
 import { useLocale } from '@/i18n'
+import { GITHUB_URL, LICENSE_URL, RELEASES_URL, XMI_URL } from '@/links'
+import {
+  OG_IMAGE_PATH,
+  SITE_NAME,
+  SITE_URL,
+  canonicalUrl,
+  documentTitle,
+  findPageMeta,
+  notFoundMeta,
+} from '@/seo'
 import './index.css'
-import logoImage from './images/Square150x150Logo.scale-200.png'
+import logoImage from './images/logo-48.png'
 
 const route = useRoute()
-const { locale, setLocale } = useLocale()
+const { locale, setLocale, applyPreferredLocale } = useLocale()
 const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
 
 const t = computed(() =>
   locale.value === 'ja'
     ? {
+        skipToContent: '本文へスキップ',
         mainNavLabel: 'メインナビゲーション',
         mobileNavLabel: 'モバイルナビゲーション',
         footerNavLabel: 'フッターナビゲーション',
@@ -28,8 +40,14 @@ const t = computed(() =>
         switchLanguageLabel: '表示言語の切り替え',
         languageLabel: '表示言語',
         footerDesc: 'Windows 10 / 11 向けの高機能メディア管理アプリケーション',
+        faq: 'よくある質問',
+        changelog: '更新履歴',
+        privacy: 'プライバシーポリシー',
+        licensePrefix: 'MediaDeck は ',
+        licenseSuffix: ' で公開しているフリーソフトウェアです。',
       }
     : {
+        skipToContent: 'Skip to main content',
         mainNavLabel: 'Main navigation',
         mobileNavLabel: 'Mobile navigation',
         footerNavLabel: 'Footer navigation',
@@ -45,8 +63,39 @@ const t = computed(() =>
         switchLanguageLabel: 'Switch language',
         languageLabel: 'Language',
         footerDesc: 'Advanced media management application for Windows 10 / 11',
-      }
+        faq: 'FAQ',
+        changelog: 'Changelog',
+        privacy: 'Privacy',
+        licensePrefix: 'MediaDeck is free software released under the ',
+        licenseSuffix: '.',
+      },
 )
+
+// ページごとの <title>・description・canonical・OGP（ビルド時の静的 HTML にも書き出される）
+const pageMeta = computed(() => findPageMeta(route.path) ?? notFoundMeta)
+const pageTitle = computed(() => documentTitle(pageMeta.value, locale.value, route.path))
+const pageDescription = computed(() => pageMeta.value.description[locale.value])
+const pageUrl = computed(() => canonicalUrl(route.path))
+
+useHead({
+  htmlAttrs: { lang: locale },
+  title: pageTitle,
+  meta: computed(() => [
+    { name: 'description', content: pageDescription.value },
+    ...(pageMeta.value.noindex ? [{ name: 'robots', content: 'noindex' }] : []),
+    { property: 'og:type', content: 'website' },
+    { property: 'og:site_name', content: SITE_NAME },
+    { property: 'og:title', content: pageTitle.value },
+    { property: 'og:description', content: pageDescription.value },
+    { property: 'og:url', content: pageUrl.value },
+    { property: 'og:image', content: `${SITE_URL}${OG_IMAGE_PATH}` },
+    { property: 'og:image:width', content: '1200' },
+    { property: 'og:image:height', content: '630' },
+    { property: 'og:locale', content: locale.value === 'ja' ? 'ja_JP' : 'en_US' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+  ]),
+  link: computed(() => (pageMeta.value.noindex ? [] : [{ rel: 'canonical', href: pageUrl.value }])),
+})
 
 const handleScroll = () => {
   isScrolled.value = window.scrollY > 16
@@ -62,10 +111,38 @@ watch(
   () => route.fullPath,
   () => {
     isMobileMenuOpen.value = false
-  }
+  },
+)
+
+/** 本文（ページの h1、なければ main）にフォーカスを移す。スクリーンリーダーに新しいページを伝える */
+const focusMain = (preventScroll = true) => {
+  const main = document.getElementById('main')
+  const target = main?.querySelector<HTMLElement>('h1') ?? main
+  if (!target) return
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+  target.focus({ preventScroll })
+}
+
+// クライアント側でのページ遷移（パスが変わったとき）だけ本文へフォーカスを移す。同じページ内のアンカー移動では移さない
+watch(
+  () => route.path,
+  async () => {
+    await nextTick()
+    // /#features のようにアンカー付きで別ページから来たときは、その見出しにフォーカスする
+    const anchor = route.hash
+      ? document.getElementById(decodeURIComponent(route.hash.slice(1)))
+      : null
+    if (anchor) {
+      if (!anchor.hasAttribute('tabindex')) anchor.setAttribute('tabindex', '-1')
+      anchor.focus({ preventScroll: true })
+      return
+    }
+    focusMain()
+  },
 )
 
 onMounted(() => {
+  applyPreferredLocale()
   window.addEventListener('scroll', handleScroll, { passive: true })
   window.addEventListener('keydown', handleKeydown)
 })
@@ -78,10 +155,11 @@ onUnmounted(() => {
 
 <template>
   <div class="app-wrapper">
+    <a class="skip-link" href="#main" @click.prevent="focusMain(false)">{{ t.skipToContent }}</a>
     <header :class="['site-header', { 'site-header-scrolled': isScrolled || isMobileMenuOpen }]">
       <div class="nav-content container">
         <router-link to="/" class="logo" @click="isMobileMenuOpen = false">
-          <img :src="logoImage" alt="MediaDeck Logo" class="logo-img" width="24" height="24" />
+          <img :src="logoImage" alt="" class="logo-img" width="24" height="24" />
           <span class="logo-text">MediaDeck</span>
         </router-link>
 
@@ -91,6 +169,7 @@ onUnmounted(() => {
           <router-link
             to="/docs"
             :class="['nav-link', { 'is-active': route.path.startsWith('/docs') }]"
+            :aria-current="route.path.startsWith('/docs') ? 'page' : undefined"
           >
             {{ t.docs }}
           </router-link>
@@ -100,9 +179,7 @@ onUnmounted(() => {
           >
             {{ t.feedback }}
           </router-link>
-          <a href="https://www.xm-i.net/" target="_blank" rel="noopener noreferrer" class="nav-link">
-            xmi
-          </a>
+          <a :href="XMI_URL" target="_blank" rel="noopener noreferrer" class="nav-link"> xmi </a>
           <div class="nav-divider" aria-hidden="true"></div>
           <div class="lang-switch" role="group" :aria-label="t.switchLanguageLabel">
             <svg
@@ -124,6 +201,8 @@ onUnmounted(() => {
             <button
               type="button"
               :class="['lang-btn', { 'is-active': locale === 'ja' }]"
+              lang="ja"
+              aria-label="日本語"
               :aria-pressed="locale === 'ja'"
               @click="setLocale('ja')"
             >
@@ -132,6 +211,8 @@ onUnmounted(() => {
             <button
               type="button"
               :class="['lang-btn', { 'is-active': locale === 'en' }]"
+              lang="en"
+              aria-label="English"
               :aria-pressed="locale === 'en'"
               @click="setLocale('en')"
             >
@@ -139,7 +220,7 @@ onUnmounted(() => {
             </button>
           </div>
           <a
-            href="https://github.com/xm-i/MediaDeck"
+            :href="GITHUB_URL"
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-secondary btn-sm"
@@ -151,23 +232,16 @@ onUnmounted(() => {
             </svg>
             GitHub
           </a>
-          <a
-            href="https://github.com/xm-i/MediaDeck/releases"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary btn-sm"
-          >
-            {{ t.download }}
-          </a>
+          <router-link to="/download" class="btn btn-primary btn-sm">{{ t.download }}</router-link>
         </nav>
 
         <button
           type="button"
           class="mobile-menu-btn"
-          @click="isMobileMenuOpen = !isMobileMenuOpen"
           :aria-expanded="isMobileMenuOpen"
           aria-controls="mobile-navigation-drawer"
           :aria-label="t.toggleMenu"
+          @click="isMobileMenuOpen = !isMobileMenuOpen"
         >
           <svg
             v-if="!isMobileMenuOpen"
@@ -204,11 +278,7 @@ onUnmounted(() => {
       </div>
 
       <transition name="drawer-drop">
-        <div
-          v-if="isMobileMenuOpen"
-          id="mobile-navigation-drawer"
-          class="mobile-menu-panel"
-        >
+        <div v-if="isMobileMenuOpen" id="mobile-navigation-drawer" class="mobile-menu-panel">
           <nav class="container mobile-menu-inner" :aria-label="t.mobileNavLabel">
             <router-link to="/#features" class="mobile-nav-link" @click="isMobileMenuOpen = false">
               {{ t.features }}
@@ -219,6 +289,7 @@ onUnmounted(() => {
             <router-link
               to="/docs"
               :class="['mobile-nav-link', { 'is-active': route.path.startsWith('/docs') }]"
+              :aria-current="route.path.startsWith('/docs') ? 'page' : undefined"
               @click="isMobileMenuOpen = false"
             >
               {{ t.docs }}
@@ -231,7 +302,7 @@ onUnmounted(() => {
               {{ t.feedback }}
             </router-link>
             <a
-              href="https://www.xm-i.net/"
+              :href="XMI_URL"
               target="_blank"
               rel="noopener noreferrer"
               class="mobile-nav-link"
@@ -245,6 +316,8 @@ onUnmounted(() => {
                 <button
                   type="button"
                   :class="['mobile-lang-btn', { 'is-active': locale === 'ja' }]"
+                  lang="ja"
+                  aria-label="日本語"
                   :aria-pressed="locale === 'ja'"
                   @click="setLocale('ja')"
                 >
@@ -253,6 +326,8 @@ onUnmounted(() => {
                 <button
                   type="button"
                   :class="['mobile-lang-btn', { 'is-active': locale === 'en' }]"
+                  lang="en"
+                  aria-label="English"
                   :aria-pressed="locale === 'en'"
                   @click="setLocale('en')"
                 >
@@ -262,7 +337,7 @@ onUnmounted(() => {
             </div>
             <div class="mobile-menu-actions">
               <a
-                href="https://github.com/xm-i/MediaDeck"
+                :href="GITHUB_URL"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-secondary btn-lg"
@@ -270,15 +345,12 @@ onUnmounted(() => {
               >
                 GitHub
               </a>
-              <a
-                href="https://github.com/xm-i/MediaDeck/releases"
-                target="_blank"
-                rel="noopener noreferrer"
+              <router-link
+                to="/download"
                 class="btn btn-primary btn-lg"
                 @click="isMobileMenuOpen = false"
+                >{{ t.download }}</router-link
               >
-                {{ t.download }}
-              </a>
             </div>
           </nav>
         </div>
@@ -303,22 +375,21 @@ onUnmounted(() => {
           <nav class="footer-links" :aria-label="t.footerNavLabel">
             <router-link to="/docs">{{ t.docsFooter }}</router-link>
             <router-link to="/feedback">{{ t.feedback }}</router-link>
-            <a href="https://github.com/xm-i/MediaDeck" target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-            <a
-              href="https://github.com/xm-i/MediaDeck/releases"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <router-link to="/faq">{{ t.faq }}</router-link>
+            <router-link to="/changelog">{{ t.changelog }}</router-link>
+            <router-link to="/privacy">{{ t.privacy }}</router-link>
+            <a :href="GITHUB_URL" target="_blank" rel="noopener noreferrer"> GitHub </a>
+            <a :href="RELEASES_URL" target="_blank" rel="noopener noreferrer">
               {{ t.releases }}
             </a>
-            <a href="https://www.xm-i.net/" target="_blank" rel="noopener noreferrer">
+            <a :href="XMI_URL" target="_blank" rel="noopener noreferrer">
               {{ t.xmiFooter }}
             </a>
           </nav>
           <p class="copyright">
-            Released under the MIT License. &copy; {{ new Date().getFullYear() }} MediaDeck Contributors.
+            {{ t.licensePrefix
+            }}<a :href="LICENSE_URL" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a
+            >{{ t.licenseSuffix }}
           </p>
         </div>
       </div>
@@ -332,6 +403,24 @@ onUnmounted(() => {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1100;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: var(--shadow-flyout);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
 }
 
 .site-header {
@@ -689,6 +778,16 @@ onUnmounted(() => {
 }
 
 .footer-links a:hover {
+  color: var(--text-primary);
+}
+
+.copyright a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.copyright a:hover {
   color: var(--text-primary);
 }
 

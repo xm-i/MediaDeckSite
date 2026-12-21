@@ -49,9 +49,11 @@
   --shadow-flyout: light-dark(0 8px 24px rgba(0, 0, 0, 0.14), 0 8px 24px rgba(0, 0, 0, 0.5));
 
   /* Typography: Windows では Segoe UI / Yu Gothic UI（アプリと同じ）、それ以外は Noto Sans JP */
-  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', 'Yu Gothic UI', 'Meiryo UI', 'Noto Sans JP',
+  --font-sans:
+    'Segoe UI Variable Text', 'Segoe UI', 'Yu Gothic UI', 'Meiryo UI', 'Noto Sans JP',
     -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
-  --font-display: 'Segoe UI Variable Display', 'Segoe UI', 'Yu Gothic UI', 'Meiryo UI', 'Noto Sans JP',
+  --font-display:
+    'Segoe UI Variable Display', 'Segoe UI', 'Yu Gothic UI', 'Meiryo UI', 'Noto Sans JP',
     -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
   --font-mono: 'Cascadia Mono', Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -147,6 +149,11 @@ img {
 code,
 kbd {
   font-family: var(--font-mono);
+}
+
+/* ページ遷移時にプログラムからフォーカスする見出しなどは、マウス操作ではリングを出さない */
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
 }
 
 :focus-visible {
@@ -295,5 +302,117 @@ kbd {
 @media (max-width: 640px) {
   .container {
     padding: 0 var(--space-4);
+  }
+}
+
+/* Content pages (ダウンロード・FAQ・更新履歴・プライバシーポリシーなど) */
+.page {
+  padding-top: calc(var(--header-height) + var(--space-16));
+  padding-bottom: var(--space-20);
+}
+
+.page-narrow {
+  max-width: 800px;
+}
+
+.page-title {
+  font-size: var(--text-display);
+  line-height: 1.25;
+  margin-bottom: var(--space-4);
+}
+
+.page-lead {
+  font-size: var(--text-body-large);
+  color: var(--text-secondary);
+  max-width: 40em;
+  margin-bottom: var(--space-10);
+}
+
+.prose {
+  color: var(--text-secondary);
+}
+
+.prose h2 {
+  font-size: var(--text-title);
+  color: var(--text-primary);
+  margin: var(--space-12) 0 var(--space-4);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.prose h3 {
+  font-size: var(--text-subtitle);
+  color: var(--text-primary);
+  margin: var(--space-8) 0 var(--space-3);
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose table {
+  margin-bottom: var(--space-4);
+  max-width: 44em;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.5em;
+}
+
+.prose li + li {
+  margin-top: var(--space-1);
+}
+
+.prose strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.prose a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose a:hover {
+  color: var(--accent-primary-hover);
+}
+
+.prose code {
+  font-size: 0.875em;
+  padding: 1px 4px;
+  border-radius: var(--radius-sm);
+  background-color: var(--fill-hover);
+  color: var(--text-primary);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+
+.prose th,
+.prose td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.prose td:first-child,
+.prose th:first-child {
+  min-width: 7em;
+}
+
+.prose th {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-top: calc(var(--header-height) + var(--space-10));
+    padding-bottom: var(--space-12);
   }
 }

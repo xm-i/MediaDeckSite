@@ -1,43 +1,59 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import type { RouteRecordRaw, RouterScrollBehavior } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
+import { docPages } from '@/docs/pages'
 
-const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [
-    {
-      path: '/',
-      name: 'home',
-      component: HomeView
-    },
-    {
-      path: '/docs',
-      name: 'docs',
-      component: () => import('../views/DocsView.vue'),
-      children: [
-        { path: '', redirect: '/docs/getting-started' },
-        { path: 'getting-started', component: () => import('../views/docs/GettingStarted.vue') },
-        { path: 'basic-operations', component: () => import('../views/docs/BasicOperations.vue') },
-        { path: 'repository', component: () => import('../views/docs/Repository.vue') },
-        { path: 'search-filter', component: () => import('../views/docs/SearchFilter.vue') },
-        { path: 'tags', component: () => import('../views/docs/Tags.vue') },
-        { path: 'metadata', component: () => import('../views/docs/Metadata.vue') },
-        { path: 'tools', component: () => import('../views/docs/Tools.vue') },
-        { path: 'settings', component: () => import('../views/docs/Settings.vue') },
-        { path: 'map', component: () => import('../views/docs/Map.vue') },
-      ]
-    },
-    {
-      path: '/feedback',
-      name: 'feedback',
-      component: () => import('../views/FeedbackView.vue')
-    }
-  ],
-  scrollBehavior(to, from, savedPosition) {
-    if (to.hash) {
-      return { el: to.hash, behavior: 'smooth' }
-    }
-    return savedPosition || { top: 0 }
+export const routes: RouteRecordRaw[] = [
+  {
+    path: '/',
+    name: 'home',
+    component: HomeView,
+  },
+  {
+    path: '/docs',
+    name: 'docs',
+    component: () => import('../views/DocsView.vue'),
+    children: [
+      { path: '', redirect: '/docs/getting-started' },
+      ...docPages.map((page) => ({ path: page.slug, component: page.component })),
+    ],
+  },
+  {
+    path: '/download',
+    name: 'download',
+    component: () => import('../views/DownloadView.vue'),
+  },
+  {
+    path: '/feedback',
+    name: 'feedback',
+    component: () => import('../views/FeedbackView.vue'),
+  },
+  {
+    path: '/faq',
+    name: 'faq',
+    component: () => import('../views/FaqView.vue'),
+  },
+  {
+    path: '/changelog',
+    name: 'changelog',
+    component: () => import('../views/ChangelogView.vue'),
+  },
+  {
+    path: '/privacy',
+    name: 'privacy',
+    component: () => import('../views/PrivacyView.vue'),
+  },
+  // ページを移動・改名したときは、旧パスからのリダイレクトをここに追加する
+  // 例: { path: '/docs/old-name', redirect: '/docs/new-name' },
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'not-found',
+    component: () => import('../views/NotFoundView.vue'),
+  },
+]
+
+export const scrollBehavior: RouterScrollBehavior = (to, _from, savedPosition) => {
+  if (to.hash) {
+    return { el: to.hash, behavior: 'smooth' }
   }
-})
-
-export default router
+  return savedPosition || { top: 0 }
+}

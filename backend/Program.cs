@@ -61,8 +61,47 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 var app = builder.Build();
 
 app.UseForwardedHeaders();
+
+// プリレンダリング済みのページ（/docs/tools → wwwroot/docs/tools/index.html）を末尾スラッシュなしで返す
+app.Use(async (context, next) =>
+{
+    var path = context.Request.Path.Value;
+    if ((HttpMethods.IsGet(context.Request.Method) || HttpMethods.IsHead(context.Request.Method))
+        && path is { Length: > 1 }
+        && !path.EndsWith('/')
+        && !Path.HasExtension(path)
+        && !path.StartsWith("/api/", StringComparison.OrdinalIgnoreCase))
+    {
+        var candidate = app.Environment.WebRootFileProvider.GetFileInfo($"{path}/index.html");
+        if (candidate.Exists)
+        {
+            context.Request.Path = $"{path}/index.html";
+        }
+    }
+
+    await next();
+});
+
 app.UseDefaultFiles();
-app.UseStaticFiles();
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = context =>
+    {
+        var headers = context.Context.Response.Headers;
+        // /assets/ はファイル名にハッシュが入っているので長期キャッシュ、HTML は毎回確認させる
+        if (context.Context.Request.Path.StartsWithSegments("/assets"))
+        {
+            headers.CacheControl = "public, max-age=31536000, immutable";
+        }
+        else if (context.File.Name.EndsWith(".html", StringComparison.OrdinalIgnoreCase))
+        {
+            headers.CacheControl = "no-cache";
+        }
+    },
+});
+
+// 静的ファイルの書き換えより後でルーティングする（先にフォールバックのエンドポイントが選ばれると静的ファイルが返らない）
+app.UseRouting();
 app.UseRateLimiter();
 
 app.MapControllers();
@@ -75,6 +114,16 @@ app.MapGet("/api/health", () => Results.Ok(new
 
 app.Map("/api/{**slug}", () => Results.NotFound(new { error = "Not Found" }));
 
-app.MapFallbackToFile("index.html");
+// ページはすべてビルド時に書き出しているので、どれにも当たらないパスは 404 ページを 404 で返す
+app.MapFallback(async context =>
+{
+    var notFoundPage = app.Environment.WebRootFileProvider.GetFileInfo("404.html");
+    context.Response.StatusCode = StatusCodes.Status404NotFound;
+    if (notFoundPage.Exists)
+    {
+        context.Response.ContentType = "text/html; charset=utf-8";
+        await context.Response.SendFileAsync(notFoundPage);
+    }
+});
 
 app.Run();

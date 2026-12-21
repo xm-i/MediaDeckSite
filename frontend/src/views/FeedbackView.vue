@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { useLocale } from '@/i18n'
 
 type FeedbackCategory = 'BugReport' | 'FeatureRequest' | 'Other'
@@ -79,8 +79,6 @@ const submitError = ref('')
 const t = computed(() =>
   locale.value === 'ja'
     ? {
-        pageTitle: 'フィードバック | MediaDeck',
-        defaultPageTitle: 'MediaDeck | 高機能メディア管理アプリケーション',
         heading: 'フィードバックを送る',
         lead: '不具合の報告、機能のご要望、導入前のご質問などをお送りください。アプリが起動しない場合や別端末からでも送信できます。',
         appTipTitle: 'アプリが起動している場合',
@@ -119,30 +117,33 @@ const t = computed(() =>
         screenshotHint: 'PNG / JPEG / GIF / WebP / BMP（最大 10 MB）',
         dropPrompt: 'クリックして画像を選択、またはここにドロップ',
         removeScreenshot: '画像を削除',
-        screenshotInvalidType: '対応していない画像形式です。PNG / JPEG / GIF / WebP / BMP を選択してください。',
+        screenshotInvalidType:
+          '対応していない画像形式です。PNG / JPEG / GIF / WebP / BMP を選択してください。',
         screenshotTooLarge: '画像サイズが 10 MB を超えています。別の画像を選択してください。',
         screenshotReadError: '画像の読み込みに失敗しました。',
         turnstileLabel: 'スパム防止の確認',
-        turnstileLoadFailed: '確認ウィジェットの読み込みに失敗しました。広告ブロッカー等をご確認のうえ再読み込みしてください。',
+        turnstileLoadFailed:
+          '確認ウィジェットの読み込みに失敗しました。広告ブロッカー等をご確認のうえ再読み込みしてください。',
         turnstileExpired: '確認の有効期限が切れました。もう一度チェックしてください。',
         submit: 'フィードバックを送信',
         submitting: '送信中...',
         validationRequired: '件名と詳細を入力してください。',
         validationTurnstile: 'スパム防止の確認を完了してください。',
         errorRateLimit: '送信回数の上限に達しました。1 分ほど待ってからもう一度お試しください。',
-        errorTooLarge: '送信データが大きすぎます。スクリーンショットのサイズを減らしてお試しください。',
+        errorTooLarge:
+          '送信データが大きすぎます。スクリーンショットのサイズを減らしてお試しください。',
         errorBadRequest: '入力内容を確認してください。',
         errorGeneric: '送信に失敗しました。しばらくしてからもう一度お試しください。',
         errorNetwork: 'ネットワークエラーが発生しました。接続をご確認のうえ再度お試しください。',
         successTitle: 'フィードバックを受け付けました',
-        successBody: 'ご報告・ご意見ありがとうございます。今後の開発・改善の参考にさせていただきます。',
+        successBody:
+          'ご報告・ご意見ありがとうございます。今後の開発・改善の参考にさせていただきます。',
         sendAnother: '別のフィードバックを送る',
         backHome: 'トップページへ戻る',
         privacyNote: '送信された内容は開発者へ通知され、製品改善の目的でのみ利用されます。',
+        privacyLink: 'プライバシーポリシー',
       }
     : {
-        pageTitle: 'Feedback | MediaDeck',
-        defaultPageTitle: 'MediaDeck | Advanced Media Management Application for Windows',
         heading: 'Send Feedback',
         lead: 'Report bugs, request features, or ask questions before getting started—even if MediaDeck cannot launch or from another device.',
         appTipTitle: 'If MediaDeck is running',
@@ -181,11 +182,13 @@ const t = computed(() =>
         screenshotHint: 'PNG / JPEG / GIF / WebP / BMP (up to 10 MB)',
         dropPrompt: 'Click to select an image, or drop it here',
         removeScreenshot: 'Remove image',
-        screenshotInvalidType: 'Unsupported image format. Please select PNG, JPEG, GIF, WebP, or BMP.',
+        screenshotInvalidType:
+          'Unsupported image format. Please select PNG, JPEG, GIF, WebP, or BMP.',
         screenshotTooLarge: 'The image exceeds the 10 MB limit. Please choose a smaller file.',
         screenshotReadError: 'Failed to read the selected image.',
         turnstileLabel: 'Human verification',
-        turnstileLoadFailed: 'Failed to load the verification widget. Check your blocker settings and reload the page.',
+        turnstileLoadFailed:
+          'Failed to load the verification widget. Check your blocker settings and reload the page.',
         turnstileExpired: 'Verification expired. Please complete it again.',
         submit: 'Send Feedback',
         submitting: 'Sending...',
@@ -197,11 +200,13 @@ const t = computed(() =>
         errorGeneric: 'Failed to send feedback. Please try again later.',
         errorNetwork: 'A network error occurred. Please check your connection and try again.',
         successTitle: 'Feedback received',
-        successBody: 'Thank you for sharing your report or suggestion. It will help us improve MediaDeck.',
+        successBody:
+          'Thank you for sharing your report or suggestion. It will help us improve MediaDeck.',
         sendAnother: 'Send another feedback',
         backHome: 'Back to home',
         privacyNote: 'Your submission is sent to the developer and used only to improve MediaDeck.',
-      }
+        privacyLink: 'Privacy Policy',
+      },
 )
 
 const canSubmit = computed(() => {
@@ -227,14 +232,6 @@ const formattedScreenshotSize = computed(() => {
   }
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`
 })
-
-watch(
-  locale,
-  () => {
-    document.title = t.value.pageTitle
-  },
-  { immediate: true, flush: 'post' }
-)
 
 const clearScreenshot = () => {
   screenshotFileName.value = ''
@@ -409,7 +406,11 @@ const fetchFeedbackConfig = async () => {
       return
     }
 
-    if (data.turnstileEnabled && typeof data.turnstileSiteKey === 'string' && data.turnstileSiteKey.trim()) {
+    if (
+      data.turnstileEnabled &&
+      typeof data.turnstileSiteKey === 'string' &&
+      data.turnstileSiteKey.trim()
+    ) {
       turnstileEnabled.value = true
       turnstileSiteKey.value = data.turnstileSiteKey.trim()
       await renderTurnstileWidget()
@@ -538,12 +539,11 @@ onUnmounted(() => {
     window.turnstile.remove(turnstileWidgetId)
     turnstileWidgetId = null
   }
-  document.title = t.value.defaultPageTitle
 })
 </script>
 
 <template>
-  <main class="feedback-page">
+  <main id="main" class="feedback-page">
     <div class="container feedback-container">
       <header class="feedback-header">
         <h1 class="feedback-title">{{ t.heading }}</h1>
@@ -600,12 +600,7 @@ onUnmounted(() => {
         </div>
       </section>
 
-      <form
-        v-else
-        class="feedback-card feedback-form"
-        novalidate
-        @submit.prevent="handleSubmit"
-      >
+      <form v-else class="feedback-card feedback-form" novalidate @submit.prevent="handleSubmit">
         <div v-if="submitError" class="alert alert-error" role="alert">
           <svg
             width="16"
@@ -658,7 +653,9 @@ onUnmounted(() => {
                   <path d="m8 2 1.88 1.88" />
                   <path d="M14.12 3.88 16 2" />
                   <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" />
-                  <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" />
+                  <path
+                    d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"
+                  />
                   <path d="M12 20v-9" />
                   <path d="M6.53 9C4.6 8.8 3 7.1 3 5" />
                   <path d="M6 13H2" />
@@ -678,7 +675,9 @@ onUnmounted(() => {
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+                  <path
+                    d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"
+                  />
                   <path d="M9 18h6" />
                   <path d="M10 22h4" />
                 </svg>
@@ -710,9 +709,7 @@ onUnmounted(() => {
               <span>{{ t.titleLabel }}</span>
               <span class="label-badge label-required">{{ t.required }}</span>
             </label>
-            <span class="char-count mono">
-              {{ title.length }} / {{ MAX_TITLE_LENGTH }}
-            </span>
+            <span class="char-count mono"> {{ title.length }} / {{ MAX_TITLE_LENGTH }} </span>
           </div>
           <input
             id="feedback-title"
@@ -797,6 +794,8 @@ onUnmounted(() => {
             ref="fileInputRef"
             type="file"
             class="sr-only"
+            tabindex="-1"
+            :aria-label="t.screenshotLabel"
             accept="image/png,image/jpeg,image/gif,image/webp,image/bmp"
             :disabled="isSubmitting"
             @change="handleFileChange"
@@ -833,11 +832,7 @@ onUnmounted(() => {
           </div>
 
           <div v-else class="screenshot-preview">
-            <img
-              :src="screenshotPreviewUrl"
-              :alt="screenshotFileName"
-              class="preview-thumb"
-            />
+            <img :src="screenshotPreviewUrl" :alt="screenshotFileName" class="preview-thumb" />
             <div class="preview-meta">
               <span class="preview-name">{{ screenshotFileName }}</span>
               <span class="preview-size mono">{{ formattedScreenshotSize }}</span>
@@ -893,12 +888,11 @@ onUnmounted(() => {
         </div>
 
         <div class="form-footer">
-          <p class="privacy-note">{{ t.privacyNote }}</p>
-          <button
-            type="submit"
-            class="btn btn-primary btn-lg submit-btn"
-            :disabled="!canSubmit"
-          >
+          <p class="privacy-note">
+            {{ t.privacyNote }}
+            <router-link to="/privacy" class="privacy-link">{{ t.privacyLink }}</router-link>
+          </p>
+          <button type="submit" class="btn btn-primary btn-lg submit-btn" :disabled="!canSubmit">
             <svg
               v-if="isSubmitting"
               class="spinner"
@@ -1338,6 +1332,12 @@ onUnmounted(() => {
   gap: 16px;
   padding-top: 8px;
   border-top: 1px solid var(--border-subtle);
+}
+
+.privacy-link {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .privacy-note {

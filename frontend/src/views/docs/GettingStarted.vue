@@ -1,111 +1,245 @@
 <script setup lang="ts">
+import DocFigure from '@/components/DocFigure.vue'
 import { useLocale } from '@/i18n'
+import { STORE_URL } from '@/links'
 
 const { locale } = useLocale()
 </script>
 
 <template>
   <div v-if="locale === 'ja'">
-    <h1>1. はじめに</h1>
+    <h1>はじめに</h1>
+    <p>
+      MediaDeck は、PC
+      にある写真・動画・PDF・アーカイブを、フォルダを登録するだけでライブラリにまとめて検索・整理できる
+      Windows
+      向けのアプリです。ファイルは移動・コピー・アップロードされず、ライブラリ（データベースとサムネイル）も
+      PC の中に保存されます。
+    </p>
 
-    <h2>MediaDeckとは</h2>
-    <p>MediaDeckは、画像、動画、PDF、アーカイブファイルなどを一元管理し、高度な検索・タグ付け・メタデータ管理機能を提供するWindows向けデスクトップアプリケーションです。</p>
+    <h2>動作環境</h2>
+    <ul>
+      <li>Windows 10 バージョン 1809 以降、または Windows 11</li>
+      <li>x64 または ARM64</li>
+      <li>
+        表示言語:
+        日本語、英語、簡体字中国語、繁体字中国語、韓国語、ドイツ語、スペイン語、フランス語、ポルトガル語（ブラジル）、ロシア語、イタリア語
+      </li>
+    </ul>
 
-    <table>
-      <tbody>
-        <tr>
-          <th>種別</th>
-          <td>Windows向け高機能メディア管理アプリケーション</td>
-        </tr>
-        <tr>
-          <th>対応OS</th>
-          <td>Windows 10 (1809) 以降</td>
-        </tr>
-        <tr>
-          <th>言語対応</th>
-          <td>日本語 / 英語（アプリ内で切り替え可能、システム既定にも追従）</td>
-        </tr>
-      </tbody>
-    </table>
+    <h2>インストール</h2>
+    <p>次のどちらかを選びます。機能は同じで、どちらもアプリの中で更新できます。</p>
+    <ul>
+      <li>
+        <strong>Microsoft Store 版（おすすめ）</strong>:
+        <a :href="STORE_URL" target="_blank" rel="noopener noreferrer">Microsoft Store</a>
+        からインストールします。
+      </li>
+      <li>
+        <strong>ポータブル版</strong>:
+        <router-link to="/download">ダウンロード</router-link>
+        ページから zip をダウンロードし、好きな場所に展開して <code>MediaDeck.exe</code>
+        を起動します。初回は SmartScreen の警告が出ることがあります（「詳細情報」→「実行」）。
+      </li>
+    </ul>
 
-    <h2>対応メディアタイプ</h2>
+    <h2>最初にフォルダを登録する</h2>
+    <ol>
+      <li>
+        タイトルバー右の <strong>Menu</strong> から <strong>フォルダ管理</strong> を開きます。
+      </li>
+      <li><strong>追加</strong> を押して、写真や動画が入っているフォルダを選びます。</li>
+      <li>
+        スキャンがバックグラウンドで始まります。進み具合はステータスバーの「バックグラウンドタスク」で確認でき、登録が終わったものから一覧に表示されます。
+      </li>
+    </ol>
+    <p>
+      フォルダを登録したら、検索欄に条件を入れて探したり、詳細ペインでタグを付けたりできます。続きは
+      <router-link to="/docs/basic-operations">画面と基本操作</router-link> を参照してください。
+    </p>
+
+    <DocFigure
+      name="docs-folder-manager"
+      alt="フォルダ管理ウィンドウ。登録フォルダの一覧とフォルダ設定"
+      todo="フォルダ管理: フォルダを 2〜3 件登録し 1 件を選択（右にフォルダ設定・スキャン状況）"
+      aspect="4 / 3"
+      :markers="[
+        { x: 8, y: 10 },
+        { x: 90, y: 10 },
+        { x: 70, y: 45 },
+      ]"
+      :items="[
+        '追加',
+        'すべてスキャン',
+        'フォルダ設定（サブフォルダをグループ化・起動時に自動でスキャンする）',
+      ]"
+    />
+
+    <h2>対応ファイル</h2>
     <table>
       <thead>
         <tr>
-          <th>カテゴリ</th>
-          <th>対応フォーマット</th>
+          <th>種類</th>
+          <th>形式</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><strong>画像</strong></td>
-          <td>JPEG, PNG, GIF, BMP, TIFF, HEIF, PSD, RAW (RAF), ICO, PCX, Netpbm 等</td>
+          <td>JPEG, PNG, GIF, BMP, TIFF, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm など</td>
         </tr>
         <tr>
           <td><strong>動画</strong></td>
-          <td>MP4, MKV, AVI, MOV 等 (FFMpeg がサポートする形式)</td>
+          <td>MP4, MKV, AVI, MOV, WebM, WMV など、FFmpeg で読める形式</td>
         </tr>
         <tr>
           <td><strong>PDF</strong></td>
-          <td>高速なページ表示・サムネイル生成</td>
+          <td>ページのプレビューとサムネイル</td>
         </tr>
         <tr>
           <td><strong>アーカイブ</strong></td>
-          <td>ZIP（中の画像をサムネイルに使用。7z・RAR は未対応）</td>
+          <td>ZIP, 7z, RAR（中の画像をサムネイルにし、詳細ビューアでページをめくれます）</td>
         </tr>
       </tbody>
     </table>
+    <div class="note">
+      <p>
+        7z と RAR
+        は、新しくインストールした場合だけ最初から対象になります。以前の版から使っている場合は、設定の
+        <strong>スキャン</strong> &gt; <strong>対象拡張子</strong> に <code>.7z</code> と
+        <code>.rar</code> を追加してください。
+      </p>
+    </div>
+
+    <h2>ライブラリの保存場所</h2>
+    <p>
+      設定・状態・サムネイル・データベースは、既定で
+      <code>%AppData%\MediaDeck</code> に保存されます。設定の <strong>環境</strong> &gt;
+      <strong>データ</strong> にある <strong>データフォルダを開く</strong> で開けます。
+    </p>
+    <p>
+      別の場所に置きたい場合は、起動時に <code>--base</code> でフォルダを指定します（<code
+        >--base=&lt;パス&gt;</code
+      >
+      と <code>/base:&lt;パス&gt;</code> も使えます）。
+    </p>
+    <p><code>MediaDeck.exe --base C:\MediaDeckData</code></p>
   </div>
 
   <div v-else>
-    <h1>1. Getting Started</h1>
+    <h1>Getting started</h1>
+    <p>
+      MediaDeck is a Windows app that turns the folders of photos, videos, PDFs, and archives on
+      your PC into a library you can search and organize. Your files are never moved, copied, or
+      uploaded, and the library (database and thumbnails) stays on your PC.
+    </p>
 
-    <h2>What is MediaDeck?</h2>
-    <p>MediaDeck is a desktop application for Windows that provides unified management of images, videos, PDFs, and archive files, along with advanced search, tagging, and metadata management features.</p>
+    <h2>Requirements</h2>
+    <ul>
+      <li>Windows 10 version 1809 or later, or Windows 11</li>
+      <li>x64 or ARM64</li>
+      <li>
+        Display languages: English, Japanese, Simplified Chinese, Traditional Chinese, Korean,
+        German, Spanish, French, Brazilian Portuguese, Russian, and Italian
+      </li>
+    </ul>
 
-    <table>
-      <tbody>
-        <tr>
-          <th>Category</th>
-          <td>Advanced Media Management Application for Windows</td>
-        </tr>
-        <tr>
-          <th>Supported OS</th>
-          <td>Windows 10 (1809) or later</td>
-        </tr>
-        <tr>
-          <th>Language Support</th>
-          <td>Japanese / English (Switchable in-app or follows system default)</td>
-        </tr>
-      </tbody>
-    </table>
+    <h2>Install</h2>
+    <p>Choose either one. Both have the same features and update themselves in the app.</p>
+    <ul>
+      <li>
+        <strong>Microsoft Store (recommended)</strong>: install it from the
+        <a :href="STORE_URL" target="_blank" rel="noopener noreferrer">Microsoft Store</a>.
+      </li>
+      <li>
+        <strong>Portable</strong>: download the zip from the
+        <router-link to="/download">Download</router-link> page, extract it anywhere, and run
+        <code>MediaDeck.exe</code>. SmartScreen may warn you the first time (select "More info",
+        then "Run anyway").
+      </li>
+    </ul>
 
-    <h2>Supported Media Types</h2>
+    <h2>Add your folders</h2>
+    <ol>
+      <li>
+        Open <strong>Menu</strong> at the right of the title bar and choose
+        <strong>Folder Manager</strong>.
+      </li>
+      <li>Select <strong>Add</strong> and choose a folder with your photos or videos.</li>
+      <li>
+        Scanning starts in the background. "Background tasks" in the status bar shows the progress,
+        and files appear in the list as soon as they are added.
+      </li>
+    </ol>
+    <p>
+      Once your folders are added, search from the search bar or add tags in the detail pane. Read
+      <router-link to="/docs/basic-operations">The main window</router-link> next.
+    </p>
+
+    <DocFigure
+      name="docs-folder-manager"
+      alt="Folder Manager window with the list of library folders and folder settings"
+      aspect="4 / 3"
+      :markers="[
+        { x: 8, y: 10 },
+        { x: 90, y: 10 },
+        { x: 70, y: 45 },
+      ]"
+      :items="[
+        'Add',
+        'Scan all',
+        'Folder settings (Group subfolders, Scan automatically on startup)',
+      ]"
+    />
+
+    <h2>Supported files</h2>
     <table>
       <thead>
         <tr>
-          <th>Category</th>
-          <th>Supported Formats</th>
+          <th>Type</th>
+          <th>Formats</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><strong>Images</strong></td>
-          <td>JPEG, PNG, GIF, BMP, TIFF, HEIF, PSD, RAW (RAF), ICO, PCX, Netpbm, etc.</td>
+          <td>JPEG, PNG, GIF, BMP, TIFF, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm, and more</td>
         </tr>
         <tr>
           <td><strong>Videos</strong></td>
-          <td>MP4, MKV, AVI, MOV, etc. (Formats supported by FFmpeg)</td>
+          <td>MP4, MKV, AVI, MOV, WebM, WMV, and other formats FFmpeg can read</td>
         </tr>
         <tr>
           <td><strong>PDF</strong></td>
-          <td>Fast page rendering and thumbnail generation</td>
+          <td>Page previews and thumbnails</td>
         </tr>
         <tr>
           <td><strong>Archives</strong></td>
-          <td>ZIP (an image inside is used as the thumbnail; 7z and RAR are not supported yet)</td>
+          <td>
+            ZIP, 7z, RAR (an image inside is used as the thumbnail, and you can turn the pages in
+            the detail viewer)
+          </td>
         </tr>
       </tbody>
     </table>
+    <div class="note">
+      <p>
+        7z and RAR are included by default for new installs only. If you have used an earlier
+        version, add <code>.7z</code> and <code>.rar</code> in Settings under
+        <strong>Scan</strong> &gt; <strong>File extensions to scan</strong>.
+      </p>
+    </div>
+
+    <h2>Where your library is stored</h2>
+    <p>
+      Settings, state files, thumbnails, and the database are stored in
+      <code>%AppData%\MediaDeck</code> by default. Open it with <strong>Open data folder</strong> in
+      Settings under <strong>Environment</strong> &gt; <strong>Data</strong>.
+    </p>
+    <p>
+      To keep the library somewhere else, start MediaDeck with <code>--base</code> and a folder
+      (<code>--base=&lt;path&gt;</code> and <code>/base:&lt;path&gt;</code> also work).
+    </p>
+    <p><code>MediaDeck.exe --base C:\MediaDeckData</code></p>
   </div>
 </template>
