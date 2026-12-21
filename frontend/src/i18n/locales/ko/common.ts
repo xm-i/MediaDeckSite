@@ -1,0 +1,55 @@
+import type { CommonMessages } from '../../types'
+
+const common: CommonMessages = {
+  skipToContent: '본문으로 건너뛰기',
+  mainNavLabel: '기본 탐색',
+  mobileNavLabel: '모바일 탐색',
+  footerNavLabel: '바닥글 탐색',
+  features: '기능',
+  formats: '지원 형식',
+  docs: '문서',
+  docsFooter: '문서',
+  feedback: '피드백',
+  download: '다운로드',
+  releases: '릴리스',
+  xmiFooter: 'xmi(다른 제품)',
+  toggleMenu: '메뉴 열기/닫기',
+  languageLabel: '표시 언어',
+  selectLanguageLabel: '표시 언어 선택',
+  footerDesc: 'Windows 10 / 11용 고급 미디어 관리 애플리케이션',
+  faq: '자주 묻는 질문',
+  changelog: '변경 로그',
+  privacy: '개인정보 처리방침',
+  licenseTemplate: 'MediaDeck은 {license}에 따라 배포되는 무료 소프트웨어입니다.',
+  notFound: {
+    title: '페이지를 찾을 수 없습니다',
+    body: '찾으시는 페이지가 이동되었거나 삭제되었을 수 있습니다. URL을 확인하거나 아래 링크를 이용해 주세요.',
+    home: '홈',
+    docs: '문서',
+    feedback: '피드백',
+  },
+  redirect: {
+    title: 'MediaDeck',
+    chooseLanguage: '언어 선택',
+  },
+  docsUi: {
+    docsFallback: '문서',
+    breadcrumbRoot: '문서',
+    mobilePrefix: '목차',
+    sidebarTitle: '문서 목차',
+    closeAriaLabel: '닫기',
+    breadcrumbAriaLabel: '현재 위치',
+    pagerAriaLabel: '페이지 이동',
+    prevLabel: '이전 페이지',
+    nextLabel: '다음 페이지',
+    docGroups: {
+      start: '시작하기',
+      organize: '정리하기',
+      find: '검색하기',
+      view: '보기',
+      tools: '도구 및 설정',
+    },
+  },
+}
+
+export default common

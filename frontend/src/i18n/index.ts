@@ -42,6 +42,15 @@ const STORAGE_KEY = 'mediadeck-site-locale'
 const localeLoaders: Record<Locale, () => Promise<SiteMessages>> = {
   en: () => import('./locales/en').then((m) => m.default),
   ja: () => import('./locales/ja').then((m) => m.default),
+  'zh-Hans': () => import('./locales/zh-Hans').then((m) => m.default),
+  'zh-Hant': () => import('./locales/zh-Hant').then((m) => m.default),
+  ko: () => import('./locales/ko').then((m) => m.default),
+  de: () => import('./locales/de').then((m) => m.default),
+  es: () => import('./locales/es').then((m) => m.default),
+  fr: () => import('./locales/fr').then((m) => m.default),
+  'pt-BR': () => import('./locales/pt-BR').then((m) => m.default),
+  ru: () => import('./locales/ru').then((m) => m.default),
+  it: () => import('./locales/it').then((m) => m.default),
 }
 
 const loadedMessages = shallowReactive<Partial<Record<Locale, SiteMessages>>>({})

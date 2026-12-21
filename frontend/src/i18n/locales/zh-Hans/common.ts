@@ -1,0 +1,55 @@
+import type { CommonMessages } from '../../types'
+
+const common: CommonMessages = {
+  skipToContent: '跳转到正文',
+  mainNavLabel: '主导航',
+  mobileNavLabel: '移动端导航',
+  footerNavLabel: '页脚导航',
+  features: '功能',
+  formats: '支持格式',
+  docs: '文档',
+  docsFooter: '文档',
+  feedback: '反馈',
+  download: '下载',
+  releases: '发布版本',
+  xmiFooter: 'xmi（其他产品）',
+  toggleMenu: '切换菜单',
+  languageLabel: '显示语言',
+  selectLanguageLabel: '选择显示语言',
+  footerDesc: '适用于 Windows 10 / 11 的高效媒体管理应用',
+  faq: '常见问题',
+  changelog: '更新日志',
+  privacy: '隐私政策',
+  licenseTemplate: 'MediaDeck 是基于 {license} 发布的自由软件。',
+  notFound: {
+    title: '找不到页面',
+    body: '您访问的页面可能已移动或删除。请检查 URL，或点击下方链接继续浏览。',
+    home: '首页',
+    docs: '文档',
+    feedback: '反馈',
+  },
+  redirect: {
+    title: 'MediaDeck',
+    chooseLanguage: '选择语言',
+  },
+  docsUi: {
+    docsFallback: '文档',
+    breadcrumbRoot: '文档',
+    mobilePrefix: '目录',
+    sidebarTitle: '文档目录',
+    closeAriaLabel: '关闭',
+    breadcrumbAriaLabel: '面包屑导航',
+    pagerAriaLabel: '页面导航',
+    prevLabel: '上一页',
+    nextLabel: '下一页',
+    docGroups: {
+      start: '开始使用',
+      organize: '整理',
+      find: '查找',
+      view: '浏览',
+      tools: '工具与设置',
+    },
+  },
+}
+
+export default common

@@ -6,6 +6,9 @@
 // - Markdown 内の内部リンク切れと言語プレフィックス直書きの禁止
 // - マスター（ja）との ## 見出し数、外部 URL 集合、主要コードスパン集合の一致
 // - UI 辞書のテンプレートプレースホルダー一致
+// - faq.ts の質問 ID 一致、home.ts の配列要素数（more / shotAlts）一致
+// - ja 以外の言語でのひらがな・カタカナ混入チェック
+// - Markdown の未エスケープ生 HTML タグ（<kbd> 以外）検出
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -198,6 +201,18 @@ function parseMarkdownFeatures(fileLabel, body, figureRegistry, knownLocaleSlugs
     }
   }
 
+  // 未エスケープ生 HTML タグ検出（コードスパン外で <kbd> / </kbd> 以外を禁止）
+  const withoutCode = body.replace(/`[^`]*`/g, '')
+  const rawTagRe = /<\/?([A-Za-z][A-Za-z0-9-]*)(?:\s+[^>]*)?>/g
+  let tm = rawTagRe.exec(withoutCode)
+  while (tm !== null) {
+    const tagName = (tm[1] ?? '').toLowerCase()
+    if (tagName !== 'kbd') {
+      fail(`${fileLabel}: unescaped raw HTML tag "${tm[0]}" (use &lt;...&gt; if literal text)`)
+    }
+    tm = rawTagRe.exec(withoutCode)
+  }
+
   return { figures, h2Count, externalUrls, techTokens }
 }
 
@@ -214,11 +229,166 @@ function compareSets(fileLabel, label, expected, actual) {
   }
 }
 
+const KANA_RE = /[\u3040-\u309f\u30a0-\u30ff]/
+
+function checkNoKana(fileLabel, content) {
+  const match = KANA_RE.exec(content)
+  if (match) {
+    const start = Math.max(0, match.index - 12)
+    const snippet = content.slice(start, match.index + 16).replace(/\n/g, ' ')
+    fail(`${fileLabel}: unexpected Japanese kana found near "${snippet}"`)
+  }
+}
+
+function countStringsInArrayLiteral(arrayBody) {
+  let count = 0
+  let i = 0
+  while (i < arrayBody.length) {
+    const ch = arrayBody[i]
+    if (ch === "'" || ch === '"') {
+      count++
+      const quote = ch
+      i++
+      while (i < arrayBody.length) {
+        if (arrayBody[i] === '\\') {
+          i += 2
+          continue
+        }
+        if (arrayBody[i] === quote) {
+          i++
+          break
+        }
+        i++
+      }
+      continue
+    }
+    i++
+  }
+  return count
+}
+
+function extractBalanced(source, openIndex, openChar, closeChar) {
+  let depth = 0
+  let i = openIndex
+  while (i < source.length) {
+    const ch = source[i]
+    if (ch === "'" || ch === '"' || ch === '`') {
+      const quote = ch
+      i++
+      while (i < source.length) {
+        if (source[i] === '\\') {
+          i += 2
+          continue
+        }
+        if (source[i] === quote) {
+          i++
+          break
+        }
+        i++
+      }
+      continue
+    }
+    if (ch === openChar) depth++
+    else if (ch === closeChar) {
+      depth--
+      if (depth === 0) return source.slice(openIndex + 1, i)
+    }
+    i++
+  }
+  return null
+}
+
+function parseFaqIds(content) {
+  return [...content.matchAll(/\bid:\s*'([^']+)'/g)].map((m) => m[1])
+}
+
+function parseHomeCounts(content) {
+  const moreIdx = content.indexOf('more: [')
+  let moreCount = -1
+  if (moreIdx >= 0) {
+    const arrStart = content.indexOf('[', moreIdx)
+    const arrBody = extractBalanced(content, arrStart, '[', ']')
+    if (arrBody !== null) {
+      // Depth-1 `{` を数える
+      let depth = 0
+      let objects = 0
+      let i = 0
+      while (i < arrBody.length) {
+        const ch = arrBody[i]
+        if (ch === "'" || ch === '"' || ch === '`') {
+          const quote = ch
+          i++
+          while (i < arrBody.length) {
+            if (arrBody[i] === '\\') {
+              i += 2
+              continue
+            }
+            if (arrBody[i] === quote) {
+              i++
+              break
+            }
+            i++
+          }
+          continue
+        }
+        if (ch === '{') {
+          if (depth === 0) objects++
+          depth++
+        } else if (ch === '}') {
+          depth--
+        }
+        i++
+      }
+      moreCount = objects
+    }
+  }
+
+  const shotAltCounts = {}
+  const showcaseKeys = ['search', 'tags', 'map', 'views', 'web-viewer', 'tidy']
+  for (const key of showcaseKeys) {
+    const re = new RegExp(`(?:^|\\s)(?:'${key}'|${key}):\\s*\\{`, 'm')
+    const match = re.exec(content)
+    if (!match) {
+      shotAltCounts[key] = -1
+      continue
+    }
+    const objStart = content.indexOf('{', match.index)
+    const objBody = extractBalanced(content, objStart, '{', '}')
+    if (objBody === null) {
+      shotAltCounts[key] = -1
+      continue
+    }
+    const saMatch = /shotAlts:\s*\[/.exec(objBody)
+    if (!saMatch) {
+      shotAltCounts[key] = -1
+      continue
+    }
+    const arrStart = saMatch.index + saMatch[0].length - 1
+    const arrBody = extractBalanced(objBody, arrStart, '[', ']')
+    shotAltCounts[key] = arrBody === null ? -1 : countStringsInArrayLiteral(arrBody)
+  }
+
+  return { moreCount, shotAltCounts }
+}
+
 function checkLocaleDictionaries(locales) {
   const placeholderChecks = [
     { file: 'common.ts', tokens: ['{license}'] },
     { file: 'home.ts', tokens: ['{commons}', '{credits}'] },
   ]
+  const requiredFiles = [
+    'common.ts',
+    'home.ts',
+    'download.ts',
+    'faq.ts',
+    'feedback.ts',
+    'changelog.ts',
+    'seo.ts',
+    'index.ts',
+  ]
+
+  const faqIdsByLocale = new Map()
+  const homeCountsByLocale = new Map()
 
   for (const locale of locales) {
     const dir = path.join(srcDir, 'i18n', 'locales', locale)
@@ -228,16 +398,58 @@ function checkLocaleDictionaries(locales) {
       continue
     }
 
-    for (const check of placeholderChecks) {
-      const target = path.join(dir, check.file)
+    for (const file of requiredFiles) {
+      const target = path.join(dir, file)
       if (!existsSync(target)) {
-        fail(`Missing UI dictionary file: src/i18n/locales/${locale}/${check.file}`)
+        fail(`Missing UI dictionary file: src/i18n/locales/${locale}/${file}`)
         continue
       }
+      const content = readText(target)
+      if (locale !== MASTER_LOCALE) {
+        checkNoKana(`src/i18n/locales/${locale}/${file}`, content)
+      }
+      if (file === 'faq.ts') {
+        faqIdsByLocale.set(locale, parseFaqIds(content))
+      } else if (file === 'home.ts') {
+        homeCountsByLocale.set(locale, parseHomeCounts(content))
+      }
+    }
+
+    for (const check of placeholderChecks) {
+      const target = path.join(dir, check.file)
+      if (!existsSync(target)) continue
       const content = readText(target)
       for (const token of check.tokens) {
         if (!content.includes(token)) {
           fail(`src/i18n/locales/${locale}/${check.file}: missing placeholder "${token}"`)
+        }
+      }
+    }
+  }
+
+  const masterFaqIds = faqIdsByLocale.get(MASTER_LOCALE) ?? []
+  const masterHome = homeCountsByLocale.get(MASTER_LOCALE)
+  for (const locale of locales) {
+    if (locale === MASTER_LOCALE) continue
+    const faqIds = faqIdsByLocale.get(locale)
+    if (faqIds && faqIds.join(',') !== masterFaqIds.join(',')) {
+      fail(
+        `src/i18n/locales/${locale}/faq.ts: question ID sequence mismatch (expected [${masterFaqIds.join(', ')}], got [${faqIds.join(', ')}])`,
+      )
+    }
+    const home = homeCountsByLocale.get(locale)
+    if (home && masterHome) {
+      if (home.moreCount !== masterHome.moreCount) {
+        fail(
+          `src/i18n/locales/${locale}/home.ts: "more" length mismatch (expected ${masterHome.moreCount}, got ${home.moreCount})`,
+        )
+      }
+      for (const [key, expected] of Object.entries(masterHome.shotAltCounts)) {
+        const actual = home.shotAltCounts[key]
+        if (actual !== expected) {
+          fail(
+            `src/i18n/locales/${locale}/home.ts: showcases.${key}.shotAlts length mismatch (expected ${expected}, got ${actual})`,
+          )
         }
       }
     }
@@ -277,7 +489,11 @@ function main() {
         fail(`Missing doc markdown: ${rel}`)
         continue
       }
-      const { data, body } = parseFrontmatter(readText(full))
+      const fullText = readText(full)
+      if (locale !== MASTER_LOCALE) {
+        checkNoKana(rel, fullText)
+      }
+      const { data, body } = parseFrontmatter(fullText)
       if (!data.title?.trim()) fail(`${rel}: missing frontmatter "title"`)
       if (!data.description?.trim()) fail(`${rel}: missing frontmatter "description"`)
       docFeatures.set(
@@ -293,7 +509,11 @@ function main() {
       fail(`Missing privacy markdown: ${privacyRel}`)
       continue
     }
-    const { data, body } = parseFrontmatter(readText(privacyFull))
+    const privacyText = readText(privacyFull)
+    if (locale !== MASTER_LOCALE) {
+      checkNoKana(privacyRel, privacyText)
+    }
+    const { data, body } = parseFrontmatter(privacyText)
     for (const key of ['title', 'description', 'lead', 'lastUpdated']) {
       if (!data[key]?.trim()) fail(`${privacyRel}: missing frontmatter "${key}"`)
     }

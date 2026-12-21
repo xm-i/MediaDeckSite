@@ -102,8 +102,20 @@ export const ALL_LOCALE_CONFIGS = {
 
 export type KnownLocale = keyof typeof ALL_LOCALE_CONFIGS
 
-/** 現在公開している有効ロケール（フェーズ 2 でここに残り 9 言語を追加する） */
-export const LOCALES = ['en', 'ja'] as const satisfies readonly KnownLocale[]
+/** 現在公開している有効ロケール（MediaDeck 本体と同じ 11 言語） */
+export const LOCALES = [
+  'en',
+  'ja',
+  'zh-Hans',
+  'zh-Hant',
+  'ko',
+  'de',
+  'es',
+  'fr',
+  'pt-BR',
+  'ru',
+  'it',
+] as const satisfies readonly KnownLocale[]
 
 export type Locale = (typeof LOCALES)[number]
 
@@ -116,10 +128,7 @@ export const LOCALE_LIST: readonly LocaleConfig<Locale>[] = LOCALES.map(
 )
 
 /** 有効ロケールコードから設定を引くマップ */
-export const LOCALE_CONFIGS: Record<Locale, LocaleConfig<Locale>> = {
-  en: ALL_LOCALE_CONFIGS.en,
-  ja: ALL_LOCALE_CONFIGS.ja,
-}
+export const LOCALE_CONFIGS: Record<Locale, LocaleConfig<Locale>> = ALL_LOCALE_CONFIGS
 
 const SLUG_TO_LOCALE = new Map<string, Locale>(
   LOCALE_LIST.map((config) => [config.slug, config.code]),

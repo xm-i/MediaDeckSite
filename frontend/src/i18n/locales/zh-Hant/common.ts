@@ -1,0 +1,55 @@
+import type { CommonMessages } from '../../types'
+
+const common: CommonMessages = {
+  skipToContent: '跳至主要內容',
+  mainNavLabel: '主要導覽',
+  mobileNavLabel: '行動版導覽',
+  footerNavLabel: '頁尾導覽',
+  features: '功能',
+  formats: '支援格式',
+  docs: '說明文件',
+  docsFooter: '說明文件',
+  feedback: '意見反應',
+  download: '下載',
+  releases: '版本發行',
+  xmiFooter: 'xmi（其他產品）',
+  toggleMenu: '切換選單',
+  languageLabel: '顯示語言',
+  selectLanguageLabel: '選擇顯示語言',
+  footerDesc: '適用於 Windows 10 / 11 的高效能媒體管理應用程式',
+  faq: '常見問題',
+  changelog: '更新記錄',
+  privacy: '隱私權政策',
+  licenseTemplate: 'MediaDeck 是依據 {license} 發行的自由軟體。',
+  notFound: {
+    title: '找不到頁面',
+    body: '您尋找的頁面可能已移動或刪除。請確認 URL，或透過下列連結繼續瀏覽。',
+    home: '首頁',
+    docs: '說明文件',
+    feedback: '意見反應',
+  },
+  redirect: {
+    title: 'MediaDeck',
+    chooseLanguage: '選擇語言',
+  },
+  docsUi: {
+    docsFallback: '說明文件',
+    breadcrumbRoot: '說明文件',
+    mobilePrefix: '目錄',
+    sidebarTitle: '說明文件目錄',
+    closeAriaLabel: '關閉',
+    breadcrumbAriaLabel: '導覽路徑',
+    pagerAriaLabel: '頁面導覽',
+    prevLabel: '上一頁',
+    nextLabel: '下一頁',
+    docGroups: {
+      start: '開始使用',
+      organize: '整理',
+      find: '尋找',
+      view: '檢視',
+      tools: '工具與設定',
+    },
+  },
+}
+
+export default common

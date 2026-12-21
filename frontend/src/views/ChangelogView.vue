@@ -9,20 +9,39 @@ const t = computed(() => messages.value.changelog)
 
 /**
  * GitHub Releases は英・日の 2 言語運用のため、
- * ja は日本語（なければ英語）、それ以外は英語（なければ日本語）を表示する。
+ * ja は日本語（なければ英語＋注記）、en は英語（なければ日本語＋注記）、
+ * それ以外の 9 言語は英語（なければ日本語）を注記付きで表示する。
  */
 const entries = computed(() =>
   releases.map((release) => {
     const isJa = locale.value === 'ja'
-    const own = isJa ? release.bodyHtml.ja : release.bodyHtml.en
-    const other = isJa ? release.bodyHtml.en : release.bodyHtml.ja
-    const isFallback = !own && !!other
-    const fallbackNote = isJa ? t.value.untranslatedEnOnly : t.value.untranslatedJaOnly
+    const isEn = locale.value === 'en'
+    if (isJa) {
+      const hasOwn = !!release.bodyHtml.ja
+      return {
+        ...release,
+        html: hasOwn ? release.bodyHtml.ja : release.bodyHtml.en,
+        isFallback: !hasOwn && !!release.bodyHtml.en,
+        fallbackNote: t.value.untranslatedEnOnly,
+        date: formatReleaseDate(release.publishedAt),
+      }
+    }
+    if (isEn) {
+      const hasOwn = !!release.bodyHtml.en
+      return {
+        ...release,
+        html: hasOwn ? release.bodyHtml.en : release.bodyHtml.ja,
+        isFallback: !hasOwn && !!release.bodyHtml.ja,
+        fallbackNote: t.value.untranslatedJaOnly,
+        date: formatReleaseDate(release.publishedAt),
+      }
+    }
+    const useEn = !!release.bodyHtml.en
     return {
       ...release,
-      html: own || other,
-      isFallback,
-      fallbackNote,
+      html: useEn ? release.bodyHtml.en : release.bodyHtml.ja,
+      isFallback: !!(release.bodyHtml.en || release.bodyHtml.ja),
+      fallbackNote: useEn ? t.value.untranslatedEnOnly : t.value.untranslatedJaOnly,
       date: formatReleaseDate(release.publishedAt),
     }
   }),
