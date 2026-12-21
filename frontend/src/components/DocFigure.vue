@@ -1,38 +1,48 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import AppScreenshot from '@/components/AppScreenshot.vue'
+import { docFigures, type DocFigureName, type FigureMarker } from '@/docs/figures'
 import { useLocale } from '@/i18n'
 import { findScreenshot } from '@/screenshots'
 
 /**
  * ドキュメント用の画面写真と番号マーカー（Issue #13）。
- * マーカーは画像に焼き込まず、画像に対する位置（%）で HTML として重ねる。
- * 撮り直したときは `markers` の位置を直すだけでよく、すべての言語で同じ番号を使える。
+ * マーカー座標・縦横比・撮影メモは `src/docs/figures.ts` で全言語共通管理し、
+ * Markdown 側からは翻訳が必要な alt / caption / items だけを渡す。
  * 画像がまだないとき、本番ではマーカーと凡例ごと表示しない。
  */
 const props = withDefaults(
   defineProps<{
-    name: string
+    name: DocFigureName
     alt: string
-    /** 画像がないときの枠に表示する撮影内容（開発中だけ表示） */
+    /** 未指定時は `docFigures[name].todo` を使う */
     todo?: string
+    /** 未指定時は `docFigures[name].aspect` を使う */
     aspect?: string
-    /** マーカーの位置（画像の左上からの %）。配列の順に 1, 2, 3… の番号が付く */
-    markers?: { x: number; y: number }[]
+    /** 未指定時は `docFigures[name].markers` を使う */
+    markers?: readonly FigureMarker[]
     /** 番号ごとの説明（`markers` と同じ順） */
-    items?: string[]
+    items?: readonly string[]
     caption?: string
   }>(),
   {
-    todo: '',
-    aspect: '16 / 10',
-    markers: () => [],
+    todo: undefined,
+    aspect: undefined,
+    markers: undefined,
     items: () => [],
     caption: '',
   },
 )
 
 const { locale } = useLocale()
+const meta = computed(() => docFigures[props.name])
+const resolvedTodo = computed(() => props.todo ?? meta.value.todo)
+const resolvedAspect = computed(() => props.aspect ?? meta.value.aspect)
+const resolvedMarkers = computed<readonly FigureMarker[]>(() => {
+  if (props.markers) return props.markers
+  return 'markers' in meta.value ? meta.value.markers : []
+})
+
 const screenshot = computed(() => findScreenshot(props.name, locale.value))
 const visible = computed(() => import.meta.env.DEV || screenshot.value !== undefined)
 /**
@@ -53,9 +63,15 @@ const sizes = computed(() => `(max-width: 960px) 100vw, ${Math.min(maxWidth.valu
 <template>
   <figure v-if="visible" class="doc-figure">
     <div class="doc-figure-frame" :style="frameStyle">
-      <AppScreenshot :name="name" :alt="alt" :todo="todo" :aspect="aspect" :sizes="sizes" />
+      <AppScreenshot
+        :name="name"
+        :alt="alt"
+        :todo="resolvedTodo"
+        :aspect="resolvedAspect"
+        :sizes="sizes"
+      />
       <span
-        v-for="(marker, index) in markers"
+        v-for="(marker, index) in resolvedMarkers"
         :key="index"
         class="doc-figure-marker"
         :style="{ left: `${marker.x}%`, top: `${marker.y}%` }"

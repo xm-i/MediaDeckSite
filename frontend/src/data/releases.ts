@@ -1,4 +1,3 @@
-import type { Locale } from '@/i18n'
 import releasesJson from './releases.json'
 
 /** GitHub Releases の公開済みリリース（scripts/fetch-releases.mjs がビルド前に releases.json を更新する） */
@@ -8,7 +7,10 @@ export interface Release {
   publishedAt: string
   url: string
   assets: string[]
-  bodyHtml: Record<Locale, string>
+  bodyHtml: {
+    en: string
+    ja: string
+  }
 }
 
 export const releases: Release[] = releasesJson

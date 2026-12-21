@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
+import LocaleLink from '@/components/LocaleLink.vue'
 import { useLocale } from '@/i18n'
-
-type FeedbackCategory = 'BugReport' | 'FeatureRequest' | 'Other'
+import type { FeedbackCategory } from '@/i18n/types'
 
 interface TurnstileRenderOptions {
   sitekey: string
@@ -46,7 +46,7 @@ const ALLOWED_IMAGE_MIME_TYPES = new Set([
 ])
 const ALLOWED_IMAGE_EXTENSIONS = /\.(png|jpe?g|gif|webp|bmp)$/i
 
-const { locale } = useLocale()
+const { messages } = useLocale()
 
 const category = ref<FeedbackCategory>('BugReport')
 const title = ref('')
@@ -76,138 +76,7 @@ const isSubmitting = ref(false)
 const isSubmitted = ref(false)
 const submitError = ref('')
 
-const t = computed(() =>
-  locale.value === 'ja'
-    ? {
-        heading: 'フィードバックを送る',
-        lead: '不具合の報告、機能のご要望、導入前のご質問などをお送りください。アプリが起動しない場合や別端末からでも送信できます。',
-        appTipTitle: 'アプリが起動している場合',
-        appTipBody:
-          'MediaDeck 本体の「Menu」→「ヘルプ」→「フィードバックを送信」から送ると、OS・アプリバージョン・ライブラリ統計（件数などの数値のみ）・ログを簡単に添付できます。',
-        categoryLabel: '種別',
-        required: '必須',
-        optional: '任意',
-        categories: [
-          {
-            value: 'BugReport' as FeedbackCategory,
-            label: 'バグ報告',
-            hint: '不具合やクラッシュの報告',
-          },
-          {
-            value: 'FeatureRequest' as FeedbackCategory,
-            label: '機能要望',
-            hint: '新機能や改善のアイデア',
-          },
-          {
-            value: 'Other' as FeedbackCategory,
-            label: '質問・その他',
-            hint: '使い方や導入前のご相談',
-          },
-        ],
-        titleLabel: '件名',
-        titlePlaceholder: '例: 動画再生時にアプリが終了する',
-        descriptionLabel: '詳細',
-        descriptionPlaceholder:
-          '発生した状況や再現手順、ご要望の詳細、ご質問の内容などをご記入ください。',
-        environmentLabel: 'ご利用環境',
-        environmentPlaceholder: '例: Windows 11 24H2 / MediaDeck v1.x.x',
-        contactLabel: '連絡先',
-        contactPlaceholder: '例: メールアドレス、GitHub や X のアカウントなど',
-        screenshotLabel: 'スクリーンショット',
-        screenshotHint: 'PNG / JPEG / GIF / WebP / BMP（最大 10 MB）',
-        dropPrompt: 'クリックして画像を選択、またはここにドロップ',
-        removeScreenshot: '画像を削除',
-        screenshotInvalidType:
-          '対応していない画像形式です。PNG / JPEG / GIF / WebP / BMP を選択してください。',
-        screenshotTooLarge: '画像サイズが 10 MB を超えています。別の画像を選択してください。',
-        screenshotReadError: '画像の読み込みに失敗しました。',
-        turnstileLabel: 'スパム防止の確認',
-        turnstileLoadFailed:
-          '確認ウィジェットの読み込みに失敗しました。広告ブロッカー等をご確認のうえ再読み込みしてください。',
-        turnstileExpired: '確認の有効期限が切れました。もう一度チェックしてください。',
-        submit: 'フィードバックを送信',
-        submitting: '送信中...',
-        validationRequired: '件名と詳細を入力してください。',
-        validationTurnstile: 'スパム防止の確認を完了してください。',
-        errorRateLimit: '送信回数の上限に達しました。1 分ほど待ってからもう一度お試しください。',
-        errorTooLarge:
-          '送信データが大きすぎます。スクリーンショットのサイズを減らしてお試しください。',
-        errorBadRequest: '入力内容を確認してください。',
-        errorGeneric: '送信に失敗しました。しばらくしてからもう一度お試しください。',
-        errorNetwork: 'ネットワークエラーが発生しました。接続をご確認のうえ再度お試しください。',
-        successTitle: 'フィードバックを受け付けました',
-        successBody:
-          'ご報告・ご意見ありがとうございます。今後の開発・改善の参考にさせていただきます。',
-        sendAnother: '別のフィードバックを送る',
-        backHome: 'トップページへ戻る',
-        privacyNote: '送信された内容は開発者へ通知され、製品改善の目的でのみ利用されます。',
-        privacyLink: 'プライバシーポリシー',
-      }
-    : {
-        heading: 'Send Feedback',
-        lead: 'Report bugs, request features, or ask questions before getting started—even if MediaDeck cannot launch or from another device.',
-        appTipTitle: 'If MediaDeck is running',
-        appTipBody:
-          'Sending from Menu → Help → Send feedback inside the app lets you easily attach your OS/app version, numeric-only library statistics, and recent logs.',
-        categoryLabel: 'Category',
-        required: 'Required',
-        optional: 'Optional',
-        categories: [
-          {
-            value: 'BugReport' as FeedbackCategory,
-            label: 'Bug Report',
-            hint: 'Issues, errors, or crashes',
-          },
-          {
-            value: 'FeatureRequest' as FeedbackCategory,
-            label: 'Feature Request',
-            hint: 'New features or improvements',
-          },
-          {
-            value: 'Other' as FeedbackCategory,
-            label: 'Question / Other',
-            hint: 'Usage help or general inquiries',
-          },
-        ],
-        titleLabel: 'Subject',
-        titlePlaceholder: 'e.g., App closes when playing a video',
-        descriptionLabel: 'Details',
-        descriptionPlaceholder:
-          'Describe what happened, steps to reproduce, feature details, or your question.',
-        environmentLabel: 'Environment',
-        environmentPlaceholder: 'e.g., Windows 11 24H2 / MediaDeck v1.x.x',
-        contactLabel: 'Contact',
-        contactPlaceholder: 'e.g., Email address, GitHub, or X handle',
-        screenshotLabel: 'Screenshot',
-        screenshotHint: 'PNG / JPEG / GIF / WebP / BMP (up to 10 MB)',
-        dropPrompt: 'Click to select an image, or drop it here',
-        removeScreenshot: 'Remove image',
-        screenshotInvalidType:
-          'Unsupported image format. Please select PNG, JPEG, GIF, WebP, or BMP.',
-        screenshotTooLarge: 'The image exceeds the 10 MB limit. Please choose a smaller file.',
-        screenshotReadError: 'Failed to read the selected image.',
-        turnstileLabel: 'Human verification',
-        turnstileLoadFailed:
-          'Failed to load the verification widget. Check your blocker settings and reload the page.',
-        turnstileExpired: 'Verification expired. Please complete it again.',
-        submit: 'Send Feedback',
-        submitting: 'Sending...',
-        validationRequired: 'Please enter both a subject and details.',
-        validationTurnstile: 'Please complete the human verification check.',
-        errorRateLimit: 'Too many requests. Please wait about a minute and try again.',
-        errorTooLarge: 'Payload is too large. Please try a smaller screenshot.',
-        errorBadRequest: 'Please review your input and try again.',
-        errorGeneric: 'Failed to send feedback. Please try again later.',
-        errorNetwork: 'A network error occurred. Please check your connection and try again.',
-        successTitle: 'Feedback received',
-        successBody:
-          'Thank you for sharing your report or suggestion. It will help us improve MediaDeck.',
-        sendAnother: 'Send another feedback',
-        backHome: 'Back to home',
-        privacyNote: 'Your submission is sent to the developer and used only to improve MediaDeck.',
-        privacyLink: 'Privacy Policy',
-      },
-)
+const t = computed(() => messages.value.feedback)
 
 const canSubmit = computed(() => {
   if (isSubmitting.value) {
@@ -594,9 +463,9 @@ onUnmounted(() => {
           <button type="button" class="btn btn-primary btn-md" @click="resetForm">
             {{ t.sendAnother }}
           </button>
-          <router-link to="/" class="btn btn-secondary btn-md">
+          <LocaleLink to="/" class="btn btn-secondary btn-md">
             {{ t.backHome }}
-          </router-link>
+          </LocaleLink>
         </div>
       </section>
 
@@ -890,7 +759,7 @@ onUnmounted(() => {
         <div class="form-footer">
           <p class="privacy-note">
             {{ t.privacyNote }}
-            <router-link to="/privacy" class="privacy-link">{{ t.privacyLink }}</router-link>
+            <LocaleLink to="/privacy" class="privacy-link">{{ t.privacyLink }}</LocaleLink>
           </p>
           <button type="submit" class="btn btn-primary btn-lg submit-btn" :disabled="!canSubmit">
             <svg

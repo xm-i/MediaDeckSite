@@ -1,0 +1,55 @@
+import type { CommonMessages } from '../../types'
+
+const common: CommonMessages = {
+  skipToContent: '本文へスキップ',
+  mainNavLabel: 'メインナビゲーション',
+  mobileNavLabel: 'モバイルナビゲーション',
+  footerNavLabel: 'フッターナビゲーション',
+  features: '機能',
+  formats: '対応形式',
+  docs: 'ドキュメント',
+  docsFooter: 'ドキュメント',
+  feedback: 'フィードバック',
+  download: 'ダウンロード',
+  releases: 'リリース',
+  xmiFooter: 'xmi (他のプロダクト)',
+  toggleMenu: 'メニューを開閉',
+  languageLabel: '表示言語',
+  selectLanguageLabel: '表示言語を選択',
+  footerDesc: 'Windows 10 / 11 向けの高機能メディア管理アプリケーション',
+  faq: 'よくある質問',
+  changelog: '更新履歴',
+  privacy: 'プライバシーポリシー',
+  licenseTemplate: 'MediaDeck は {license} で公開しているフリーソフトウェアです。',
+  notFound: {
+    title: 'ページが見つかりません',
+    body: 'お探しのページは移動または削除された可能性があります。URL をご確認いただくか、下のリンクからお進みください。',
+    home: 'トップページ',
+    docs: 'ドキュメント',
+    feedback: 'フィードバック',
+  },
+  redirect: {
+    title: 'MediaDeck',
+    chooseLanguage: '言語を選択',
+  },
+  docsUi: {
+    docsFallback: 'ドキュメント',
+    breadcrumbRoot: 'ドキュメント',
+    mobilePrefix: '目次',
+    sidebarTitle: 'ドキュメント目次',
+    closeAriaLabel: '閉じる',
+    breadcrumbAriaLabel: 'パンくずリスト',
+    pagerAriaLabel: '前後のページ',
+    prevLabel: '前のページ',
+    nextLabel: '次のページ',
+    docGroups: {
+      start: '使い始める',
+      organize: '整理する',
+      find: '探す',
+      view: '見る',
+      tools: 'ツールと設定',
+    },
+  },
+}
+
+export default common

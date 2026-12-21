@@ -48,13 +48,13 @@
   --shadow-window: light-dark(0 16px 40px rgba(0, 0, 0, 0.16), 0 16px 40px rgba(0, 0, 0, 0.5));
   --shadow-flyout: light-dark(0 8px 24px rgba(0, 0, 0, 0.14), 0 8px 24px rgba(0, 0, 0, 0.5));
 
-  /* Typography: Windows では Segoe UI / Yu Gothic UI（アプリと同じ）、それ以外は Noto Sans JP */
+  /* Typography: デフォルトは欧文（Windows の Segoe UI 優先）、言語別フォントは下の :lang(...) で上書き */
   --font-sans:
-    'Segoe UI Variable Text', 'Segoe UI', 'Yu Gothic UI', 'Meiryo UI', 'Noto Sans JP',
-    -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
+    Arial, sans-serif;
   --font-display:
-    'Segoe UI Variable Display', 'Segoe UI', 'Yu Gothic UI', 'Meiryo UI', 'Noto Sans JP',
-    -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    'Segoe UI Variable Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
+    Arial, sans-serif;
   --font-mono: 'Cascadia Mono', Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --text-caption: 0.75rem; /* 12 */
@@ -92,6 +92,43 @@
   /* Layout */
   --header-height: 56px;
   --content-max: 1200px;
+}
+
+/* 言語別フォント（漢字の字形違いを防ぎ、Noto Sans JP は日本語ページのみ読み込む） */
+:lang(ja) {
+  --font-sans:
+    'Segoe UI Variable Text', 'Segoe UI', 'Yu Gothic UI', 'Meiryo UI', 'Noto Sans JP',
+    -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+  --font-display:
+    'Segoe UI Variable Display', 'Segoe UI', 'Yu Gothic UI', 'Meiryo UI', 'Noto Sans JP',
+    -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+}
+
+:lang(zh-Hans) {
+  --font-sans:
+    'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC',
+    'Noto Sans SC', sans-serif;
+  --font-display:
+    'Segoe UI Variable Display', 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC',
+    'Noto Sans SC', sans-serif;
+}
+
+:lang(zh-Hant) {
+  --font-sans:
+    'Segoe UI Variable Text', 'Segoe UI', 'Microsoft JhengHei UI', 'Microsoft JhengHei',
+    'PingFang TC', 'Noto Sans TC', sans-serif;
+  --font-display:
+    'Segoe UI Variable Display', 'Segoe UI', 'Microsoft JhengHei UI', 'Microsoft JhengHei',
+    'PingFang TC', 'Noto Sans TC', sans-serif;
+}
+
+:lang(ko) {
+  --font-sans:
+    'Segoe UI Variable Text', 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR',
+    sans-serif;
+  --font-display:
+    'Segoe UI Variable Display', 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR',
+    sans-serif;
 }
 
 *,

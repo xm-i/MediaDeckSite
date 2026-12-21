@@ -1,119 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useLocale, type Locale } from '@/i18n'
+import LocaleLink from '@/components/LocaleLink.vue'
+import { useLocale } from '@/i18n'
 import { GITHUB_URL, PORTABLE_ZIP_URL, RELEASES_URL, STORE_URL } from '@/links'
 import { formatReleaseDate, latestRelease } from '@/data/releases'
 
-interface DownloadMessages {
-  title: string
-  lead: string
-  latest: (version: string, date: string) => string
-  changelog: string
-  storeTitle: string
-  storeRecommended: string
-  storeButton: string
-  storePoints: string[]
-  portableTitle: string
-  portableX64: string
-  portableArm64: string
-  archHint: string
-  portablePoints: string[]
-  smartScreenTitle: string
-  smartScreenBody: string
-  smartScreenSteps: string[]
-  requirementsTitle: string
-  requirements: { label: string; value: string }[]
-  sourceTitle: string
-  sourceBody: string
-  sourceLink: string
-  olderLink: string
-}
-
-const messages: Record<Locale, DownloadMessages> = {
-  ja: {
-    title: 'ダウンロード',
-    lead: 'MediaDeck は無料で使えます。Microsoft Store 版とポータブル版（zip）があり、機能は同じです。',
-    latest: (version, date) => `最新版 ${version}（${date} 公開）`,
-    changelog: '更新履歴',
-    storeTitle: 'Microsoft Store 版',
-    storeRecommended: 'おすすめ',
-    storeButton: 'Microsoft Store で入手',
-    storePoints: [
-      'Store からインストールするだけで使えます',
-      '更新は Store とアプリ内の更新通知から行えます',
-      'アンインストールは Windows の「設定」→「アプリ」から',
-    ],
-    portableTitle: 'ポータブル版（zip）',
-    portableX64: 'x64 版をダウンロード',
-    portableArm64: 'ARM64 版をダウンロード',
-    archHint:
-      'ほとんどの PC は x64 版です。Snapdragon など ARM プロセッサーを搭載した PC では ARM64 版を選んでください。',
-    portablePoints: [
-      'インストールは不要です。zip を展開して MediaDeck.exe を起動します',
-      '新しい版が出るとアプリ内で通知され、そのまま更新できます',
-      '起動時に --base オプションを付けると、ライブラリ（設定・データベース・サムネイル）の保存先を指定できます',
-    ],
-    smartScreenTitle: '「Windows によって PC が保護されました」と表示された場合',
-    smartScreenBody:
-      'ポータブル版はコード署名をしていないため、初回の起動時に Microsoft Defender SmartScreen の警告が出ることがあります。',
-    smartScreenSteps: ['「詳細情報」をクリックします', '「実行」をクリックします'],
-    requirementsTitle: '動作環境',
-    requirements: [
-      { label: 'OS', value: 'Windows 10 バージョン 1809 以降 / Windows 11' },
-      { label: 'CPU', value: 'x64 または ARM64' },
-      { label: '表示言語', value: '11 言語（アプリ内で切り替え、または OS に追従）' },
-      { label: '料金', value: '無料（GNU GPL v3.0 のオープンソース）' },
-    ],
-    sourceTitle: 'ソースコード',
-    sourceBody:
-      'ソースコードは GitHub で公開しています。各版のソースはリリースのタグから取得できます。',
-    sourceLink: 'GitHub のリポジトリ',
-    olderLink: '過去のリリース',
-  },
-  en: {
-    title: 'Download',
-    lead: 'MediaDeck is free. It comes as a Microsoft Store app and as a portable zip, with the same features.',
-    latest: (version, date) => `Latest version ${version} (released ${date})`,
-    changelog: 'Changelog',
-    storeTitle: 'Microsoft Store',
-    storeRecommended: 'Recommended',
-    storeButton: 'Get it from Microsoft Store',
-    storePoints: [
-      'Install it from the Store and start using it',
-      'Update through the Store or from the update notice in the app',
-      'Uninstall from Windows Settings > Apps',
-    ],
-    portableTitle: 'Portable (zip)',
-    portableX64: 'Download for x64',
-    portableArm64: 'Download for ARM64',
-    archHint:
-      'Most PCs need the x64 version. Choose ARM64 for PCs with an ARM processor, such as Snapdragon.',
-    portablePoints: [
-      'No installation needed. Extract the zip and run MediaDeck.exe',
-      'When a new version is out, the app tells you and updates itself',
-      'Start it with the --base option to choose where the library (settings, database, thumbnails) is kept',
-    ],
-    smartScreenTitle: 'If you see "Windows protected your PC"',
-    smartScreenBody:
-      'The portable version is not code-signed, so Microsoft Defender SmartScreen may warn you the first time you run it.',
-    smartScreenSteps: ['Click "More info"', 'Click "Run anyway"'],
-    requirementsTitle: 'System requirements',
-    requirements: [
-      { label: 'OS', value: 'Windows 10 version 1809 or later / Windows 11' },
-      { label: 'CPU', value: 'x64 or ARM64' },
-      { label: 'Languages', value: '11 languages (switch in the app, or follow the OS)' },
-      { label: 'Price', value: 'Free (open source under the GNU GPL v3.0)' },
-    ],
-    sourceTitle: 'Source code',
-    sourceBody:
-      'The source code is on GitHub. The source of each version is available from its release tag.',
-    sourceLink: 'GitHub repository',
-    olderLink: 'Older releases',
-  },
-}
-
-const { locale } = useLocale()
-const t = computed(() => messages[locale.value])
+const { messages } = useLocale()
+const t = computed(() => messages.value.download)
 const latestText = computed(() =>
   latestRelease
     ? t.value.latest(latestRelease.tag, formatReleaseDate(latestRelease.publishedAt))
@@ -129,7 +22,7 @@ const latestText = computed(() =>
       <template v-if="latestText">
         <br />
         <span class="latest">{{ latestText }}</span>
-        ・<router-link to="/changelog" class="text-link">{{ t.changelog }}</router-link>
+        ・<LocaleLink to="/changelog" class="text-link">{{ t.changelog }}</LocaleLink>
       </template>
     </p>
 

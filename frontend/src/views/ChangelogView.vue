@@ -1,41 +1,28 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useLocale, type Locale } from '@/i18n'
+import { useLocale } from '@/i18n'
 import { RELEASES_URL } from '@/links'
 import { formatReleaseDate, releases } from '@/data/releases'
 
-const messages: Record<
-  Locale,
-  { title: string; lead: string; released: string; onGitHub: string; untranslated: string }
-> = {
-  ja: {
-    title: '更新履歴',
-    lead: 'MediaDeck の各バージョンで追加・変更された内容です。',
-    released: '公開',
-    onGitHub: 'GitHub で見る',
-    untranslated: 'この版の更新内容は英語のみです。',
-  },
-  en: {
-    title: 'Changelog',
-    lead: 'What was added and changed in each version of MediaDeck.',
-    released: 'Released',
-    onGitHub: 'View on GitHub',
-    untranslated: 'The notes for this version are available in Japanese only.',
-  },
-}
+const { locale, messages } = useLocale()
+const t = computed(() => messages.value.changelog)
 
-const { locale } = useLocale()
-const t = computed(() => messages[locale.value])
-
-/** 表示中の言語の本文がなければ、もう一方の言語の本文を出す */
+/**
+ * GitHub Releases は英・日の 2 言語運用のため、
+ * ja は日本語（なければ英語）、それ以外は英語（なければ日本語）を表示する。
+ */
 const entries = computed(() =>
   releases.map((release) => {
-    const own = release.bodyHtml[locale.value]
-    const other = release.bodyHtml[locale.value === 'ja' ? 'en' : 'ja']
+    const isJa = locale.value === 'ja'
+    const own = isJa ? release.bodyHtml.ja : release.bodyHtml.en
+    const other = isJa ? release.bodyHtml.en : release.bodyHtml.ja
+    const isFallback = !own && !!other
+    const fallbackNote = isJa ? t.value.untranslatedEnOnly : t.value.untranslatedJaOnly
     return {
       ...release,
       html: own || other,
-      isFallback: !own && !!other,
+      isFallback,
+      fallbackNote,
       date: formatReleaseDate(release.publishedAt),
     }
   }),
@@ -61,7 +48,7 @@ const entries = computed(() =>
           <a :href="entry.url" target="_blank" rel="noopener noreferrer">{{ t.onGitHub }}</a>
         </p>
       </header>
-      <p v-if="entry.isFallback" class="fallback-note">{{ t.untranslated }}</p>
+      <p v-if="entry.isFallback" class="fallback-note">{{ entry.fallbackNote }}</p>
       <!-- 本文は開発者自身の GitHub Releases をビルド時に Markdown から変換したもの（生の HTML は通さない） -->
       <!-- eslint-disable-next-line vue/no-v-html -->
       <div class="prose release-body" v-html="entry.html"></div>

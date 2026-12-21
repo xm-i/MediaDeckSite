@@ -4,9 +4,10 @@ import type { Locale } from '@/i18n'
  * アプリの画面写真（`src/assets/screenshots/*.png`）。ビルド時に幅違いの WebP（srcset）へ変換される。
  *
  * ファイル名の規則（どれも省略可。見つかったものを使う）:
- * - `<name>.png` … 基本の画像（日本語 UI・ライトテーマで撮る）
- * - `<name>.en.png` … 英語ページ用（英語 UI）
- * - `<name>.dark.png` / `<name>.en.dark.png` … OS がダークテーマのときに使う画像
+ * - `<name>.<locale>.png` … 該当言語 UI の画像（例: `<name>.ja.png`）
+ * - `<name>.en.png` … 英語 UI（他言語の共通フォールバック）
+ * - `<name>.png` … 基本の画像（現行の英語 UI）
+ * - それぞれの `.dark.png` … OS がダークテーマのときに使う画像
  */
 export interface Picture {
   sources: Record<string, string>
@@ -26,10 +27,17 @@ const pictures = import.meta.glob<Picture>('./assets/screenshots/*.png', {
 
 const find = (file: string): Picture | undefined => pictures[`./assets/screenshots/${file}.png`]
 
-/** 表示言語に合う画像を探す。基本の画像（`<name>.png` か `<name>.<locale>.png`）がなければ undefined */
+/**
+ * 表示言語に合う画像を探す。
+ * 優先順: `<name>.<locale>` → (`locale !== 'en'` なら `<name>.en`) → `<name>`
+ */
 export const findScreenshot = (name: string, locale: Locale): ScreenshotSet | undefined => {
-  const light = find(`${name}.${locale}`) ?? find(name)
+  const light =
+    find(`${name}.${locale}`) ?? (locale !== 'en' ? find(`${name}.en`) : undefined) ?? find(name)
   if (!light) return undefined
-  const dark = find(`${name}.${locale}.dark`) ?? find(`${name}.dark`)
+  const dark =
+    find(`${name}.${locale}.dark`) ??
+    (locale !== 'en' ? find(`${name}.en.dark`) : undefined) ??
+    find(`${name}.dark`)
   return { light, dark }
 }

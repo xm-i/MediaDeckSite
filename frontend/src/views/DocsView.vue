@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { useLocale } from '@/i18n'
-import { docGroupTitles, docPages, docPath, type DocGroup } from '@/docs/pages'
+import LocaleLink from '@/components/LocaleLink.vue'
+import { docLogicalPath, docPages, type DocGroup } from '@/docs/pages'
+import { normalizeLogicalPath, useLocale } from '@/i18n'
 
 interface NavItem {
   path: string
@@ -17,39 +18,15 @@ interface NavGroup {
 }
 
 const route = useRoute()
-const { locale } = useLocale()
+const { messages, toLocalePath } = useLocale()
 const isDocsMenuOpen = ref(false)
 
-const t = computed(() =>
-  locale.value === 'ja'
-    ? {
-        docsFallback: 'ドキュメント',
-        breadcrumbRoot: 'ドキュメント',
-        mobilePrefix: '目次',
-        sidebarTitle: 'ドキュメント目次',
-        closeAriaLabel: '閉じる',
-        breadcrumbAriaLabel: 'パンくずリスト',
-        pagerAriaLabel: '前後のページ',
-        prevLabel: '前のページ',
-        nextLabel: '次のページ',
-      }
-    : {
-        docsFallback: 'Documentation',
-        breadcrumbRoot: 'Docs',
-        mobilePrefix: 'Contents',
-        sidebarTitle: 'Documentation',
-        closeAriaLabel: 'Close',
-        breadcrumbAriaLabel: 'Breadcrumb',
-        pagerAriaLabel: 'Page navigation',
-        prevLabel: 'Previous',
-        nextLabel: 'Next',
-      },
-)
+const t = computed(() => messages.value.common.docsUi)
 
 const navItems = computed<NavItem[]>(() =>
   docPages.map((page) => ({
-    path: docPath(page),
-    title: page.title[locale.value],
+    path: toLocalePath(docLogicalPath(page.slug)),
+    title: messages.value.contentMeta.docs[page.slug].title,
     group: page.group,
   })),
 )
@@ -64,7 +41,7 @@ const navGroups = computed<NavGroup[]>(() => {
     } else {
       groups.push({
         id: item.group,
-        title: docGroupTitles[item.group][locale.value],
+        title: t.value.docGroups[item.group],
         items: [item],
       })
     }
@@ -72,7 +49,10 @@ const navGroups = computed<NavGroup[]>(() => {
   return groups
 })
 
-const currentIndex = computed(() => navItems.value.findIndex((item) => item.path === route.path))
+const currentPath = computed(() => normalizeLogicalPath(route.path))
+const currentIndex = computed(() =>
+  navItems.value.findIndex((item) => item.path === currentPath.value),
+)
 
 const currentTitle = computed(() => {
   const idx = currentIndex.value
@@ -177,7 +157,7 @@ onUnmounted(() => {
             <li v-for="item in group.items" :key="item.path">
               <router-link
                 :to="item.path"
-                :class="{ active: route.path === item.path }"
+                :class="{ active: currentPath === item.path }"
                 @click="isDocsMenuOpen = false"
               >
                 {{ item.title }}
@@ -202,7 +182,7 @@ onUnmounted(() => {
     <main id="main" class="docs-main">
       <div class="docs-article-column">
         <nav class="docs-breadcrumb" :aria-label="t.breadcrumbAriaLabel">
-          <router-link to="/docs" class="breadcrumb-root">{{ t.breadcrumbRoot }}</router-link>
+          <LocaleLink to="/docs" class="breadcrumb-root">{{ t.breadcrumbRoot }}</LocaleLink>
           <span class="breadcrumb-sep" aria-hidden="true">/</span>
           <span class="breadcrumb-current">{{ currentTitle }}</span>
         </nav>
@@ -732,6 +712,10 @@ onUnmounted(() => {
 
 .docs-content td:first-child {
   min-width: 7em;
+}
+
+.docs-content td:has(> kbd) {
+  white-space: nowrap;
 }
 
 .docs-content td strong {
