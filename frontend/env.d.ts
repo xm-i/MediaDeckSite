@@ -11,3 +11,9 @@ declare module 'virtual:content-meta/*' {
   const contentMeta: ContentMeta
   export default contentMeta
 }
+
+declare module '*.mmd?er-diagram' {
+  /** ビルド時に SVG 化した ER 図（plugins/vite-plugin-er-diagram.ts） */
+  const diagram: { src: string; width: number; height: number }
+  export default diagram
+}

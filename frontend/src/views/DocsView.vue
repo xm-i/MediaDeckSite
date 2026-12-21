@@ -690,6 +690,11 @@ onUnmounted(() => {
   font-size: 0.875em;
 }
 
+/* 表の中の長いコード（テーブル名・JSON の例など）で、スマートフォンの画面幅を超えないよう折り返す */
+.docs-content td code {
+  overflow-wrap: anywhere;
+}
+
 .docs-content table {
   width: 100%;
   border-collapse: separate;

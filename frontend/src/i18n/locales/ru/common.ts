@@ -50,6 +50,7 @@ const common: CommonMessages = {
       find: 'Поиск',
       view: 'Просмотр',
       tools: 'Инструменты и параметры',
+      advanced: 'Для опытных пользователей',
     },
   },
 }

@@ -8,6 +8,7 @@ import { imagetools } from 'vite-imagetools'
 // ssgOptions の型（vite の UserConfig への拡張）を読み込む
 import type {} from 'vite-ssg'
 import { docsMarkdown } from './plugins/vite-plugin-docs-markdown.ts'
+import { erDiagram } from './plugins/vite-plugin-er-diagram.ts'
 import {
   DEFAULT_LOCALE,
   LOCALE_CONFIGS,
@@ -65,7 +66,8 @@ function writeSitemap(): void {
 export default defineConfig({
   // docsMarkdown は vue() より前に動かして .md を Vue SFC へ変換する
   // imagetools: 画面写真を幅違いの WebP に変換する（components/AppScreenshot.vue）
-  plugins: [docsMarkdown(), vue({ include: [/\.vue$/, /\.md$/] }), vueDevTools(), imagetools()],
+  // erDiagram: ドキュメントの ER 図（*.mmd?er-diagram）をビルド時に SVG 化する（components/DocDiagram.vue）
+  plugins: [docsMarkdown(), erDiagram(), vue({ include: [/\.vue$/, /\.md$/] }), vueDevTools(), imagetools()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

@@ -49,6 +49,7 @@ const common: CommonMessages = {
       find: '검색하기',
       view: '보기',
       tools: '도구 및 설정',
+      advanced: '고급',
     },
   },
 }

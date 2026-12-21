@@ -1,7 +1,7 @@
 import type { Component } from 'vue'
 import type { Locale } from '@/i18n/locales'
 
-export type DocGroup = 'start' | 'organize' | 'find' | 'view' | 'tools'
+export type DocGroup = 'start' | 'organize' | 'find' | 'view' | 'tools' | 'advanced'
 
 export interface DocPageDef {
   /** `/<lang>/docs/<slug>` */
@@ -28,6 +28,7 @@ export const docPages = [
   { slug: 'tools', group: 'tools' },
   { slug: 'settings', group: 'tools' },
   { slug: 'shortcuts', group: 'tools' },
+  { slug: 'database', group: 'advanced' },
 ] as const
 
 export type DocSlug = (typeof docPages)[number]['slug']

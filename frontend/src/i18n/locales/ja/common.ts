@@ -49,6 +49,7 @@ const common: CommonMessages = {
       find: '探す',
       view: '見る',
       tools: 'ツールと設定',
+      advanced: '上級者向け',
     },
   },
 }

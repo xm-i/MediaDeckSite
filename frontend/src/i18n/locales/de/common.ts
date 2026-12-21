@@ -49,6 +49,7 @@ const common: CommonMessages = {
       find: 'Finden',
       view: 'Ansehen',
       tools: 'Tools und Einstellungen',
+      advanced: 'Für Fortgeschrittene',
     },
   },
 }

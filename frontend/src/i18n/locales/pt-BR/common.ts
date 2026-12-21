@@ -49,6 +49,7 @@ const common: CommonMessages = {
       find: 'Pesquisar',
       view: 'Visualizar',
       tools: 'Ferramentas e configurações',
+      advanced: 'Avançado',
     },
   },
 }
