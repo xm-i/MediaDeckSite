@@ -120,22 +120,20 @@ const properties: { name: string; ja: string; en: string }[] = [
 
     <DocFigure
       name="docs-search-rows"
-      alt="検索欄に 2 行の条件があり、行の間に「または」と表示されている"
+      alt="検索欄に 2 行の条件がある。1 行目は単語 bird と評価 4 以上、2 行目は Mammals フォルダ"
       todo="ツールバー部分だけ横長に切り抜き。1 行目: タグ「猫」+ prop.Rate >= 4 + 除外した単語、2 行目: タグ「犬」"
-      aspect="4 / 1"
+      aspect="3 / 1"
       :markers="[
-        { x: 3, y: 25 },
-        { x: 30, y: 25 },
-        { x: 45, y: 75 },
-        { x: 97, y: 25 },
-        { x: 80, y: 25 },
+        { x: 2.6, y: 7.3 },
+        { x: 33.0, y: 7.3 },
+        { x: 50.2, y: 16.8 },
+        { x: 23.8, y: 20.5 },
       ]"
       :items="[
-        '戻る／進む',
-        'タグのトークン',
-        '「＋ OR」で追加した行',
         'スマートアルバムとして保存',
-        '除外したトークン',
+        'トークン（単語とプロパティ）',
+        '「＋ OR」（行を追加）',
+        '追加した行（フォルダのトークン）',
       ]"
     />
 
@@ -158,7 +156,7 @@ const properties: { name: string; ja: string; en: string }[] = [
       name="docs-prop-dialog"
       alt="プロパティ比較条件のダイアログ"
       todo="prop.Rate を選んで開いたプロパティ比較条件ダイアログ（演算子 >=、値 3）"
-      aspect="4 / 3"
+      aspect="10 / 7"
     />
     <p>
       例: <code>prop.Width &gt;= 3840</code>、<code>prop.Rate &gt; 3</code>、<code
@@ -272,21 +270,19 @@ const properties: { name: string; ja: string; en: string }[] = [
 
     <DocFigure
       name="docs-search-rows"
-      alt="Two rows of conditions in the search bar, separated by “or”"
-      aspect="4 / 1"
+      alt="Two rows of conditions in the search bar: the word “bird” with a rating of 4 or more, and the Mammals folder"
+      aspect="3 / 1"
       :markers="[
-        { x: 3, y: 25 },
-        { x: 30, y: 25 },
-        { x: 45, y: 75 },
-        { x: 97, y: 25 },
-        { x: 80, y: 25 },
+        { x: 2.6, y: 7.3 },
+        { x: 33.0, y: 7.3 },
+        { x: 50.2, y: 16.8 },
+        { x: 23.8, y: 20.5 },
       ]"
       :items="[
-        'Back and forward',
-        'Tag token',
-        'Row added with “+ OR”',
         'Save as smart album',
-        'Excluded token',
+        'Tokens (a word and a property)',
+        '“+ OR” (adds a row)',
+        'Added row (a folder token)',
       ]"
     />
 
@@ -304,7 +300,7 @@ const properties: { name: string; ja: string; en: string }[] = [
       <code>=</code> <code>&lt;=</code> <code>&lt;</code>; text can match exactly or contain the
       value.
     </p>
-    <DocFigure name="docs-prop-dialog" alt="The property search condition dialog" aspect="4 / 3" />
+    <DocFigure name="docs-prop-dialog" alt="The property search condition dialog" aspect="10 / 7" />
     <p>
       Examples: <code>prop.Width &gt;= 3840</code>, <code>prop.Rate &gt; 3</code>,
       <code>prop.TagCount = 0</code> (untagged)

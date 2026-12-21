@@ -11,6 +11,8 @@ interface Shot {
   /** 画像がないときの枠に出す撮影内容（開発中だけ） */
   todo: string
   aspect?: string
+  /** 表示幅の上限（縦長の画像が大きくなりすぎないようにする） */
+  maxWidth?: string
 }
 
 /** 画面写真と並べて紹介する主な機能 */
@@ -105,7 +107,7 @@ const messages: Record<Locale, HomeMessages> = {
         shots: [
           {
             name: 'home-search',
-            alt: '検索欄にタグと条件のトークンが 2 行並び、行の間に「または」と表示されている。',
+            alt: '検索欄にタグ waterfalls と単語 japan の条件が 2 行並び、どちらかに当てはまる写真が下に一覧表示されている。',
             todo: 'OR の行が 2 行ある検索欄と、その結果のグリッド（ウィンドウ上半分）',
           },
         ],
@@ -123,8 +125,10 @@ const messages: Record<Locale, HomeMessages> = {
         shots: [
           {
             name: 'home-tags',
-            alt: 'タグの候補が出ている検索欄と、読みとエイリアスを設定したタグ管理の画面。',
-            todo: 'タグ管理（読み・エイリアス・親タグのあるタグを選択）と、詳細ペインのタグ候補',
+            alt: 'タグ管理でタグ Mt. Fuji を編集している画面。親タグと、読み付きのエイリアスが 2 つ設定されている。',
+            todo: 'タグ管理の右側の編集欄（親タグ・エイリアス 2 件のあるタグ）',
+            aspect: '3 / 4',
+            maxWidth: '480px',
           },
         ],
       },
@@ -142,7 +146,7 @@ const messages: Record<Locale, HomeMessages> = {
           {
             name: 'home-map',
             alt: 'MediaDeck の地図表示。写真のピンが撮影地点ごとにまとまっている。',
-            todo: '地図表示（クラスターと単独のピン）',
+            todo: '地図の一部を拡大（枚数付きのピン 3 つほどと「この範囲を一覧表示」ボタン）',
           },
         ],
       },
@@ -159,8 +163,8 @@ const messages: Record<Locale, HomeMessages> = {
         shots: [
           {
             name: 'home-views',
-            alt: '撮影日時でグループ分けしたサムネイルの一覧と、右側のグループ一覧。',
-            todo: 'グループ化したグリッドと右側のグループ一覧、タイトルバーにタブ数個',
+            alt: '評価でグループ分けしたサムネイルと、評価ごとの件数が並ぶ右側のグループ一覧。',
+            todo: 'グループ化したグリッドの右半分とグループ一覧、グループ化のボタン',
           },
         ],
       },
@@ -180,6 +184,7 @@ const messages: Record<Locale, HomeMessages> = {
             alt: 'スマートフォンのブラウザで表示した MediaDeck の Web ビューア。',
             todo: 'スマートフォンのブラウザで開いた Web ビューアの一覧（縦向き）',
             aspect: '9 / 19.5',
+            maxWidth: '300px',
           },
         ],
       },
@@ -198,13 +203,13 @@ const messages: Record<Locale, HomeMessages> = {
             name: 'home-duplicates',
             alt: '同じ内容のファイルをグループで表示した重複ファイル検出の画面。',
             todo: '重複ファイル検出（検出後、グループ 2〜3 個）',
-            aspect: '4 / 3',
+            aspect: '11 / 6',
           },
           {
             name: 'home-file-sync',
-            alt: 'MediaDeck の外で移動・削除されたファイルの一覧。',
+            alt: 'MediaDeck の外で追加・移動・削除されたファイルの一覧。',
             todo: 'ファイルの同期確認（移動・削除が数件ずつ）',
-            aspect: '4 / 3',
+            aspect: '11 / 3',
           },
         ],
       },
@@ -263,7 +268,7 @@ const messages: Record<Locale, HomeMessages> = {
       'Fluent デザインで、ライト／ダークは Windows の設定に合わせて切り替わります。アクセント色は 5 種類から選べ、表示言語は 11 言語に対応しています。',
     appearanceShot: {
       name: 'home-appearance',
-      alt: 'ライトテーマとダークテーマ、異なるアクセント色で表示した MediaDeck。',
+      alt: 'ライトテーマとダークテーマで表示した MediaDeck のウィンドウ。',
       todo: 'ライトとダーク、アクセント色違いのウィンドウを並べた 1 枚（README の appearance と同じ構図）',
       aspect: '2 / 1',
     },
@@ -339,7 +344,7 @@ const messages: Record<Locale, HomeMessages> = {
         shots: [
           {
             name: 'home-search',
-            alt: 'Two rows of tag and condition tokens in the search bar, separated by "or".',
+            alt: 'Two rows in the search bar, the tag waterfalls and the word japan, with the photos that match either one listed below.',
             todo: '',
           },
         ],
@@ -357,8 +362,10 @@ const messages: Record<Locale, HomeMessages> = {
         shots: [
           {
             name: 'home-tags',
-            alt: 'Tag suggestions in the search bar next to the Tag Manager with a reading and aliases.',
+            alt: 'The tag Mt. Fuji being edited in the Tag Manager, with a parent tag and two aliases with readings.',
             todo: '',
+            aspect: '3 / 4',
+            maxWidth: '480px',
           },
         ],
       },
@@ -393,7 +400,7 @@ const messages: Record<Locale, HomeMessages> = {
         shots: [
           {
             name: 'home-views',
-            alt: 'Thumbnails grouped by date taken, with the group list on the right.',
+            alt: 'Thumbnails grouped by rating, with the group list on the right.',
             todo: '',
           },
         ],
@@ -414,6 +421,7 @@ const messages: Record<Locale, HomeMessages> = {
             alt: 'The MediaDeck Web viewer in a phone browser.',
             todo: '',
             aspect: '9 / 19.5',
+            maxWidth: '300px',
           },
         ],
       },
@@ -432,13 +440,13 @@ const messages: Record<Locale, HomeMessages> = {
             name: 'home-duplicates',
             alt: 'The Duplicate File Finder showing groups of identical files.',
             todo: '',
-            aspect: '4 / 3',
+            aspect: '11 / 6',
           },
           {
             name: 'home-file-sync',
-            alt: 'A list of files moved or deleted outside MediaDeck.',
+            alt: 'A list of files added, moved, or deleted outside MediaDeck.',
             todo: '',
-            aspect: '4 / 3',
+            aspect: '11 / 3',
           },
         ],
       },
@@ -497,7 +505,7 @@ const messages: Record<Locale, HomeMessages> = {
       'Fluent design with light and dark themes that follow your Windows setting, five accent colors to choose from, and a user interface in 11 languages.',
     appearanceShot: {
       name: 'home-appearance',
-      alt: 'MediaDeck in light and dark themes with different accent colors.',
+      alt: 'MediaDeck windows in the light and dark themes.',
       todo: '',
       aspect: '2 / 1',
     },
@@ -624,15 +632,7 @@ const todoOf = (shot: Shot): string =>
               >
             </p>
           </div>
-          <div
-            :class="[
-              'showcase-shots',
-              {
-                'showcase-shots-pair': item.shots.length > 1,
-                'showcase-shots-phone': item.shots[0]?.aspect === '9 / 19.5',
-              },
-            ]"
-          >
+          <div class="showcase-shots" :style="{ maxWidth: item.shots[0]?.maxWidth }">
             <AppScreenshot
               v-for="shot in item.shots"
               :key="shot.name"
@@ -641,11 +641,7 @@ const todoOf = (shot: Shot): string =>
               :todo="todoOf(shot)"
               :aspect="shot.aspect"
               class="window-shot"
-              :sizes="
-                item.shots.length > 1
-                  ? '(max-width: 960px) 50vw, 340px'
-                  : '(max-width: 960px) 100vw, 680px'
-              "
+              :sizes="`(max-width: 960px) 100vw, ${shot.maxWidth ?? '680px'}`"
             />
           </div>
         </article>
@@ -885,6 +881,11 @@ const todoOf = (shot: Shot): string =>
   border-top: 1px solid var(--border-subtle);
 }
 
+/* 左右を入れ替えても、画像の側を広い列にする */
+.showcase-reverse {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
 .showcase-reverse .showcase-copy {
   order: 2;
 }
@@ -911,16 +912,11 @@ const todoOf = (shot: Shot): string =>
   text-decoration: underline;
 }
 
-.showcase-shots-pair {
+.showcase-shots {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
-}
-
-/* スマートフォンの縦長の画面は幅を絞る */
-.showcase-shots-phone {
   justify-self: center;
-  width: min(100%, 300px);
+  width: 100%;
 }
 
 .plain-list {

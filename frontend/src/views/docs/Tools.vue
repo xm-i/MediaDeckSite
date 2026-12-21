@@ -56,7 +56,7 @@ const { locale } = useLocale()
 
     <DocFigure
       name="docs-file-sync"
-      alt="ファイルの同期確認ウィンドウ。移動・削除されたファイルの一覧"
+      alt="ファイルの同期確認ウィンドウ。追加・移動・名前変更されたファイルの一覧"
       todo="ファイルの同期確認: 移動・名前変更・削除が数件ずつ"
     />
 
@@ -83,6 +83,7 @@ const { locale } = useLocale()
       name="docs-thumbnail-picker"
       alt="サムネイル選択ウィンドウ。動画のプレビューと新旧のサムネイル"
       todo="動画のサムネイル選択（動画プレビュー、現在のサムネイルと新しいサムネイル）"
+      aspect="7 / 6"
     />
 
     <h2>サムネイル一括再生成</h2>
@@ -104,6 +105,13 @@ const { locale } = useLocale()
       </li>
     </ul>
 
+    <DocFigure
+      name="docs-bulk-thumbnail-picker"
+      alt="サムネイル一括再生成ウィンドウ。左に対象のファイル、右にメディアタイプごとの設定"
+      todo="サムネイル一括再生成: 動画とアーカイブを選んで開いた状態"
+      aspect="5 / 3"
+    />
+
     <h2>統計</h2>
     <p><strong>Menu</strong> &gt; <strong>統計</strong> で、ライブラリの内訳を見られます。</p>
     <ul>
@@ -122,7 +130,7 @@ const { locale } = useLocale()
       name="docs-statistics"
       alt="統計ウィンドウ。整理状況、メディアタイプ別、撮影年別、タグの使用回数"
       todo="統計ウィンドウ全体"
-      aspect="4 / 5"
+      aspect="7 / 8"
     />
 
     <h2>バックグラウンドタスクとログ</h2>
@@ -187,7 +195,7 @@ const { locale } = useLocale()
 
     <DocFigure
       name="docs-file-sync"
-      alt="The Review file changes window listing moved and deleted files"
+      alt="The Review file changes window listing added, moved, and renamed files"
     />
 
     <h2>Choosing a thumbnail</h2>
@@ -210,6 +218,7 @@ const { locale } = useLocale()
     <DocFigure
       name="docs-thumbnail-picker"
       alt="The Select thumbnail window with a video preview and the current and new thumbnails"
+      aspect="7 / 6"
     />
 
     <h2>Regenerating thumbnails in bulk</h2>
@@ -231,6 +240,12 @@ const { locale } = useLocale()
       </li>
     </ul>
 
+    <DocFigure
+      name="docs-bulk-thumbnail-picker"
+      alt="The Regenerate thumbnails window: target files on the left, and settings by media type on the right"
+      aspect="5 / 3"
+    />
+
     <h2>Statistics</h2>
     <p><strong>Menu</strong> &gt; <strong>Statistics</strong> shows what is in your library.</p>
     <ul>
@@ -250,7 +265,7 @@ const { locale } = useLocale()
     <DocFigure
       name="docs-statistics"
       alt="The Statistics window: items to organize, count by type, by year taken, and tag usage"
-      aspect="4 / 5"
+      aspect="7 / 8"
     />
 
     <h2>Background tasks and logs</h2>

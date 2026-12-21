@@ -28,6 +28,13 @@ const { locale } = useLocale()
       撮影日時の昇順）を名前を付けて保存できます。項目ごとに昇順・降順を選べ、一覧に出る順番も並べ替えられます。
     </p>
 
+    <DocFigure
+      name="docs-sort-manager"
+      alt="並べ替えの管理ウィンドウ。左に並べ替えの一覧、右に選んだ並べ替えの項目"
+      todo="並べ替えの管理: 1 件を選んで項目 2 つを組み合わせた状態"
+      aspect="3 / 2"
+    />
+
     <h2>フィルター</h2>
     <p>
       フィルターは、よく使う絞り込みを名前を付けて保存しておき、ワンクリックで切り替える機能です。複数を同時に適用でき、ツールバーでは適用中のフィルターがチップで表示されます。<strong
@@ -43,7 +50,7 @@ const { locale } = useLocale()
       name="docs-filter-manager"
       alt="フィルター管理ウィンドウ"
       todo="フィルター管理: 条件 2〜3 件、1 件を選んでタグ・評価など項目 2 つを適用中"
-      aspect="4 / 3"
+      aspect="8 / 5"
     />
     <table>
       <thead>
@@ -95,12 +102,12 @@ const { locale } = useLocale()
     <h2>グループ化</h2>
     <DocFigure
       name="docs-grouping"
-      alt="撮影日時でグループ化したグリッドと、右側のグループ一覧"
+      alt="フォルダでグループ化したグリッドと、右側のグループ一覧"
       todo="グループ化（撮影日時 または フォルダ）したグリッド、右側にグループ一覧を開いた状態"
       :markers="[
-        { x: 55, y: 9 },
-        { x: 30, y: 22 },
-        { x: 92, y: 45 },
+        { x: 59.8, y: 5.2 },
+        { x: 48.5, y: 12 },
+        { x: 71.5, y: 12 },
       ]"
       :items="['グループ化の選択', 'グループの見出し', 'グループの一覧']"
     />
@@ -137,6 +144,12 @@ const { locale } = useLocale()
       ascending). Each key can be ascending or descending, and you can reorder the list.
     </p>
 
+    <DocFigure
+      name="docs-sort-manager"
+      alt="The Sort Manager window: the list of sorts on the left, and the keys of the selected sort on the right"
+      aspect="3 / 2"
+    />
+
     <h2>Filter</h2>
     <p>
       Filters are named sets of conditions you can switch on with one click. You can apply several
@@ -147,7 +160,7 @@ const { locale } = useLocale()
       Create filter conditions in the <strong>Filter Manager</strong>, opened with
       <strong>Filter settings...</strong>. A condition can combine these filter items:
     </p>
-    <DocFigure name="docs-filter-manager" alt="The Filter Manager window" aspect="4 / 3" />
+    <DocFigure name="docs-filter-manager" alt="The Filter Manager window" aspect="8 / 5" />
     <table>
       <thead>
         <tr>
@@ -198,11 +211,11 @@ const { locale } = useLocale()
     <h2>Group by</h2>
     <DocFigure
       name="docs-grouping"
-      alt="A grid grouped by date taken, with the group list on the right"
+      alt="A grid grouped by folder, with the group list on the right"
       :markers="[
-        { x: 55, y: 9 },
-        { x: 30, y: 22 },
-        { x: 92, y: 45 },
+        { x: 59.8, y: 5.2 },
+        { x: 48.5, y: 12 },
+        { x: 71.5, y: 12 },
       ]"
       :items="['Group by', 'Group heading', 'Group list']"
     />
