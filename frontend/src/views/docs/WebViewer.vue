@@ -49,11 +49,11 @@ const { locale } = useLocale()
       name="docs-web-viewer-window"
       alt="Web ビューアのウィンドウ。サーバーの状態と接続用の QR コード"
       todo="Web ビューアのウィンドウ（実行中、QR コードと URL が表示。PIN はぼかすか再発行後に撮る）"
-      aspect="4 / 5"
+      aspect="5 / 4"
       :markers="[
-        { x: 20, y: 20 },
-        { x: 30, y: 55 },
-        { x: 75, y: 60 },
+        { x: 34.5, y: 24.8 },
+        { x: 65.5, y: 15.1 },
+        { x: 33, y: 39.4 },
       ]"
       :items="['開始／停止', '接続の設定', 'QR コードと URL']"
     />
@@ -171,11 +171,11 @@ const { locale } = useLocale()
     <DocFigure
       name="docs-web-viewer-window"
       alt="The Web viewer window with the server status and the QR code for connecting"
-      aspect="4 / 5"
+      aspect="5 / 4"
       :markers="[
-        { x: 20, y: 20 },
-        { x: 30, y: 55 },
-        { x: 75, y: 60 },
+        { x: 34.5, y: 24.8 },
+        { x: 65.5, y: 15.1 },
+        { x: 33, y: 39.4 },
       ]"
       :items="['Start / Stop', 'Connection settings', 'QR code and URL']"
     />

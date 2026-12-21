@@ -33,21 +33,27 @@ const props = withDefaults(
 )
 
 const { locale } = useLocale()
-const visible = computed(
-  () => import.meta.env.DEV || findScreenshot(props.name, locale.value) !== undefined,
+const screenshot = computed(() => findScreenshot(props.name, locale.value))
+const visible = computed(() => import.meta.env.DEV || screenshot.value !== undefined)
+/**
+ * 小さな切り抜きを引き伸ばさないよう、撮影時の拡大率（150%）での実寸を表示幅の上限にする。
+ * スマートフォンの縦長の画面は、本文の幅いっぱいだと高くなりすぎるので 320px までにする
+ */
+const maxWidth = computed(() => {
+  if (!screenshot.value) return undefined
+  const { w, h } = screenshot.value.light.img
+  return h > w * 2 ? 320 : Math.round(w / 1.5)
+})
+const frameStyle = computed(() =>
+  maxWidth.value ? { maxWidth: `${maxWidth.value}px` } : undefined,
 )
+const sizes = computed(() => `(max-width: 960px) 100vw, ${Math.min(maxWidth.value ?? 760, 760)}px`)
 </script>
 
 <template>
   <figure v-if="visible" class="doc-figure">
-    <div class="doc-figure-frame">
-      <AppScreenshot
-        :name="name"
-        :alt="alt"
-        :todo="todo"
-        :aspect="aspect"
-        sizes="(max-width: 960px) 100vw, 760px"
-      />
+    <div class="doc-figure-frame" :style="frameStyle">
+      <AppScreenshot :name="name" :alt="alt" :todo="todo" :aspect="aspect" :sizes="sizes" />
       <span
         v-for="(marker, index) in markers"
         :key="index"

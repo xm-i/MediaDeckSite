@@ -62,11 +62,11 @@ const { locale } = useLocale()
       name="docs-folder-manager"
       alt="フォルダ管理ウィンドウ。登録フォルダの一覧とフォルダ設定"
       todo="フォルダ管理: フォルダを 2〜3 件登録し 1 件を選択（右にフォルダ設定・スキャン状況）"
-      aspect="4 / 3"
+      aspect="5 / 3"
       :markers="[
-        { x: 8, y: 10 },
-        { x: 90, y: 10 },
-        { x: 70, y: 45 },
+        { x: 10.5, y: 95 },
+        { x: 25.5, y: 95 },
+        { x: 50.5, y: 13 },
       ]"
       :items="[
         '追加',
@@ -179,11 +179,11 @@ const { locale } = useLocale()
     <DocFigure
       name="docs-folder-manager"
       alt="Folder Manager window with the list of library folders and folder settings"
-      aspect="4 / 3"
+      aspect="5 / 3"
       :markers="[
-        { x: 8, y: 10 },
-        { x: 90, y: 10 },
-        { x: 70, y: 45 },
+        { x: 10.5, y: 95 },
+        { x: 25.5, y: 95 },
+        { x: 50.5, y: 13 },
       ]"
       :items="[
         'Add',

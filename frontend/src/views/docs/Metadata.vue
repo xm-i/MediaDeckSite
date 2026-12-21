@@ -15,16 +15,16 @@ const { locale } = useLocale()
     <h2>表示される情報</h2>
     <DocFigure
       name="docs-detail-pane"
-      alt="詳細ペイン。ファイルの情報、評価、説明、タグ、メタデータ"
+      alt="詳細ペイン。ファイルの情報、評価、説明、タグ。右はメタデータを開いた状態"
       todo="詳細ペイン全体（EXIF のある写真を選択、評価・説明・タグ入り、メタデータを展開）。詳細ペインだけ縦長に切り抜き"
-      aspect="9 / 16"
+      aspect="5 / 6"
       :markers="[
-        { x: 50, y: 8 },
-        { x: 50, y: 30 },
-        { x: 50, y: 52 },
-        { x: 50, y: 64 },
-        { x: 50, y: 78 },
-        { x: 50, y: 93 },
+        { x: 9.5, y: 19 },
+        { x: 15.5, y: 30.2 },
+        { x: 29, y: 13.7 },
+        { x: 17, y: 63.2 },
+        { x: 19, y: 80.7 },
+        { x: 69, y: 56.8 },
       ]"
       :items="[
         'ファイル',
@@ -34,6 +34,7 @@ const { locale } = useLocale()
         'タグ',
         'メタデータ',
       ]"
+      caption="詳細ペイン（右はメタデータを開いたところ）"
     />
     <table>
       <thead>
@@ -126,15 +127,15 @@ const { locale } = useLocale()
     <h2>What it shows</h2>
     <DocFigure
       name="docs-detail-pane"
-      alt="The detail pane with file information, rating, description, tags, and metadata"
-      aspect="9 / 16"
+      alt="The detail pane with file information, rating, description, and tags. On the right, the same pane with the metadata expanded"
+      aspect="5 / 6"
       :markers="[
-        { x: 50, y: 8 },
-        { x: 50, y: 30 },
-        { x: 50, y: 52 },
-        { x: 50, y: 64 },
-        { x: 50, y: 78 },
-        { x: 50, y: 93 },
+        { x: 9.5, y: 19 },
+        { x: 15.5, y: 30.2 },
+        { x: 29, y: 13.7 },
+        { x: 17, y: 63.2 },
+        { x: 19, y: 80.7 },
+        { x: 69, y: 56.8 },
       ]"
       :items="[
         'File',
@@ -144,6 +145,7 @@ const { locale } = useLocale()
         'Tags',
         'Metadata',
       ]"
+      caption="The detail pane (right: with the metadata expanded)"
     />
     <table>
       <thead>

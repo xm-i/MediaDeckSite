@@ -15,13 +15,13 @@ const { locale } = useLocale()
       alt="MediaDeck のメイン画面。左にフォルダの一覧、中央にサムネイルのグリッド、右に詳細ペイン"
       todo="メイン画面全体（グリッド表示、タブ 2〜3 個、左ペインはフォルダ、1 件選択して詳細ペインに情報とタグ）"
       :markers="[
-        { x: 14, y: 3 },
-        { x: 96, y: 3 },
-        { x: 9, y: 40 },
-        { x: 40, y: 9 },
-        { x: 50, y: 50 },
-        { x: 89, y: 40 },
-        { x: 62, y: 97 },
+        { x: 49.5, y: 3.3 },
+        { x: 84.8, y: 2.6 },
+        { x: 8, y: 45 },
+        { x: 39, y: 7.6 },
+        { x: 43.2, y: 47.8 },
+        { x: 88, y: 7.6 },
+        { x: 59, y: 96 },
       ]"
       :items="[
         'タブ',
@@ -240,7 +240,7 @@ const { locale } = useLocale()
       name="docs-context-menu"
       alt="ファイルの右クリックメニュー"
       todo="グリッドでファイルを右クリックしたメニュー（メニュー周辺だけ切り抜き）"
-      aspect="3 / 4"
+      aspect="8 / 7"
       caption="ファイルの右クリックメニュー"
     />
 
@@ -266,13 +266,13 @@ const { locale } = useLocale()
       name="docs-main-window"
       alt="The MediaDeck main window: the folder list on the left, a grid of thumbnails in the middle, and the detail pane on the right"
       :markers="[
-        { x: 14, y: 3 },
-        { x: 96, y: 3 },
-        { x: 9, y: 40 },
-        { x: 40, y: 9 },
-        { x: 50, y: 50 },
-        { x: 89, y: 40 },
-        { x: 62, y: 97 },
+        { x: 49.5, y: 3.3 },
+        { x: 84.8, y: 2.6 },
+        { x: 8, y: 45 },
+        { x: 39, y: 7.6 },
+        { x: 43.2, y: 47.8 },
+        { x: 88, y: 7.6 },
+        { x: 59, y: 96 },
       ]"
       :items="[
         'Tabs',
@@ -480,7 +480,7 @@ const { locale } = useLocale()
     <DocFigure
       name="docs-context-menu"
       alt="The right-click menu of a file"
-      aspect="3 / 4"
+      aspect="8 / 7"
       caption="The right-click menu of a file"
     />
 

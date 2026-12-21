@@ -33,8 +33,8 @@ const { locale } = useLocale()
       alt="地図表示。写真のピンが場所ごとにまとまっている"
       todo="地図表示（日本または旅行先、クラスターと単独ピンが混在、「この範囲を一覧表示」ボタンが見える）"
       :markers="[
-        { x: 45, y: 45 },
-        { x: 90, y: 8 },
+        { x: 62.3, y: 45.7 },
+        { x: 66, y: 13 },
       ]"
       :items="['クラスター（数字は件数）', 'この範囲を一覧表示']"
     />
@@ -62,7 +62,7 @@ const { locale } = useLocale()
       name="docs-map-set-location"
       alt="地図の右クリックメニューに「選択中の 3 件の場所をここに設定」が出ている"
       todo="位置情報のないファイルを 3 件選び、地図を右クリックしたメニュー（周辺だけ切り抜き）"
-      aspect="4 / 3"
+      aspect="3 / 2"
     />
     <div class="note">
       <p>
@@ -101,8 +101,8 @@ const { locale } = useLocale()
       name="docs-map"
       alt="The map view with photo pins clustered by location"
       :markers="[
-        { x: 45, y: 45 },
-        { x: 90, y: 8 },
+        { x: 62.3, y: 45.7 },
+        { x: 66, y: 13 },
       ]"
       :items="['Cluster (the number is the item count)', 'List items in this area']"
     />
@@ -129,7 +129,7 @@ const { locale } = useLocale()
     <DocFigure
       name="docs-map-set-location"
       alt="The map right-click menu with “Set location of 3 selected items here”"
-      aspect="4 / 3"
+      aspect="3 / 2"
     />
     <div class="note">
       <p>

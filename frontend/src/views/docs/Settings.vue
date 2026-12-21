@@ -66,7 +66,7 @@ const placeholders: { name: string; ja: string; en: string }[] = [
       name="docs-settings"
       alt="設定ウィンドウの環境ページ。テーマ、アクセント色、背景効果"
       todo="設定ウィンドウ「環境」ページ（左にページの一覧）"
-      aspect="4 / 3"
+      aspect="7 / 6"
     />
     <ul>
       <li><strong>テーマ</strong>: Windows の設定に従う・ライトテーマ・ダークテーマ</li>
@@ -182,7 +182,7 @@ const placeholders: { name: string; ja: string; en: string }[] = [
     <DocFigure
       name="docs-settings"
       alt="The Environment page of the Settings window: theme, accent color, and background effect"
-      aspect="4 / 3"
+      aspect="7 / 6"
     />
     <ul>
       <li><strong>Theme</strong>: Use system setting, Light, or Dark</li>

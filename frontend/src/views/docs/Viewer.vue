@@ -19,9 +19,9 @@ const { locale } = useLocale()
       alt="詳細表示。大きなプレビューと下のフィルムストリップ"
       todo="詳細表示で写真を表示（下にフィルムストリップ、右上のスライドショーボタンが見える）"
       :markers="[
-        { x: 50, y: 40 },
-        { x: 50, y: 90 },
-        { x: 95, y: 8 },
+        { x: 30, y: 35 },
+        { x: 41.4, y: 87.4 },
+        { x: 74.8, y: 12.3 },
       ]"
       :items="['プレビュー', 'フィルムストリップ', 'スライドショー']"
     />
@@ -131,9 +131,9 @@ const { locale } = useLocale()
       name="docs-detail-viewer"
       alt="The detail view with a large preview and the filmstrip below"
       :markers="[
-        { x: 50, y: 40 },
-        { x: 50, y: 90 },
-        { x: 95, y: 8 },
+        { x: 30, y: 35 },
+        { x: 41.4, y: 87.4 },
+        { x: 74.8, y: 12.3 },
       ]"
       :items="['Preview', 'Filmstrip', 'Slideshow']"
     />

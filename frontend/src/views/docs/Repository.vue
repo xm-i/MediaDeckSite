@@ -85,7 +85,7 @@ const { locale } = useLocale()
       name="docs-albums"
       alt="左ペインのアルバムの一覧。階層になったアルバムとスマートアルバム"
       todo="左ペインのアルバムタブ（旅行/2024 などの階層、スマートアルバム 1〜2 個、右クリックメニューを開いた状態）。左ペイン周辺だけ切り抜き"
-      aspect="3 / 4"
+      aspect="7 / 4"
       caption="アルバムの一覧（アイコンの違うものがスマートアルバム）"
     />
 
@@ -180,7 +180,7 @@ const { locale } = useLocale()
     <DocFigure
       name="docs-albums"
       alt="The album list in the left pane, with nested albums and smart albums"
-      aspect="3 / 4"
+      aspect="7 / 4"
       caption="The album list (smart albums have their own icon)"
     />
 

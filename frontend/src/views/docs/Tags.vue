@@ -36,7 +36,7 @@ const { locale } = useLocale()
       name="docs-tag-input"
       alt="詳細ペインのタグ入力欄に候補が出ている様子"
       todo="詳細ペインの「タグを追加...」に読みで入力し候補が出た状態（例: ふじ → 富士山）。詳細ペインだけ切り抜き"
-      aspect="4 / 5"
+      aspect="9 / 10"
     />
 
     <h2>サイドバーのタグ一覧</h2>
@@ -60,19 +60,20 @@ const { locale } = useLocale()
       alt="タグ管理ウィンドウ。左にカテゴリ、中央にタグの一覧、右に選択したタグの詳細"
       todo="タグ管理: カテゴリ数個、親子になったタグ（動物 > 猫）、読みとエイリアス 2 件のあるタグを選択"
       :markers="[
-        { x: 12, y: 30 },
-        { x: 40, y: 40 },
-        { x: 75, y: 25 },
-        { x: 75, y: 45 },
-        { x: 75, y: 72 },
+        { x: 13, y: 7.4 },
+        { x: 29.8, y: 7.4 },
+        { x: 58, y: 9.8 },
+        { x: 58.6, y: 41.3 },
+        { x: 58.8, y: 71.8 },
       ]"
       :items="[
         'タグカテゴリ',
-        'タグの一覧（子のタグは親の下に字下げ）',
+        'タグの一覧（別のカテゴリに親があるタグは、上に親の名前が付く）',
         'タグ名・読み',
         '親タグ',
         'タグエイリアス',
       ]"
+      aspect="11 / 8"
     />
     <table>
       <thead>
@@ -155,7 +156,7 @@ const { locale } = useLocale()
     <DocFigure
       name="docs-tag-input"
       alt="Tag suggestions in the tag box of the detail pane"
-      aspect="4 / 5"
+      aspect="9 / 10"
     />
 
     <h2>Tag list in the sidebar</h2>
@@ -177,19 +178,20 @@ const { locale } = useLocale()
       name="docs-tag-manager"
       alt="The Tag Manager window: categories on the left, the tag list in the middle, and the selected tag on the right"
       :markers="[
-        { x: 12, y: 30 },
-        { x: 40, y: 40 },
-        { x: 75, y: 25 },
-        { x: 75, y: 45 },
-        { x: 75, y: 72 },
+        { x: 13, y: 7.4 },
+        { x: 29.8, y: 7.4 },
+        { x: 58, y: 9.8 },
+        { x: 58.6, y: 41.3 },
+        { x: 58.8, y: 71.8 },
       ]"
       :items="[
         'Tag categories',
-        'Tag list (child tags are indented under their parent)',
+        'Tag list (a parent in another category is shown above the tag)',
         'Tag name and reading',
         'Parent tag',
         'Tag aliases',
       ]"
+      aspect="11 / 8"
     />
     <table>
       <thead>
