@@ -4,8 +4,9 @@
 
 ## ファイル一覧
 
-- `mediadeck.service` — systemd サービス定義ファイル（`/opt/dotnet10/dotnet` 使用、ポート `5001` 待受）
+- `mediadeck.service` — systemd サービス定義ファイル（`/opt/dotnet10/dotnet` 使用、`127.0.0.1:5001` で待受。外からは nginx 経由でだけ届く）
 - `mediadeck.xm-i.net.conf` — Nginx 設定ファイル（静的ファイル `/opt/mediadeck.xm-i.net/wwwroot/` 配信（プリレンダリング済みの `<パス>/index.html`、該当なしは言語プレフィックスに合わせた `/<lang>/404.html`（プレフィックスなしは `404.html`）を 404 で返す、多言語化前のプレフィックスなし URL（`/docs/...`・`/download` など）は `/ja/...`（`?lang=en` 付きは `/en/...`）へ 301、`/assets/` は長期キャッシュ）+ `/api/` を `http://127.0.0.1:5001` へ転送、上限 `15M`、Cloudflare Origin SSL 使用）
+- `update-cloudflare-realip.sh` — Cloudflare の公開 IP 範囲から nginx の realip 設定（`/etc/nginx/snippets/cloudflare-realip.conf`）を作るスクリプト。Cloudflare から来た接続だけ `CF-Connecting-IP` を接続元として使い、直接の接続では無視する（レート制限や記録する IP を偽られないようにするため）
 - `mediadeck-security-headers.conf` — セキュリティヘッダ（CSP・HSTS・Referrer-Policy など）の snippet。`/etc/nginx/snippets/` に置き、上の設定から include する
 - `mediadeck-deploy.sudoers` — GitHub Actions（`deploy` ユーザー）がパスワードなしで `mediadeck.service` を再起動するための sudoers 設定
 - `init-db.sql` — PostgreSQL データベース・ユーザー・`feedbacks` テーブル初期作成用 SQL スクリプト
@@ -56,11 +57,23 @@ sudo visudo -cf /etc/sudoers.d/mediadeck-deploy
 既存の `/etc/nginx/sites-available/mediadeck.xm-i.net.conf`（Cloudflare Origin SSL 設定）を `infra/mediadeck.xm-i.net.conf` で上書き更新し、テスト・リロードを行います。
 （スクリーンショット添付時の大容量リクエストを受け付けるため、`location /api/` に `client_max_body_size 15M;` を設定しています。）
 
+Cloudflare の IP 範囲の snippet を先に作ってから設定を差し替えます（snippet がないと `nginx -t` が失敗します）。
+
 ```bash
+sudo sh infra/update-cloudflare-realip.sh
 sudo cp infra/mediadeck-security-headers.conf /etc/nginx/snippets/mediadeck-security-headers.conf
 sudo cp infra/mediadeck.xm-i.net.conf /etc/nginx/sites-available/mediadeck.xm-i.net.conf
 sudo nginx -t
 sudo systemctl reload nginx
+```
+
+Cloudflare の IP 範囲はまれに増えるため、スクリプトを定期的に実行します（取得や `nginx -t` に失敗したときは前の設定を残します）。
+
+```bash
+sudo cp infra/update-cloudflare-realip.sh /usr/local/sbin/update-cloudflare-realip
+sudo chmod 755 /usr/local/sbin/update-cloudflare-realip
+# 毎月 1 日の 4:00 に実行する
+echo '0 4 1 * * root /usr/local/sbin/update-cloudflare-realip' | sudo tee /etc/cron.d/update-cloudflare-realip
 ```
 
 ### 5. PostgreSQL データベース・ユーザーの作成と GitHub Secrets 設定
@@ -138,11 +151,20 @@ GitHub リポジトリの `Settings > Secrets and variables > Actions` に以下
 | --- | --- | --- |
 | `DEPLOY_HOST` | デプロイ先サーバーのホスト名 / IP アドレス（既存） | `mediadeck.xm-i.net` |
 | `DEPLOY_SSH_KEY` | デプロイ用 SSH 秘密鍵（既存） | `-----BEGIN OPENSSH PRIVATE KEY----- ...` |
+| `DEPLOY_KNOWN_HOSTS` | デプロイ先サーバーのホスト鍵（`known_hosts` の行）。接続先が本物のサーバーかを確かめるために使う。作り方は下記 | `[mediadeck.xm-i.net]:30532 ssh-ed25519 AAAA...` |
 | `DB_CONNECTION` | PostgreSQL 接続文字列 | `Host=localhost;Port=5432;Database=mediadeck;Username=mediadeck;Password=<PASSWORD>` |
 | `SLACK_BOT_TOKEN` | Slack Bot User OAuth Token | `xoxb-xxxxxxxxxxxx-xxxxxxxxxxxx-xxxxxxxxxxxxxxxxxxxxxxxx` |
 | `SLACK_CHANNEL_ID` | 通知先 Slack チャンネル ID | `C0123456789` |
 | `TURNSTILE_SITE_KEY` | Cloudflare Turnstile サイトキー（任意。未設定でも動作し、秘密鍵と両方設定すると Web フォームで自動有効化） | `0x4AAAAAAA...` |
 | `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile シークレットキー（任意） | `0x4AAAAAAA...` |
+
+`DEPLOY_KNOWN_HOSTS` は、サーバー上で次のコマンドを実行して出た行を登録します（`<DEPLOY_HOST>` は `DEPLOY_HOST` と同じ値。ポートはワークフローの `DEPLOY_PORT`）。ネットワーク越しの `ssh-keyscan` ではなくサーバー上の鍵ファイルから作るのは、取得した鍵が本物かを確かめられないためです。サーバーのホスト鍵を作り直したときは登録し直してください。
+
+```bash
+for key in /etc/ssh/ssh_host_*_key.pub; do
+  printf '[<DEPLOY_HOST>]:30532 %s\n' "$(cut -d' ' -f1,2 "$key")"
+done
+```
 
 ※ 値はそのまま登録でき、手動で JSON 文字列や 1 行 JSON にエスケープする必要はありません（ワークフロー内で `jq` を用いて安全に `publish/appsettings.json` を生成します）。
 
