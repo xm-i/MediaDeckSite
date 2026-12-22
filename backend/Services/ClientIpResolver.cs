@@ -8,33 +8,29 @@ public static class ClientIpResolver
     private const int MaxIpLength = 64;
 
     /// <summary>
-    /// CF-Connecting-IP、X-Real-IP、RemoteIpAddress の優先順でクライアント IP を取得する。
+    /// クライアント IP を取得する。
     /// </summary>
+    /// <remarks>
+    /// <para>nginx は realip モジュールで Cloudflare の IP 範囲から来た接続にだけ <c>CF-Connecting-IP</c> を採用し、
+    /// その結果（<c>$remote_addr</c>）を <c>X-Forwarded-For</c> で渡す。<c>UseForwardedHeaders</c> はループバック（nginx）
+    /// から来た <c>X-Forwarded-For</c> だけを <see cref="ConnectionInfo.RemoteIpAddress"/> に反映するため、ここではその値だけを使う。</para>
+    /// <para><c>CF-Connecting-IP</c> や <c>X-Real-IP</c> を直接読むと、Cloudflare を通らない接続から自由に書き換えられ、
+    /// レート制限や記録する IP を偽られるため読まない。</para>
+    /// </remarks>
     public static string GetClientIp(HttpContext context)
     {
-        var candidate =
-            ExtractFirstHeaderValue(context.Request.Headers["CF-Connecting-IP"])
-            ?? ExtractFirstHeaderValue(context.Request.Headers["X-Real-IP"])
-            ?? context.Connection.RemoteIpAddress?.ToString();
-
-        if (string.IsNullOrWhiteSpace(candidate))
+        var address = context.Connection.RemoteIpAddress;
+        if (address is null)
         {
             return "unknown";
         }
 
-        return candidate.Length <= MaxIpLength ? candidate : candidate[..MaxIpLength];
-    }
-
-    private static string? ExtractFirstHeaderValue(string? headerValue)
-    {
-        if (string.IsNullOrWhiteSpace(headerValue))
+        if (address.IsIPv4MappedToIPv6)
         {
-            return null;
+            address = address.MapToIPv4();
         }
 
-        var commaIndex = headerValue.IndexOf(',');
-        var first = commaIndex >= 0 ? headerValue[..commaIndex] : headerValue;
-        var trimmed = first.Trim();
-        return string.IsNullOrEmpty(trimmed) ? null : trimmed;
+        var candidate = address.ToString();
+        return candidate.Length <= MaxIpLength ? candidate : candidate[..MaxIpLength];
     }
 }
