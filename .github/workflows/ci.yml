@@ -54,6 +54,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run build
 
+      # 配布する JS に含まれるライブラリのライセンス文が書き出されていることを確かめる
+      - name: Verify licenses of bundled libraries
+        run: |
+          for library in @unhead/vue @vue/runtime-dom vue-router; do
+            grep -qF "## $library - " dist/licenses.txt || { echo "$library is missing from dist/licenses.txt"; exit 1; }
+          done
+          grep -lF "/licenses.txt */" dist/assets/*.js
+
   backend:
     runs-on: ubuntu-latest
     steps:
