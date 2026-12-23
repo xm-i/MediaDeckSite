@@ -7,10 +7,6 @@ export interface Release {
   publishedAt: string
   url: string
   assets: string[]
-  bodyHtml: {
-    en: string
-    ja: string
-  }
 }
 
 export const releases: Release[] = releasesJson
