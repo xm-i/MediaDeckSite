@@ -34,7 +34,7 @@ const home: HomeMessages = {
       points: [
         'Clasifíquelas en categorías y cree jerarquías (Animal > Gato). Al buscar por la principal también aparecen los archivos de sus secundarias',
         'Etiquete varios archivos a la vez, con sugerencias mientras escribe',
-        'Agregue clasificaciones y notas, y úselas para buscar y ordenar',
+        'Agregue clasificaciones y descripciones para buscar por ellas, y ordene por clasificación',
       ],
       docsLabel: 'Cómo usar las etiquetas',
       shotAlts: [
@@ -110,7 +110,7 @@ const home: HomeMessages = {
     },
     {
       title: 'Operaciones con archivos',
-      body: 'Cambie el nombre con F2, mueva dentro de las carpetas registradas o envíe a la papelera de reciclaje conservando clasificaciones y etiquetas.',
+      body: 'Cambie el nombre con F2, mueva dentro de las carpetas registradas o envíe a la papelera de reciclaje. Al cambiar el nombre o mover dentro de las carpetas registradas se conservan clasificaciones y etiquetas.',
     },
     {
       title: 'Hacia otras aplicaciones',

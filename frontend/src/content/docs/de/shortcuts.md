@@ -11,7 +11,7 @@ description: 'Übersicht aller Tastenkombinationen in MediaDeck.'
 | --------------------------------------------------------- | ------------------------------------------------------------- |
 | <kbd>Enter</kbd>                                          | Ausgewählte Datei öffnen                                      |
 | <kbd>F2</kbd>                                             | Ausgewählte Datei umbenennen (Bewertung und Tags bleiben erhalten) |
-| <kbd>Entf</kbd>                                           | Aus Datenbank entfernen (die Datei selbst bleibt erhalten)      |
+| <kbd>Entf</kbd>                                           | Aus Bibliothek entfernen (die Datei selbst bleibt erhalten)     |
 | <kbd>Strg</kbd>+<kbd>F</kbd>                              | Zum Suchfeld wechseln                                         |
 | <kbd>Strg</kbd>+<kbd>T</kbd>                              | Neue Registerkarte                                            |
 | <kbd>Strg</kbd>+<kbd>W</kbd>                              | Registerkarte schließen                                       |

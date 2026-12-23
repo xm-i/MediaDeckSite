@@ -34,7 +34,7 @@ const home: HomeMessages = {
       points: [
         'Tags in Kategorien ordnen und verschachteln (Tier > Katze). Eine Suche nach dem übergeordneten Tag findet auch Dateien mit untergeordneten Tags',
         'Mehrere Dateien gleichzeitig taggen, mit Vorschlägen während der Eingabe',
-        'Bewertungen und Beschreibungen hinzufügen und danach suchen oder sortieren',
+        'Bewertungen und Beschreibungen hinzufügen und danach suchen, nach Bewertung auch sortieren',
       ],
       docsLabel: 'So funktionieren Tags',
       shotAlts: [
@@ -110,7 +110,7 @@ const home: HomeMessages = {
     },
     {
       title: 'Dateivorgänge',
-      body: 'Mit F2 umbenennen, innerhalb der Bibliotheksordner verschieben oder in den Papierkorb verschieben. Bewertungen und Tags bleiben erhalten.',
+      body: 'Mit F2 umbenennen, innerhalb der Bibliotheksordner verschieben oder in den Papierkorb verschieben. Beim Umbenennen und beim Verschieben innerhalb der Bibliotheksordner bleiben Bewertungen und Tags erhalten.',
     },
     {
       title: 'In andere Apps',

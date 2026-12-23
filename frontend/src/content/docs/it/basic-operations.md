@@ -72,9 +72,9 @@ Fare clic con il pulsante destro del mouse su uno o più file selezionati per ac
 | **Rinomina...** (<kbd>F2</kbd>)                | Rinomina il file mantenendo classificazione e tag                                                                                         |
 | **Sposta in...**                               | Sceglie la destinazione dall'albero delle cartelle aggiunte (solo all'interno della raccolta)                                             |
 | **Sposta nel Cestino**                         | Sposta il file nel Cestino di Windows. Il file può essere ripristinato, ma tag e altre informazioni salvate in MediaDeck vanno perduti    |
-| **Rimuovi dal database** (<kbd>Canc</kbd>)     | Rimuove il file dalla raccolta lasciando intatto il file su disco                                                                         |
+| **Rimuovi dalla raccolta** (<kbd>Canc</kbd>)   | Rimuove il file dalla raccolta lasciando intatto il file su disco                                                                         |
 
-Sono inoltre disponibili **Aggiungi ad album**, **Rigenera miniatura...**, **Aggiorna metadati** e **Rielabora**. Trascinando un file in Esplora file o in un'altra applicazione viene creata una copia.
+Sono inoltre disponibili **Aggiungi ad album**, **Rigenera miniatura...**, **Aggiorna solo i metadati** e **Rielabora**. Trascinando un file in Esplora file o in un'altra applicazione viene creata una copia.
 
 ::: figure docs-context-menu
 alt: Menu contestuale di un file

@@ -5,8 +5,8 @@ const changelog: ChangelogMessages = {
   lead: 'MediaDeck の各バージョンで追加・変更された内容です。',
   released: (date) => `${date} 公開`,
   onGitHub: 'GitHub で見る',
-  untranslatedEnOnly: 'この版の更新内容は英語のみです。',
-  untranslatedJaOnly: 'この版の更新内容は日本語のみです。',
+  untranslatedEnOnly: 'このバージョンの更新内容は英語のみです。',
+  untranslatedJaOnly: 'このバージョンの更新内容は日本語のみです。',
 }
 
 export default changelog

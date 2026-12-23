@@ -65,9 +65,9 @@ const faq: FaqMessages = {
         },
         {
           id: 'delete',
-          q: 'Qual é a diferença entre “Remover do banco de dados” e “Mover para a Lixeira”?',
+          q: 'Qual é a diferença entre “Remover da biblioteca” e “Mover para a Lixeira”?',
           a: [
-            '“Remover do banco de dados” (tecla Delete) remove apenas o registro da biblioteca e mantém o arquivo no disco. “Mover para a Lixeira” envia o arquivo para a Lixeira do Windows. Nos dois casos, as marcas, classificações e outras informações salvas no MediaDeck são perdidas.',
+            '“Remover da biblioteca” (tecla Delete) remove apenas o registro da biblioteca e mantém o arquivo no disco. “Mover para a Lixeira” envia o arquivo para a Lixeira do Windows. Nos dois casos, as marcas, classificações e outras informações salvas no MediaDeck são perdidas.',
           ],
         },
         {

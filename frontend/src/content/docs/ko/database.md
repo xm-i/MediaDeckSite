@@ -71,7 +71,7 @@ caption: 데이터베이스 버전 {version}의 테이블과 관계. 다이어�
 
 | 열 | 내용 |
 | --- | --- |
-| `MediaItems.Metadata` | 파일에서 읽은 메타데이터. `{"Entries":[{"Key":"…","Value":"…"}]}` 형식이며 값은 모두 문자열입니다. **메타데이터 업데이트**로 다시 읽으면 덮어씁니다 |
+| `MediaItems.Metadata` | 파일에서 읽은 메타데이터. `{"Entries":[{"Key":"…","Value":"…"}]}` 형식이며 값은 모두 문자열입니다. **메타데이터만 업데이트**로 다시 읽으면 덮어씁니다 |
 | `MediaItems.AdditionalInfo` | 현재는 사용하지 않습니다 |
 | `Albums.SmartSearchConditionJson` | 스마트 앨범의 검색 조건. NULL이면 일반 앨범입니다. 형식은 MediaDeck 내부용이며 버전에 따라 바뀔 수 있으므로 편집하지 마세요. 스마트 앨범에는 `MediaItemAlbums`의 행이 없으며, 파일은 검색 조건으로 모읍니다 |
 

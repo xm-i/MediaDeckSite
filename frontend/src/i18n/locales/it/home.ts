@@ -34,7 +34,7 @@ const home: HomeMessages = {
       points: [
         'Organizzare i tag in categorie e gerarchie (Animale > Gatto): cercando il tag padre si trovano anche i file con i tag figli',
         'Assegnare tag a più file contemporaneamente, con suggerimenti durante la digitazione',
-        "Aggiungere classificazioni e descrizioni per cercarle e usarle nell'ordinamento",
+        'Aggiungere classificazioni e descrizioni da usare nella ricerca e ordinare per classificazione',
       ],
       docsLabel: 'Come funzionano i tag',
       shotAlts: [
@@ -108,7 +108,7 @@ const home: HomeMessages = {
     },
     {
       title: 'Operazioni sui file',
-      body: 'Rinominare con F2, spostare tra le cartelle aggiunte o spostare nel Cestino. Classificazioni e tag vengono mantenuti.',
+      body: 'Rinominare con F2, spostare tra le cartelle aggiunte o spostare nel Cestino. Rinominando o spostando tra le cartelle aggiunte, classificazioni e tag vengono mantenuti.',
     },
     {
       title: 'Verso altre app',

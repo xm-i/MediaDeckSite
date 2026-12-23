@@ -11,7 +11,7 @@ description: Lista de todos os atalhos de teclado disponíveis no MediaDeck.
 | --------------------------------------------------------- | ------------------------------------------------------------------------ |
 | <kbd>Enter</kbd>                                          | Abrir o arquivo selecionado                                              |
 | <kbd>F2</kbd>                                             | Renomear o arquivo selecionado (classificação e marcas são mantidas)     |
-| <kbd>Delete</kbd>                                         | Remover do banco de dados (o arquivo em si é mantido)                    |
+| <kbd>Delete</kbd>                                         | Remover da biblioteca (o arquivo em si é mantido)                        |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd>                              | Ir para a barra de pesquisa                                              |
 | <kbd>Ctrl</kbd>+<kbd>T</kbd>                              | Nova guia                                                                |
 | <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | Fechar a guia                                                            |

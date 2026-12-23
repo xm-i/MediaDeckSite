@@ -35,7 +35,7 @@ const home: HomeMessages = {
       points: [
         'Classez vos étiquettes par catégorie et imbriquez-les (Animal > Chat). Rechercher le parent trouve aussi les fichiers portant ses étiquettes enfants',
         'Ajoutez des étiquettes à plusieurs fichiers à la fois, avec suggestions pendant la saisie',
-        'Ajoutez un classement et des notes pour effectuer vos recherches et vos tris',
+        'Ajoutez un classement et une description pour vos recherches, et triez par classement',
       ],
       docsLabel: 'Comment fonctionnent les étiquettes',
       shotAlts: [
@@ -109,7 +109,7 @@ const home: HomeMessages = {
     },
     {
       title: 'Opérations sur les fichiers',
-      body: 'Renommez avec F2, déplacez vers un dossier ajouté ou envoyez vers la Corbeille. Classements et étiquettes sont conservés.',
+      body: 'Renommez avec F2, déplacez vers un dossier ajouté ou envoyez vers la Corbeille. Classements et étiquettes sont conservés lors d’un renommage ou d’un déplacement vers un dossier ajouté.',
     },
     {
       title: 'Vers d’autres applications',

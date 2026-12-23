@@ -72,9 +72,9 @@ Per Rechtsklick auf eine oder mehrere ausgewählte Dateien stehen folgende Aktio
 | **Umbenennen...** (<kbd>F2</kbd>)               | Benennt die Datei um. Bewertung und Tags bleiben erhalten                                                                               |
 | **Verschieben nach...**                         | Wählen Sie einen Zielordner aus Ihren Bibliotheksordnern (nur innerhalb der Bibliothek)                                                 |
 | **In den Papierkorb verschieben**               | Verschiebt die Datei in den Windows-Papierkorb. Die Datei lässt sich wiederherstellen, Tags und weitere Infos in MediaDeck gehen jedoch verloren |
-| **Aus Datenbank entfernen** (<kbd>Entf</kbd>)   | Entfernt die Datei aus der Bibliothek. Die Datei selbst bleibt erhalten                                                                 |
+| **Aus Bibliothek entfernen** (<kbd>Entf</kbd>)  | Entfernt die Datei aus der Bibliothek. Die Datei selbst bleibt erhalten                                                                 |
 
-Außerdem gibt es **Zu Album hinzufügen**, **Miniaturansicht neu erstellen...**, **Metadaten aktualisieren** und **Erneut analysieren**. Durch Ziehen in den Explorer oder andere Apps werden Dateien kopiert.
+Außerdem gibt es **Zu Album hinzufügen**, **Miniaturansicht neu erstellen...**, **Nur Metadaten aktualisieren** und **Erneut analysieren**. Durch Ziehen in den Explorer oder andere Apps werden Dateien kopiert.
 
 ::: figure docs-context-menu
 alt: Kontextmenü einer Datei

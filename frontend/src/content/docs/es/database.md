@@ -71,7 +71,7 @@ En `Tags`, `ParentTagId` es el `TagId` de la etiqueta principal, o NULL en una e
 
 | Columna | Contenido |
 | --- | --- |
-| `MediaItems.Metadata` | Metadatos leídos del archivo, con la forma `{"Entries":[{"Key":"…","Value":"…"}]}`. Todos los valores son cadenas. Se reescribe al volver a leerlos con **Actualizar metadatos** |
+| `MediaItems.Metadata` | Metadatos leídos del archivo, con la forma `{"Entries":[{"Key":"…","Value":"…"}]}`. Todos los valores son cadenas. Se reescribe al volver a leerlos con **Actualizar solo los metadatos** |
 | `MediaItems.AdditionalInfo` | No se usa por ahora |
 | `Albums.SmartSearchConditionJson` | Condiciones de búsqueda de un álbum inteligente. NULL indica un álbum normal. El formato es interno de MediaDeck y puede cambiar entre versiones, así que no lo edite. Los álbumes inteligentes no tienen filas en `MediaItemAlbums`; sus archivos se reúnen con las condiciones de búsqueda |
 

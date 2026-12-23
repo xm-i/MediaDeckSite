@@ -71,7 +71,7 @@ In `Tags` ist `ParentTagId` die `TagId` des übergeordneten Tags oder NULL bei e
 
 | Spalte | Inhalt |
 | --- | --- |
-| `MediaItems.Metadata` | Aus der Datei gelesene Metadaten in der Form `{"Entries":[{"Key":"…","Value":"…"}]}`. Alle Werte sind Zeichenfolgen. Wird beim erneuten Einlesen mit **Metadaten aktualisieren** überschrieben |
+| `MediaItems.Metadata` | Aus der Datei gelesene Metadaten in der Form `{"Entries":[{"Key":"…","Value":"…"}]}`. Alle Werte sind Zeichenfolgen. Wird beim erneuten Einlesen mit **Nur Metadaten aktualisieren** überschrieben |
 | `MediaItems.AdditionalInfo` | Derzeit nicht verwendet |
 | `Albums.SmartSearchConditionJson` | Suchbedingungen eines intelligenten Albums. NULL bedeutet ein normales Album. Das Format ist intern für MediaDeck und kann sich zwischen Versionen ändern, bearbeiten Sie es daher nicht. Intelligente Alben haben keine Zeilen in `MediaItemAlbums`; ihre Dateien werden über die Suchbedingungen gesammelt |
 

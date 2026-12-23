@@ -71,7 +71,7 @@ In `Tags`, `ParentTagId` is the `TagId` of the parent tag, or NULL for a top-lev
 
 | Column | Contents |
 | --- | --- |
-| `MediaItems.Metadata` | Metadata read from the file, in the form `{"Entries":[{"Key":"…","Value":"…"}]}`. All values are strings. It is rewritten when you reread it with **Update metadata** |
+| `MediaItems.Metadata` | Metadata read from the file, in the form `{"Entries":[{"Key":"…","Value":"…"}]}`. All values are strings. It is rewritten when you reread it with **Update metadata only** |
 | `MediaItems.AdditionalInfo` | Not used at the moment |
 | `Albums.SmartSearchConditionJson` | Search conditions of a smart album. NULL means a regular album. The format is internal to MediaDeck and can change between versions, so do not edit it. Smart albums have no rows in `MediaItemAlbums`; their files are gathered by the search conditions |
 

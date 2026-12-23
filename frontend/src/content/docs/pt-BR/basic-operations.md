@@ -72,9 +72,9 @@ Clique com o botão direito em um arquivo (ou em vários selecionados) para aces
 | **Renomear...** (<kbd>F2</kbd>)                           | Altera o nome do arquivo; classificação e marcas são preservadas                                                                    |
 | **Mover para...**                                         | Escolhe um destino na árvore de pastas adicionadas (apenas dentro da biblioteca)                                                    |
 | **Mover para a Lixeira**                                  | Envia o arquivo para a Lixeira do Windows; o arquivo pode ser restaurado, mas as marcas e informações no MediaDeck são perdidas     |
-| **Remover do banco de dados** (<kbd>Delete</kbd>)         | Remove o registro da biblioteca; o arquivo no disco permanece intacto                                                               |
+| **Remover da biblioteca** (<kbd>Delete</kbd>)             | Remove o registro da biblioteca; o arquivo no disco permanece intacto                                                               |
 
-Também há **Adicionar ao álbum**, **Regenerar miniatura...**, **Atualizar metadados** e **Analisar novamente**. Arraste arquivos para o Explorador de Arquivos ou outro aplicativo para copiá-los.
+Também há **Adicionar ao álbum**, **Regenerar miniatura...**, **Atualizar somente os metadados** e **Analisar novamente**. Arraste arquivos para o Explorador de Arquivos ou outro aplicativo para copiá-los.
 
 ::: figure docs-context-menu
 alt: Menu de contexto exibido ao clicar com o botão direito em um arquivo

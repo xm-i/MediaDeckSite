@@ -31,7 +31,7 @@ items:
 | **Description** | A free-form note. Search it with `prop.Description`                                                 |
 | **Tags**        | See [Tags](/docs/tags)                                                                              |
 
-Changes are saved right away. Select several files to change their rating, description, or tags together; fields that differ between them show "(Multiple values)".
+Changes are saved right away. Select several files to change their rating or tags together (the description can only be edited when a single file is selected). Properties that differ between them are shown as totals, ranges, or a count for each value.
 
 ## Date taken and camera
 
@@ -41,7 +41,7 @@ Changes are saved right away. Select several files to change their rating, descr
 
 ## Reading metadata again
 
-After editing a file, choose **Update metadata** in its right-click menu to read it again. A location you set by hand on the map is kept.
+After editing a file, choose **Update metadata only** in its right-click menu to read it again. A location you set by hand on the map is kept.
 
 ## Read errors
 

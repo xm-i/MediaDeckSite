@@ -31,7 +31,7 @@ items:
 | **Descrição**      | Nota livre; pesquisável com `prop.Description`                                                                         |
 | **Marcas**         | Consulte [Marcas](/docs/tags)                                                                                          |
 
-As alterações são salvas imediatamente. Ao selecionar vários arquivos, você pode editar classificação, descrição e marcas de todos de uma vez; campos com valores diferentes mostram “(Vários valores)”.
+As alterações são salvas imediatamente. Ao selecionar vários arquivos, você pode editar a classificação e as marcas de todos de uma vez (a descrição só pode ser editada com um único arquivo selecionado). Informações diferentes entre os arquivos aparecem como total, intervalo ou número de arquivos por valor.
 
 ## Data da foto e câmera
 
@@ -41,7 +41,7 @@ As alterações são salvas imediatamente. Ao selecionar vários arquivos, você
 
 ## Atualizar metadados
 
-Depois de editar um arquivo fora do app, escolha **Atualizar metadados** no menu de contexto para reler suas informações. Locais definidos manualmente no mapa são mantidos.
+Depois de editar um arquivo fora do app, escolha **Atualizar somente os metadados** no menu de contexto para reler suas informações. Locais definidos manualmente no mapa são mantidos.
 
 ## Erros de leitura
 

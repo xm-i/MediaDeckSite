@@ -72,9 +72,9 @@ Haga clic con el botón derecho en un archivo (o en varios seleccionados a la ve
 | **Cambiar nombre...** (<kbd>F2</kbd>)            | Cambia el nombre del archivo conservando su clasificación y sus etiquetas                                                         |
 | **Mover a...**                                   | Permite elegir una carpeta de destino del árbol de carpetas registradas (solo dentro de la biblioteca)                            |
 | **Mover a la papelera de reciclaje**             | Envía el archivo a la papelera de reciclaje de Windows. Puede restaurarlo, pero se perderán las etiquetas y demás datos en MediaDeck |
-| **Quitar de la base de datos** (<kbd>Supr</kbd>) | Quita el archivo de la biblioteca sin borrar el archivo original                                                                  |
+| **Quitar de la biblioteca** (<kbd>Supr</kbd>)    | Quita el archivo de la biblioteca sin borrar el archivo original                                                                  |
 
-También dispone de **Agregar al álbum**, **Regenerar miniatura...**, **Actualizar metadatos** y **Volver a analizar**. Puede arrastrar archivos al Explorador u otras aplicaciones para copiarlos.
+También dispone de **Agregar al álbum**, **Regenerar miniatura...**, **Actualizar solo los metadatos** y **Volver a analizar**. Puede arrastrar archivos al Explorador u otras aplicaciones para copiarlos.
 
 ::: figure docs-context-menu
 alt: Menú contextual de un archivo

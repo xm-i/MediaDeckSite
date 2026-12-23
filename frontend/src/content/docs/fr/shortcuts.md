@@ -11,7 +11,7 @@ description: Liste de tous les raccourcis clavier disponibles dans MediaDeck.
 | --------------------------------------------------------- | ------------------------------------------------------------- |
 | <kbd>Enter</kbd>                                          | Ouvrir le fichier sélectionné                                 |
 | <kbd>F2</kbd>                                             | Renommer le fichier sélectionné (classement et étiquettes conservés) |
-| <kbd>Suppr</kbd>                                          | Supprimer de la base de données (le fichier est conservé)     |
+| <kbd>Suppr</kbd>                                          | Retirer de la bibliothèque (le fichier est conservé)          |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd>                              | Accéder à la barre de recherche                               |
 | <kbd>Ctrl</kbd>+<kbd>T</kbd>                              | Nouvel onglet                                                 |
 | <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | Fermer l’onglet                                               |

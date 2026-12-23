@@ -31,7 +31,7 @@ items:
 | **Descrizione**         | Nota libera, ricercabile con `prop.Description`                                                                 |
 | **Tag**                 | Vedere [Tag](/docs/tags)                                                                                        |
 
-Le modifiche vengono salvate immediatamente. Selezionando più file si possono modificare insieme classificazione, descrizione e tag; i campi con valori differenti mostrano “(Più valori)”.
+Le modifiche vengono salvate immediatamente. Selezionando più file si possono modificare insieme classificazione e tag (la descrizione è modificabile solo con un singolo file selezionato). Le informazioni che differiscono vengono mostrate come totale, intervallo o numero di file per valore.
 
 ## Data acquisizione e fotocamera
 
@@ -41,7 +41,7 @@ Le modifiche vengono salvate immediatamente. Selezionando più file si possono m
 
 ## Aggiornare i metadati
 
-Dopo aver modificato un file, scegliere **Aggiorna metadati** nel menu contestuale per rileggerne le informazioni. Le coordinate impostate manualmente sulla mappa vengono mantenute.
+Dopo aver modificato un file, scegliere **Aggiorna solo i metadati** nel menu contestuale per rileggerne le informazioni. Le coordinate impostate manualmente sulla mappa vengono mantenute.
 
 ## Errori di lettura
 
