@@ -75,7 +75,7 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
 - `MediaDeckSite.sln` — .NET ソリューションファイル
 - `frontend/` — Vue 3 + Vite フロントエンド
   - `frontend/index.html` — エントリー HTML（`lang="ja"`、`color-scheme: light dark`、Windows 以外向けに Google Fonts `Noto Sans JP` を読み込み）
-  - `frontend/vite.config.ts` — Vite 設定（`plugins/vite-plugin-docs-markdown.ts`、`/api` を `http://localhost:5000` へプロキシ、vite-ssg の `ssgOptions`、hreflang 付き `sitemap.xml` の書き出し）
+  - `frontend/vite.config.ts` — Vite 設定（`plugins/vite-plugin-docs-markdown.ts`、`/api` を `http://localhost:5000` へプロキシ、vite-ssg の `ssgOptions`、hreflang 付き `sitemap.xml` の書き出し、配布する JS に含まれるライブラリのライセンス文の `licenses.txt` への書き出し）
   - `frontend/plugins/vite-plugin-docs-markdown.ts` — `src/content/(docs|pages)/<locale>/*.md` を Vue SFC へ変換し（`::: figure` / `::: note` 展開、内部リンクの言語プレフィックス自動付与、`{{` エスケープ）、frontmatter を `virtual:content-meta/<locale>` として公開する Vite プラグイン
   - `frontend/scripts/check-i18n.mjs` — 多言語辞書・Markdown・図版座標・内部リンク・見出し数・技術トークンの整合性を検証するスクリプト（`npm run check:i18n`）
   - `frontend/scripts/check-db-schema.mjs` — ER 図（`src/docs/db-schema/`）が MediaDeck 本体の `DatabaseMigrationRegistry.LatestVersion` と `MediaDeckDbContext` の `DbSet` に追いついているかを検証するスクリプト（`npm run check:db-schema`、CI で実行）

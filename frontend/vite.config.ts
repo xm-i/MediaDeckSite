@@ -81,6 +81,17 @@ export default defineConfig({
       },
     },
   },
+  build: {
+    // 配布する JS に含まれるライブラリ（vue など）の著作権表示とライセンス文を /licenses.txt に書き出し、
+    // 入口の JS にその場所を書く（MIT などは、コピーに著作権表示とライセンス文を含めることが条件のため）
+    license: { fileName: 'licenses.txt' },
+    rolldownOptions: {
+      output: {
+        postBanner: (chunk) =>
+          chunk.isEntry ? `/* Licenses of bundled libraries: ${SITE_URL}/licenses.txt */` : '',
+      },
+    },
+  },
   ssgOptions: {
     script: 'async',
     formatting: 'none',
