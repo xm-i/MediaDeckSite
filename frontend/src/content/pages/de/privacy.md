@@ -2,10 +2,10 @@
 title: Datenschutz
 description: 'Welche Informationen die MediaDeck-App und diese Website verarbeiten, einschließlich Feedback und Netzwerkverbindungen.'
 lead: 'Hier erfahren Sie, welche Informationen die MediaDeck-App und diese Website (mediadeck.xm-i.net) verarbeiten.'
-lastUpdated: '2026-12-21'
+lastUpdated: '2026-12-23'
 ---
 
-Zuletzt aktualisiert: 2026-12-21
+Zuletzt aktualisiert: 2026-12-23
 
 Diese Seite ist eine Übersetzung des japanischen Originals. Bei Abweichungen ist die japanische Fassung maßgeblich.
 
@@ -17,7 +17,7 @@ Die App stellt nur in den folgenden Fällen eine Internetverbindung her:
 
 | Verbindung      | Übermittelte Daten                                                                                                                                                                                                                                                                                                  |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Update-Prüfung  | Die portable Version fragt GitHub und die Microsoft Store-Version den Store an, ob eine neue Version verfügbar ist (dabei wird die App-Version gesendet). Die Versionshinweise laden beide Varianten von GitHub. Es werden keine Bibliotheksdaten gesendet.                                                            |
+| Update-Prüfung  | Die portable Version fragt GitHub und die Microsoft Store-Version den Store an, ob eine neue Version verfügbar ist (dabei wird die App-Version gesendet). Die Versionshinweise laden beide Varianten von GitHub. Wird die App in einer anderen Sprache als Englisch oder Japanisch angezeigt, ruft sie die Versionshinweise in dieser Sprache ab, sodass GitHub auch die Anzeigesprache erfährt. Es werden keine Bibliotheksdaten gesendet. |
 | Kartenansicht   | Kartenbilder werden von den OpenStreetMap-Kachelservern geladen. Da die Kacheln für den angezeigten Bereich angefordert werden, sind Ihre IP-Adresse und dieser Ausschnitt für OpenStreetMap sichtbar ([Datenschutzerklärung der OpenStreetMap Foundation](https://osmfoundation.org/wiki/Privacy_Policy)). Ihre Fotos und deren Standortdaten werden nicht gesendet. |
 | Feedback senden | Erst wenn Sie auf „Senden“ klicken, werden die unten unter „Beim Feedback erfasste Informationen“ genannten Daten an den Entwickler übermittelt.                                                                                                                                                                     |
 

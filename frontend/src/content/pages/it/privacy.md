@@ -2,10 +2,10 @@
 title: Informativa sulla privacy
 description: 'Informazioni gestite dall''app MediaDeck e dal sito web (feedback ricevuti e connessioni di rete).'
 lead: 'Questa informativa descrive quali dati vengono gestiti da MediaDeck (l''app) e da questo sito web (mediadeck.xm-i.net).'
-lastUpdated: '2026-12-21'
+lastUpdated: '2026-12-23'
 ---
 
-Ultimo aggiornamento: 2026-12-21
+Ultimo aggiornamento: 2026-12-23
 
 Questa pagina è una traduzione dell'originale giapponese. In caso di discrepanze, prevale la versione giapponese.
 
@@ -17,7 +17,7 @@ L'applicazione si connette a Internet solo nei seguenti casi:
 
 | Connessione        | Dati inviati                                                                                                                                                                                                                                                                                                           |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Verifica aggiornamenti | Per controllare la disponibilità di nuove versioni, la versione portabile contatta GitHub e quella Microsoft Store contatta lo Store (inviando la versione dell'app). Entrambe recuperano le note sulla versione da GitHub. Nessun dato della raccolta viene inviato.                                                 |
+| Verifica aggiornamenti | Per controllare la disponibilità di nuove versioni, la versione portabile contatta GitHub e quella Microsoft Store contatta lo Store (inviando la versione dell'app). Entrambe recuperano le note sulla versione da GitHub. Se l'app è visualizzata in una lingua diversa dall'inglese o dal giapponese, richiede le note in quella lingua, quindi GitHub viene a conoscenza anche della lingua di visualizzazione. Nessun dato della raccolta viene inviato. |
 | Vista mappa        | Le immagini della mappa vengono scaricate dai server di tile di OpenStreetMap. Poiché vengono richieste le immagini dell'area visibile, l'indirizzo IP e tale area sono visibili a OpenStreetMap ([informativa sulla privacy di OpenStreetMap Foundation](https://osmfoundation.org/wiki/Privacy_Policy)). Foto e coordinate esatte non vengono inviate. |
 | Invio di feedback  | Solo quando si fa clic su “Invia”, le informazioni elencate in “Informazioni ricevute tramite feedback” vengono trasmesse allo sviluppatore.                                                                                                                                                                           |
 
