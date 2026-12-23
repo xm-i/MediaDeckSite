@@ -41,7 +41,7 @@ caption: データベース バージョン {version} のテーブルと関係�
 | テーブル                                                                     | 内容                                                                                                    |
 | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | `MediaItems`                                                                 | ライブラリに登録したファイル 1 件ごとの行。パス・サイズ・解像度・日時・評価・説明・ハッシュ・位置など |
-| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | 種類ごとの追加情報（`MediaItems` と 1 対 1。サムネイルに使う再生位置・ページ・中のファイルなど）       |
+| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | 種類ごとの追加情報（`MediaItems` と 1 対 1。サムネイルに使う再生位置・ページ・中のファイル、動画の再生をやめた位置など） |
 | `Positions`                                                                  | 位置（緯度と経度の組）と表示名                                                                          |
 | `PositionAddresses` / `PositionNameDetails`                                  | 位置の住所と名前の詳細（取得していない位置では行がありません）                                          |
 | `Tags`                                                                       | タグ（名前・読み・説明・分類・親タグ）                                                                  |
@@ -104,5 +104,6 @@ MediaDeck を更新すると、テーブルや列が増えることがありま�
 | 9          | `VideoFiles` にサムネイルの再生位置（`ThumbnailTime`）を追加                            |
 | 10         | `PdfFiles` と `ArchiveFiles` を追加                                                     |
 | 11         | `FolderGroupFiles` を追加                                                               |
+| 12         | `VideoFiles` に再生をやめた位置（`ResumeTime`）を追加                                   |
 
 古いバージョンから更新したデータベースでは、新しく作ったデータベースと比べて、制約やインデックスの細かい定義が少し違うことがあります。正確な定義は `SELECT sql FROM sqlite_master;` で確かめてください。

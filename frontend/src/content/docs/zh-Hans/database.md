@@ -41,7 +41,7 @@ caption: 数据库版本 {version} 的表与关系。点击图可按原始尺寸
 | 表 | 内容 |
 | --- | --- |
 | `MediaItems` | 媒体库中登记的每个文件一行。路径、大小、分辨率、日期时间、评分、说明、哈希、位置等 |
-| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | 各类型的附加信息（与 `MediaItems` 一对一。用作缩略图的播放位置、页码、内部文件等） |
+| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | 各类型的附加信息（与 `MediaItems` 一对一。用作缩略图的播放位置、页码、内部文件，以及视频停止播放的位置等） |
 | `Positions` | 位置（纬度与经度的组合）及其显示名称 |
 | `PositionAddresses` / `PositionNameDetails` | 位置的地址与名称详情（未获取的位置没有行） |
 | `Tags` | 标签（名称、读音、说明、类别、父标签） |
@@ -104,5 +104,6 @@ caption: 数据库版本 {version} 的表与关系。点击图可按原始尺寸
 | 9 | 为 `VideoFiles` 添加缩略图的播放位置（`ThumbnailTime`） |
 | 10 | 添加 `PdfFiles` 和 `ArchiveFiles` |
 | 11 | 添加 `FolderGroupFiles` |
+| 12 | 为 `VideoFiles` 添加停止播放的位置（`ResumeTime`） |
 
 从旧版本更新而来的数据库，与新建的数据库相比，约束和索引的细节定义可能略有不同。准确的定义请用 `SELECT sql FROM sqlite_master;` 查看。

@@ -41,7 +41,7 @@ caption: Tables et relations de la version {version} de la base de données. Cli
 | Table | Contenu |
 | --- | --- |
 | `MediaItems` | Une ligne par fichier enregistré dans la bibliothèque: chemin, taille, résolution, dates, classement, description, hachages, lieu, etc. |
-| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | Informations supplémentaires par type (relation un-à-un avec `MediaItems`, par exemple la position de lecture, la page ou le fichier intérieur utilisé pour la miniature) |
+| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | Informations supplémentaires par type (relation un-à-un avec `MediaItems`, par exemple la position de lecture, la page ou le fichier intérieur utilisé pour la miniature, et la position où la lecture de la vidéo a été arrêtée) |
 | `Positions` | Lieux (une paire latitude et longitude) et leur nom affiché |
 | `PositionAddresses` / `PositionNameDetails` | Adresse et détails du nom d’un lieu (les lieux qui n’ont pas été recherchés n’ont pas de lignes) |
 | `Tags` | Étiquettes (nom, prononciation, description, catégorie, étiquette parente) |
@@ -104,5 +104,6 @@ Une mise à jour de MediaDeck peut ajouter des tables ou des colonnes. Dans ce c
 | 9 | Ajout à `VideoFiles` de la position de lecture de la miniature (`ThumbnailTime`) |
 | 10 | Ajout de `PdfFiles` et `ArchiveFiles` |
 | 11 | Ajout de `FolderGroupFiles` |
+| 12 | Ajout à `VideoFiles` de la position où la lecture a été arrêtée (`ResumeTime`) |
 
 Une base de données mise à jour depuis une ancienne version peut différer légèrement d’une base nouvellement créée dans le détail des contraintes et des index. Consultez les définitions exactes avec `SELECT sql FROM sqlite_master;`.

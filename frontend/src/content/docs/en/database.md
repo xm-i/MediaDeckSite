@@ -41,7 +41,7 @@ caption: Tables and relationships in database version {version}. Click the diagr
 | Table | Contents |
 | --- | --- |
 | `MediaItems` | One row per file registered in the library: path, size, resolution, dates, rating, description, hashes, location, and more |
-| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | Extra information per type (one-to-one with `MediaItems`, such as the playback position, page, or inner file used for the thumbnail) |
+| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | Extra information per type (one-to-one with `MediaItems`, such as the playback position, page, or inner file used for the thumbnail, and where video playback was stopped) |
 | `Positions` | Locations (a latitude and longitude pair) and their display names |
 | `PositionAddresses` / `PositionNameDetails` | Address and name details for a location (locations that have not been looked up have no rows) |
 | `Tags` | Tags (name, reading, description, category, parent tag) |
@@ -104,5 +104,6 @@ Updating MediaDeck may add tables or columns. When it does, MediaDeck first make
 | 9 | Added the thumbnail playback position (`ThumbnailTime`) to `VideoFiles` |
 | 10 | Added `PdfFiles` and `ArchiveFiles` |
 | 11 | Added `FolderGroupFiles` |
+| 12 | Added the position where playback was stopped (`ResumeTime`) to `VideoFiles` |
 
 A database updated from an older version may differ slightly from a newly created one in the details of constraints and indexes. Check the exact definitions with `SELECT sql FROM sqlite_master;`.

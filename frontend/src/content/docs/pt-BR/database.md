@@ -41,7 +41,7 @@ caption: Tabelas e relações da versão {version} do banco de dados. Clique no 
 | Tabela | Conteúdo |
 | --- | --- |
 | `MediaItems` | Uma linha por arquivo registrado na biblioteca: caminho, tamanho, resolução, datas, classificação, descrição, hashes, local e mais |
-| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | Informações adicionais por tipo (um para um com `MediaItems`, como a posição de reprodução, a página ou o arquivo interno usado na miniatura) |
+| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | Informações adicionais por tipo (um para um com `MediaItems`, como a posição de reprodução, a página ou o arquivo interno usado na miniatura, e a posição em que a reprodução do vídeo parou) |
 | `Positions` | Locais (um par de latitude e longitude) e o nome exibido |
 | `PositionAddresses` / `PositionNameDetails` | Endereço e detalhes do nome de um local (locais que não foram consultados não têm linhas) |
 | `Tags` | Marcas (nome, pronúncia, descrição, categoria, marca pai) |
@@ -104,5 +104,6 @@ Atualizar o MediaDeck pode adicionar tabelas ou colunas. Quando isso acontece, o
 | 9 | Posição de reprodução da miniatura (`ThumbnailTime`) adicionada a `VideoFiles` |
 | 10 | `PdfFiles` e `ArchiveFiles` adicionadas |
 | 11 | `FolderGroupFiles` adicionada |
+| 12 | Posição em que a reprodução parou (`ResumeTime`) adicionada a `VideoFiles` |
 
 Um banco de dados atualizado a partir de uma versão antiga pode diferir um pouco de um recém-criado nos detalhes de restrições e índices. Consulte as definições exatas com `SELECT sql FROM sqlite_master;`.
