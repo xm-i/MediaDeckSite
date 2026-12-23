@@ -41,7 +41,7 @@ caption: Tabellen und Beziehungen der Datenbankversion {version}. Klicken Sie au
 | Tabelle | Inhalt |
 | --- | --- |
 | `MediaItems` | Eine Zeile pro Datei in der Bibliothek: Pfad, Größe, Auflösung, Datumsangaben, Bewertung, Beschreibung, Hashes, Ort und mehr |
-| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | Zusätzliche Angaben je Typ (1:1 zu `MediaItems`, etwa die Wiedergabeposition, Seite oder innere Datei für die Miniaturansicht) |
+| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | Zusätzliche Angaben je Typ (1:1 zu `MediaItems`, etwa die Wiedergabeposition, Seite oder innere Datei für die Miniaturansicht und die Position, an der die Videowiedergabe beendet wurde) |
 | `Positions` | Orte (ein Paar aus Breiten- und Längengrad) und ihre Anzeigenamen |
 | `PositionAddresses` / `PositionNameDetails` | Adresse und Namensdetails eines Ortes (Orte, die nicht abgefragt wurden, haben keine Zeilen) |
 | `Tags` | Tags (Name, Aussprache, Beschreibung, Kategorie, übergeordnetes Tag) |
@@ -104,5 +104,6 @@ Ein Update von MediaDeck kann Tabellen oder Spalten hinzufügen. In diesem Fall 
 | 9 | Wiedergabeposition der Miniaturansicht (`ThumbnailTime`) zu `VideoFiles` hinzugefügt |
 | 10 | `PdfFiles` und `ArchiveFiles` hinzugefügt |
 | 11 | `FolderGroupFiles` hinzugefügt |
+| 12 | Position, an der die Wiedergabe beendet wurde (`ResumeTime`), zu `VideoFiles` hinzugefügt |
 
 Eine Datenbank, die von einer älteren Version aktualisiert wurde, kann sich in Details der Einschränkungen und Indizes leicht von einer neu erstellten unterscheiden. Die genauen Definitionen sehen Sie mit `SELECT sql FROM sqlite_master;`.

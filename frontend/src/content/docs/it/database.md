@@ -41,7 +41,7 @@ caption: Tabelle e relazioni della versione {version} del database. Fare clic su
 | Tabella | Contenuto |
 | --- | --- |
 | `MediaItems` | Una riga per ogni file registrato nella raccolta: percorso, dimensione, risoluzione, date, classificazione, descrizione, hash, posizione e altro |
-| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | Informazioni aggiuntive per tipo (uno a uno con `MediaItems`, ad esempio la posizione di riproduzione, la pagina o il file interno usato per la miniatura) |
+| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | Informazioni aggiuntive per tipo (uno a uno con `MediaItems`, ad esempio la posizione di riproduzione, la pagina o il file interno usato per la miniatura, e la posizione in cui la riproduzione del video è stata interrotta) |
 | `Positions` | Posizioni (una coppia di latitudine e longitudine) e il relativo nome visualizzato |
 | `PositionAddresses` / `PositionNameDetails` | Indirizzo e dettagli del nome di una posizione (le posizioni non ancora cercate non hanno righe) |
 | `Tags` | Tag (nome, pronuncia, descrizione, categoria, tag padre) |
@@ -104,5 +104,6 @@ Un aggiornamento di MediaDeck può aggiungere tabelle o colonne. In questo caso,
 | 9 | Aggiunta a `VideoFiles` la posizione di riproduzione della miniatura (`ThumbnailTime`) |
 | 10 | Aggiunte `PdfFiles` e `ArchiveFiles` |
 | 11 | Aggiunta `FolderGroupFiles` |
+| 12 | Aggiunta a `VideoFiles` la posizione in cui la riproduzione è stata interrotta (`ResumeTime`) |
 
 Un database aggiornato da una versione precedente può differire leggermente da uno appena creato nei dettagli di vincoli e indici. Le definizioni esatte si possono verificare con `SELECT sql FROM sqlite_master;`.

@@ -41,7 +41,7 @@ caption: 資料庫版本 {version} 的資料表與關聯。按一下圖即可以
 | 資料表 | 內容 |
 | --- | --- |
 | `MediaItems` | 媒體庫中登錄的每個檔案一列。路徑、大小、解析度、日期時間、評等、描述、雜湊、位置等 |
-| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | 各類型的附加資訊（與 `MediaItems` 一對一。用於縮圖的播放位置、頁碼、內部檔案等） |
+| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | 各類型的附加資訊（與 `MediaItems` 一對一。用於縮圖的播放位置、頁碼、內部檔案，以及影片停止播放的位置等） |
 | `Positions` | 位置（緯度與經度的組合）及其顯示名稱 |
 | `PositionAddresses` / `PositionNameDetails` | 位置的地址與名稱詳細資料（尚未取得的位置沒有資料列） |
 | `Tags` | 標籤（名稱、讀音、描述、類別、上層標籤） |
@@ -104,5 +104,6 @@ caption: 資料庫版本 {version} 的資料表與關聯。按一下圖即可以
 | 9 | 為 `VideoFiles` 新增縮圖的播放位置（`ThumbnailTime`） |
 | 10 | 新增 `PdfFiles` 與 `ArchiveFiles` |
 | 11 | 新增 `FolderGroupFiles` |
+| 12 | 為 `VideoFiles` 新增停止播放的位置（`ResumeTime`） |
 
 從舊版本更新而來的資料庫，與新建立的資料庫相比，限制與索引的細節定義可能略有不同。準確的定義請用 `SELECT sql FROM sqlite_master;` 確認。

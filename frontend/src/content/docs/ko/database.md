@@ -41,7 +41,7 @@ caption: 데이터베이스 버전 {version}의 테이블과 관계. 다이어�
 | 테이블 | 내용 |
 | --- | --- |
 | `MediaItems` | 라이브러리에 등록한 파일 1개당 1행. 경로, 크기, 해상도, 날짜, 등급, 설명, 해시, 위치 등 |
-| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | 종류별 추가 정보(`MediaItems`와 1:1. 썸네일에 쓰는 재생 위치, 페이지, 내부 파일 등) |
+| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | 종류별 추가 정보(`MediaItems`와 1:1. 썸네일에 쓰는 재생 위치, 페이지, 내부 파일, 동영상 재생을 멈춘 위치 등) |
 | `Positions` | 위치(위도와 경도의 쌍)와 표시 이름 |
 | `PositionAddresses` / `PositionNameDetails` | 위치의 주소와 이름 세부 정보(가져오지 않은 위치에는 행이 없음) |
 | `Tags` | 태그(이름, 발음, 설명, 범주, 상위 태그) |
@@ -104,5 +104,6 @@ MediaDeck를 업데이트하면 테이블이나 열이 늘어날 수 있습니�
 | 9 | `VideoFiles`에 썸네일의 재생 위치(`ThumbnailTime`) 추가 |
 | 10 | `PdfFiles`와 `ArchiveFiles` 추가 |
 | 11 | `FolderGroupFiles` 추가 |
+| 12 | `VideoFiles`에 재생을 멈춘 위치(`ResumeTime`) 추가 |
 
 이전 버전에서 업데이트한 데이터베이스는 새로 만든 데이터베이스와 비교해 제약 조건과 인덱스의 세부 정의가 조금 다를 수 있습니다. 정확한 정의는 `SELECT sql FROM sqlite_master;`로 확인하세요.
