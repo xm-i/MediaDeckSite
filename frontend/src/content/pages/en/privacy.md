@@ -2,10 +2,10 @@
 title: Privacy Policy
 description: What information the MediaDeck app and website handle, including feedback and network connections.
 lead: What information MediaDeck (the app) and this website (mediadeck.xm-i.net) handle.
-lastUpdated: '2026-12-21'
+lastUpdated: '2026-12-23'
 ---
 
-Last updated: 2026-12-21
+Last updated: 2026-12-23
 
 This page is a translation of the Japanese original. If the two differ, the Japanese version prevails.
 
@@ -17,7 +17,7 @@ The app connects to the internet only in these cases:
 
 | Connection       | What is sent                                                                                                                                                                                                                                                                                                                |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Update check     | The portable version asks GitHub, and the Microsoft Store version asks the Store, whether a new version is available (sending the app version). Both versions get the release notes from GitHub. No library data is sent.                                                                                                   |
+| Update check     | The portable version asks GitHub, and the Microsoft Store version asks the Store, whether a new version is available (sending the app version). Both versions get the release notes from GitHub. When the app is displayed in a language other than English or Japanese, it requests the release notes in that language, so GitHub also learns the display language. No library data is sent. |
 | Map view         | Map images are loaded from the OpenStreetMap tile servers. Because the app requests the images for the area on screen, your IP address and that area are visible to OpenStreetMap ([OpenStreetMap Foundation privacy policy](https://osmfoundation.org/wiki/Privacy_Policy)). Your photos and their locations are not sent. |
 | Sending feedback | Only when you press Send, the information listed under "Information received with feedback" is sent to the developer.                                                                                                                                                                                                       |
 

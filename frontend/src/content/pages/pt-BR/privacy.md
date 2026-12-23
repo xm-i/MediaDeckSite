@@ -2,10 +2,10 @@
 title: Política de privacidade
 description: Quais informações o aplicativo MediaDeck e este site tratam, incluindo feedback e conexões externas.
 lead: Explicamos quais informações o MediaDeck (o aplicativo) e este site (mediadeck.xm-i.net) tratam.
-lastUpdated: '2026-12-21'
+lastUpdated: '2026-12-23'
 ---
 
-Última atualização: 2026-12-21
+Última atualização: 2026-12-23
 
 Esta página é uma tradução do original em japonês. Em caso de divergência, prevalece a versão em japonês.
 
@@ -17,7 +17,7 @@ O aplicativo se conecta à internet apenas nos seguintes casos:
 
 | Conexão                    | O que é enviado                                                                                                                                                                                                                                                                                                                      |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Verificação de atualização | A versão portátil consulta o GitHub e a versão da Microsoft Store consulta a Store para saber se há uma nova versão (enviando a versão atual do app). Ambas obtêm as notas de versão do GitHub. Nenhum dado da biblioteca é enviado.                                                                                                   |
+| Verificação de atualização | A versão portátil consulta o GitHub e a versão da Microsoft Store consulta a Store para saber se há uma nova versão (enviando a versão atual do app). Ambas obtêm as notas de versão do GitHub. Quando o app é exibido em um idioma diferente do inglês ou do japonês, ele solicita as notas nesse idioma, de modo que o GitHub também toma conhecimento do idioma de exibição. Nenhum dado da biblioteca é enviado. |
 | Exibição de mapa           | As imagens do mapa são carregadas dos servidores de blocos do OpenStreetMap. Como o app solicita apenas a área exibida, seu endereço IP e essa área ficam visíveis para o OpenStreetMap ([política de privacidade da OpenStreetMap Foundation](https://osmfoundation.org/wiki/Privacy_Policy)). Suas fotos e localizações não são enviadas. |
 | Envio de feedback          | Somente quando você clica em Enviar, as informações listadas em “Informações recebidas com o feedback” são encaminhadas ao desenvolvedor.                                                                                                                                                                                            |
 

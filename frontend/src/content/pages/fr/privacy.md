@@ -2,10 +2,10 @@
 title: Politique de confidentialité
 description: 'Informations traitées par l’application MediaDeck et ce site web, y compris les commentaires et les connexions réseau.'
 lead: Informations traitées par MediaDeck (l’application) et ce site web (mediadeck.xm-i.net).
-lastUpdated: '2026-12-21'
+lastUpdated: '2026-12-23'
 ---
 
-Dernière mise à jour : 2026-12-21
+Dernière mise à jour : 2026-12-23
 
 Cette page est une traduction de l’original japonais. En cas de divergence, la version japonaise fait foi.
 
@@ -17,7 +17,7 @@ L’application ne se connecte à Internet que dans les cas suivants :
 
 | Connexion                | Données transmises                                                                                                                                                                                                                                                                                                                         |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Recherche de mises à jour | La version portable interroge GitHub et la version Microsoft Store interroge le Store pour vérifier si une nouvelle version est disponible (en envoyant la version actuelle). Les deux versions récupèrent les notes de publication depuis GitHub. Aucune donnée de la bibliothèque n’est transmise.                                        |
+| Recherche de mises à jour | La version portable interroge GitHub et la version Microsoft Store interroge le Store pour vérifier si une nouvelle version est disponible (en envoyant la version actuelle). Les deux versions récupèrent les notes de publication depuis GitHub. Si l’application est affichée dans une autre langue que l’anglais ou le japonais, elle demande les notes dans cette langue ; GitHub a donc aussi connaissance de la langue d’affichage. Aucune donnée de la bibliothèque n’est transmise. |
 | Vue Carte                | Les images de la carte sont chargées depuis les serveurs de tuiles OpenStreetMap. Comme l’application demande les tuiles de la zone affichée, votre adresse IP et cette zone sont visibles par OpenStreetMap ([politique de confidentialité d’OpenStreetMap Foundation](https://osmfoundation.org/wiki/Privacy_Policy)). Vos photos et leurs coordonnées ne sont pas envoyées. |
 | Envoi de commentaires    | Uniquement lorsque vous cliquez sur Envoyer, les informations listées dans la section « Informations reçues avec les commentaires » sont transmises au développeur.                                                                                                                                                                      |
 

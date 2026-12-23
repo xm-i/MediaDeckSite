@@ -2,10 +2,10 @@
 title: Política de privacidad
 description: Información que gestionan la aplicación MediaDeck y este sitio web, incluidos los comentarios enviados y las conexiones externas.
 lead: 'A continuación se explica qué información gestionan MediaDeck (la aplicación) y este sitio web (mediadeck.xm-i.net).'
-lastUpdated: '2026-12-21'
+lastUpdated: '2026-12-23'
 ---
 
-Última actualización: 2026-12-21
+Última actualización: 2026-12-23
 
 Esta página es una traducción del original en japonés. En caso de discrepancia, prevalecerá la versión japonesa.
 
@@ -17,7 +17,7 @@ La aplicación solo se conecta a internet en los siguientes casos:
 
 | Conexión            | Información enviada                                                                                                                                                                                                                                                                                                                           |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Comprobación de actualizaciones | La versión portátil consulta a GitHub y la versión de Microsoft Store consulta a la Store si existe una nueva versión (enviando la versión de la aplicación). Ambas versiones obtienen las notas de la versión desde GitHub. No se envían datos de la biblioteca.                                                                               |
+| Comprobación de actualizaciones | La versión portátil consulta a GitHub y la versión de Microsoft Store consulta a la Store si existe una nueva versión (enviando la versión de la aplicación). Ambas versiones obtienen las notas de la versión desde GitHub. Si la aplicación se muestra en un idioma distinto del inglés o el japonés, solicita las notas en ese idioma, por lo que GitHub también conoce el idioma de la aplicación. No se envían datos de la biblioteca. |
 | Vista de mapa       | Las imágenes del mapa se cargan desde los servidores de teselas de OpenStreetMap. Al solicitar las imágenes de la zona visible, su dirección IP y dicha zona llegan a OpenStreetMap ([política de privacidad de OpenStreetMap Foundation](https://osmfoundation.org/wiki/Privacy_Policy)). No se envían sus fotos ni sus ubicaciones exactas. |
 | Envío de comentarios | Solo cuando pulsa Enviar se remite al desarrollador la información indicada en «Información recibida con los comentarios».                                                                                                                                                                                                                    |
 
