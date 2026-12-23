@@ -95,7 +95,8 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
   - `frontend/src/content/pages.ts` — プライバシーポリシーの動的 Markdown ローダー
   - `frontend/src/data/homeStructure.ts` — トップページの言語非依存な構造データ（画像名・縦横比・撮影メモ・入力例・リンク先）
   - `frontend/src/links.ts` — 外部リンク（GitHub・Microsoft Store・ポータブル版 zip など）。URL は直書きせずここから使う
-  - `frontend/src/data/releases.json` / `releases.ts` — GitHub Releases の公開済みリリース（版・公開日・本文 HTML）。`npm run build` の前に `scripts/fetch-releases.mjs` が更新する（取得に失敗したら既存のファイルを使う。CI では `GITHUB_TOKEN` を渡す）
+  - `frontend/src/data/releases.json` / `releases.ts` — GitHub Releases の公開済みリリース（版・公開日など）。`npm run build` の前に `scripts/fetch-releases.mjs` が更新する（取得に失敗したら既存のファイルを使う。CI では `GITHUB_TOKEN` を渡す）
+  - `frontend/src/data/changelog/<locale>.json` / `changelog.ts` — 言語ごとの各版の更新内容（HTML と実際の言語）。同じスクリプトが、英・日は GitHub Releases の本文、ほかの言語は本体の `docs/changelog/CHANGELOG.<locale>.md`（既定ブランチ）から作る。更新履歴ページへ移る前に表示中の言語の分だけを読み込む。手元の本体から作るときは `MEDIADECK_REPO_DIR` に本体のパスを渡す
   - `frontend/src/App.vue` — 共通レイアウト（固定ナビゲーションバー、言語ドロップダウン `LanguageMenu`、860px 以下のモバイルメニュー、フッター、`<router-view />`）
   - `frontend/src/components/LanguageMenu.vue` — 言語切り替え UI（デスクトップ用ドロップダウン・モバイルドロワー用展開リスト）
   - `frontend/src/components/LocaleLink.vue` — 現在の言語プレフィックスを自動で付ける `<router-link>` ラッパー
@@ -135,7 +136,7 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
    - Mermaid の図は `frontend/src/docs/diagrams.ts` に登録し、Markdown からは `::: diagram <name>` に `alt` / `caption` だけを書く（キャプションの `{version}` は登録した図の `version` に置き換わる）。
    - MediaDeck 本体に DB マイグレーションが追加されたら、`frontend/src/docs/db-schema/schema.mmd`・全有効言語の `database.md`（テーブル・列の説明とバージョンごとの変更の表）を直してから `frontend/src/docs/db-schema/version.ts` を上げる（`npm run check:db-schema` が不一致を検出する）。
    - ドキュメントのページを追加・削除・並べ替えする場合は `frontend/src/docs/pages.ts` と全有効言語の `.md` を更新する（ルーター・目次・メタ情報・sitemap はここから作られる）。
-   - 未翻訳フォールバックは設けず、全有効言語で全ページを揃える（`vue-tsc` と `npm run check:i18n` で検証する）。ただし GitHub Releases 由来の更新履歴本文のみ英・日 2 言語のため、`ja` 以外は英語本文へフォールバックする。
+   - 未翻訳フォールバックは設けず、全有効言語で全ページを揃える（`vue-tsc` と `npm run check:i18n` で検証する）。ただし更新履歴の本文だけは、本体の CHANGELOG に訳がない版（v1.1.1 以前）があるため、英語、日本語の順に注記付きでフォールバックする。更新履歴の訳は本体側の CHANGELOG を直す。
    - 画面の項目名はアプリの表示（`MediaDeck/Strings/<locale>/Resources.resw`）と同じ言葉で書く。
    - 新しい言語を追加する際は、`frontend/src/i18n/locales.ts` の `LOCALES` / `LOCALE_CONFIGS`、`frontend/src/i18n/index.ts` の `localeLoaders`、`frontend/src/i18n/locales/<locale>/`、および `frontend/src/content/{docs,pages}/<locale>/` を追加する。
    - MediaDeck 本体の仕様・機能に関する記述は `mediadeck_docs_info.md` と整合性を取り、確認できない機能や仕様を推測で追加しない。

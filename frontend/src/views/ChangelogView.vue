@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useLocale } from '@/i18n'
+import { LOCALE_CONFIGS, useLocale } from '@/i18n'
 import { RELEASES_URL } from '@/links'
+import { getLoadedReleaseNotes } from '@/data/changelog'
 import { formatReleaseDate, releases } from '@/data/releases'
 
 const { locale, localeConfig, messages } = useLocale()
@@ -9,49 +10,24 @@ const t = computed(() => messages.value.changelog)
 const separator = computed(() => messages.value.common.separator)
 
 /**
- * GitHub Releases は英・日の 2 言語運用のため、
- * ja は日本語（なければ英語＋注記）、en は英語（なければ日本語＋注記）、
- * それ以外の 9 言語は英語（なければ日本語）を注記付きで表示する。
+ * 表示中の言語の更新内容を並べる。訳がない版には英語か日本語の本文が入っているので、注記を付ける。
  * 本文には実際に表示する言語の lang を付ける（読み上げやフォントをページの言語に引きずらせない）。
  */
-const entries = computed(() =>
-  releases.map((release) => {
-    const date = formatReleaseDate(release.publishedAt, localeConfig.value.bcp47)
-    const isJa = locale.value === 'ja'
-    const isEn = locale.value === 'en'
-    if (isJa) {
-      const hasOwn = !!release.bodyHtml.ja
-      return {
-        ...release,
-        html: hasOwn ? release.bodyHtml.ja : release.bodyHtml.en,
-        htmlLang: hasOwn ? 'ja' : 'en',
-        isFallback: !hasOwn && !!release.bodyHtml.en,
-        fallbackNote: t.value.untranslatedEnOnly,
-        date,
-      }
-    }
-    if (isEn) {
-      const hasOwn = !!release.bodyHtml.en
-      return {
-        ...release,
-        html: hasOwn ? release.bodyHtml.en : release.bodyHtml.ja,
-        htmlLang: hasOwn ? 'en' : 'ja',
-        isFallback: !hasOwn && !!release.bodyHtml.ja,
-        fallbackNote: t.value.untranslatedJaOnly,
-        date,
-      }
-    }
-    const useEn = !!release.bodyHtml.en
+const entries = computed(() => {
+  const notes = getLoadedReleaseNotes(locale.value)
+  return releases.map((release) => {
+    const note = notes[release.tag]
+    const isFallback = !!note && note.lang !== locale.value
     return {
       ...release,
-      html: useEn ? release.bodyHtml.en : release.bodyHtml.ja,
-      htmlLang: useEn ? 'en' : 'ja',
-      isFallback: !!(release.bodyHtml.en || release.bodyHtml.ja),
-      fallbackNote: useEn ? t.value.untranslatedEnOnly : t.value.untranslatedJaOnly,
-      date,
+      html: note?.html ?? '',
+      htmlLang: LOCALE_CONFIGS[note?.lang ?? locale.value].bcp47,
+      isFallback,
+      fallbackNote: note?.lang === 'ja' ? t.value.untranslatedJaOnly : t.value.untranslatedEnOnly,
+      date: formatReleaseDate(release.publishedAt, localeConfig.value.bcp47),
     }
-  }),
-)
+  })
+})
 </script>
 
 <template>
@@ -74,7 +50,7 @@ const entries = computed(() =>
         </p>
       </header>
       <p v-if="entry.isFallback" class="fallback-note">{{ entry.fallbackNote }}</p>
-      <!-- 本文は開発者自身の GitHub Releases をビルド時に Markdown から変換したもの（生の HTML は通さない） -->
+      <!-- 本文は開発者自身の GitHub Releases と CHANGELOG をビルド時に Markdown から変換したもの（生の HTML は通さない） -->
       <!-- eslint-disable-next-line vue/no-v-html -->
       <div class="prose release-body" :lang="entry.htmlLang" v-html="entry.html"></div>
     </article>

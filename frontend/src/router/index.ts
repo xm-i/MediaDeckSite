@@ -3,6 +3,7 @@ import HomeView from '../views/HomeView.vue'
 import LocaleRedirectView from '../views/LocaleRedirectView.vue'
 import { docLogicalPath, docPages, loadDocComponent } from '@/docs/pages'
 import { loadPrivacyComponent } from '@/content/pages'
+import { ensureReleaseNotesLoaded } from '@/data/changelog'
 import { LOCALES, localePath, localeSlug, type Locale } from '@/i18n/locales'
 
 function createLocaleRoutes(locale: Locale): RouteRecordRaw[] {
@@ -57,6 +58,7 @@ function createLocaleRoutes(locale: Locale): RouteRecordRaw[] {
       path: `${prefix}/changelog`,
       name: `${slug}-changelog`,
       component: () => import('../views/ChangelogView.vue'),
+      beforeEnter: () => ensureReleaseNotesLoaded(locale),
       meta: { locale, logicalPath: '/changelog' },
     },
     {
