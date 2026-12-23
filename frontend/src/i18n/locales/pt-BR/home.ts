@@ -34,7 +34,7 @@ const home: HomeMessages = {
       points: [
         'Organize marcas em categorias e crie hierarquias (Animal > Gato); pesquisar pela marca pai também encontra as filhas',
         'Adicione marcas a vários arquivos de uma vez, com sugestões enquanto você digita',
-        'Use classificações e notas para pesquisar e ordenar',
+        'Use classificações e descrições para pesquisar e ordene por classificação',
       ],
       docsLabel: 'Como usar marcas',
       shotAlts: [
@@ -110,7 +110,7 @@ const home: HomeMessages = {
     },
     {
       title: 'Operações de arquivo',
-      body: 'Renomeie com F2, mova entre pastas da biblioteca ou envie para a Lixeira. Classificações e marcas são preservadas.',
+      body: 'Renomeie com F2, mova entre pastas da biblioteca ou envie para a Lixeira. Ao renomear ou mover entre pastas da biblioteca, classificações e marcas são preservadas.',
     },
     {
       title: 'Para outros aplicativos',

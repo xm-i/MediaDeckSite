@@ -34,7 +34,7 @@ const home: HomeMessages = {
       points: [
         'Sort tags into categories and nest them (Animal > Cat). Searching the parent also finds its children',
         'Tag many files at once, with suggestions as you type',
-        'Add ratings and notes, then search and sort by them',
+        'Add ratings and descriptions to search by, and sort by rating',
       ],
       docsLabel: 'How tags work',
       shotAlts: [
@@ -108,7 +108,7 @@ const home: HomeMessages = {
     },
     {
       title: 'File operations',
-      body: 'Rename with F2, move within your library folders, or move to the Recycle Bin. Ratings and tags are kept.',
+      body: 'Rename with F2, move within your library folders, or move to the Recycle Bin. Ratings and tags are kept when you rename files or move them within the library.',
     },
     {
       title: 'To other apps',

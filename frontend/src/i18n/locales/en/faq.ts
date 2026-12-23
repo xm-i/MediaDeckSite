@@ -65,9 +65,9 @@ const faq: FaqMessages = {
         },
         {
           id: 'delete',
-          q: 'What is the difference between "Remove from database" and "Move to Recycle Bin"?',
+          q: 'What is the difference between "Remove from library" and "Move to Recycle Bin"?',
           a: [
-            '"Remove from database" (the Delete key) only removes the file from the library and keeps the file itself. "Move to Recycle Bin" sends the file to the Windows Recycle Bin. Either way, the tags, rating, and other information in MediaDeck are lost.',
+            '"Remove from library" (the Delete key) only removes the file from the library and keeps the file itself. "Move to Recycle Bin" sends the file to the Windows Recycle Bin. Either way, the tags, rating, and other information in MediaDeck are lost.',
           ],
         },
         {

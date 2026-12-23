@@ -44,9 +44,9 @@ caption: データベース バージョン {version} のテーブルと関係�
 | `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | 種類ごとの追加情報（`MediaItems` と 1 対 1。サムネイルに使う再生位置・ページ・中のファイル、動画の再生をやめた位置など） |
 | `Positions`                                                                  | 位置（緯度と経度の組）と表示名                                                                          |
 | `PositionAddresses` / `PositionNameDetails`                                  | 位置の住所と名前の詳細（取得していない位置では行がありません）                                          |
-| `Tags`                                                                       | タグ（名前・読み・説明・分類・親タグ）                                                                  |
+| `Tags`                                                                       | タグ（名前・読み・説明・カテゴリ・親タグ）                                                              |
 | `TagAliases`                                                                 | タグのエイリアスと読み                                                                                  |
-| `TagCategories`                                                              | タグの分類                                                                                              |
+| `TagCategories`                                                              | タグのカテゴリ                                                                                          |
 | `MediaItemTags`                                                              | どのファイルにどのタグが付いているか                                                                    |
 | `Albums`                                                                     | アルバム（パス・作成日時・スマートアルバムの検索条件）                                                  |
 | `MediaItemAlbums`                                                            | どのファイルがどのアルバムに入っているか（追加日時）                                                    |
@@ -62,7 +62,7 @@ caption: データベース バージョン {version} のテーブルと関係�
 | `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime`      | 撮影日時・作成日時・更新日時・登録日時                                                        |
 | `Latitude` / `Longitude`                                              | 位置。`Positions` の行を指します。位置がなければ NULL                                         |
 | `IsExists`                                                            | ファイルが見つかるか（0 / 1）                                                                 |
-| `HealthStatus` / `ErrorMessage`                                       | ファイルの読み取り状態（0: 正常、1: 読み取りエラー）とエラーの内容                            |
+| `HealthStatus` / `ErrorMessage`                                       | ファイルの読み込み状態（0: 正常、1: 読み込みエラー）とエラーの内容                            |
 | `ThumbnailFileName`                                                   | サムネイルの画像の場所（データフォルダの `thumbs` からの相対パス）                                        |
 
 `Tags` の `ParentTagId` は親タグの `TagId` で、いちばん上のタグでは NULL です。
@@ -71,7 +71,7 @@ caption: データベース バージョン {version} のテーブルと関係�
 
 | 列                                 | 内容                                                                                                                                                                                                  |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `MediaItems.Metadata`              | ファイルから読み取ったメタデータ。`{"Entries":[{"Key":"…","Value":"…"}]}` の形で、値はすべて文字列です。**メタデータを更新** で読み直すと書き換わります                                                |
+| `MediaItems.Metadata`              | ファイルから読み取ったメタデータ。`{"Entries":[{"Key":"…","Value":"…"}]}` の形で、値はすべて文字列です。**メタデータのみ更新** で読み直すと書き換わります                                              |
 | `MediaItems.AdditionalInfo`        | 今は使っていません                                                                                                                                                                                    |
 | `Albums.SmartSearchConditionJson`  | スマートアルバムの検索条件。NULL なら通常のアルバムです。形式は MediaDeck の内部用で、バージョンによって変わるため編集しないでください。スマートアルバムには `MediaItemAlbums` の行はなく、ファイルは検索条件で集めます |
 
@@ -100,7 +100,7 @@ MediaDeck を更新すると、テーブルや列が増えることがありま�
 | 5          | `MediaItems` に撮影情報（`TakenTime` など）の列を追加                                   |
 | 6          | `Tags` に親タグ（`ParentTagId`）を追加                                                  |
 | 7          | `Albums` にスマートアルバムの検索条件（`SmartSearchConditionJson`）を追加               |
-| 8          | `MediaItems` にファイルの読み取り状態（`HealthStatus`・`ErrorMessage`）を追加           |
+| 8          | `MediaItems` にファイルの読み込み状態（`HealthStatus`・`ErrorMessage`）を追加           |
 | 9          | `VideoFiles` にサムネイルの再生位置（`ThumbnailTime`）を追加                            |
 | 10         | `PdfFiles` と `ArchiveFiles` を追加                                                     |
 | 11         | `FolderGroupFiles` を追加                                                               |

@@ -65,9 +65,9 @@ const faq: FaqMessages = {
         },
         {
           id: 'delete',
-          q: 'Qual è la differenza tra “Rimuovi dal database” e “Sposta nel Cestino”?',
+          q: 'Qual è la differenza tra “Rimuovi dalla raccolta” e “Sposta nel Cestino”?',
           a: [
-            '“Rimuovi dal database” (tasto Canc) rimuove il file solo dalla raccolta e lascia intatto il file su disco. “Sposta nel Cestino” sposta il file nel Cestino di Windows. In entrambi i casi i tag, la classificazione e le altre informazioni registrate in MediaDeck vanno perse.',
+            '“Rimuovi dalla raccolta” (tasto Canc) rimuove il file solo dalla raccolta e lascia intatto il file su disco. “Sposta nel Cestino” sposta il file nel Cestino di Windows. In entrambi i casi i tag, la classificazione e le altre informazioni registrate in MediaDeck vanno perse.',
           ],
         },
         {

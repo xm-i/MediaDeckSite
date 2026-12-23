@@ -71,7 +71,7 @@ caption: 資料庫版本 {version} 的資料表與關聯。按一下圖即可以
 
 | 資料行 | 內容 |
 | --- | --- |
-| `MediaItems.Metadata` | 從檔案讀取的中繼資料，形式為 `{"Entries":[{"Key":"…","Value":"…"}]}`，值全部是字串。使用 **更新中繼資料** 重新讀取時會被改寫 |
+| `MediaItems.Metadata` | 從檔案讀取的中繼資料，形式為 `{"Entries":[{"Key":"…","Value":"…"}]}`，值全部是字串。使用 **僅更新中繼資料** 重新讀取時會被改寫 |
 | `MediaItems.AdditionalInfo` | 目前未使用 |
 | `Albums.SmartSearchConditionJson` | 智慧相簿的搜尋條件。為 NULL 時是一般相簿。格式為 MediaDeck 內部使用，可能隨版本改變，請勿編輯。智慧相簿在 `MediaItemAlbums` 中沒有資料列，檔案依搜尋條件收集 |
 

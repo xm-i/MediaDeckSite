@@ -31,7 +31,7 @@ items:
 | **Description**           | Note libre. Recherchable via `prop.Description`                                                                         |
 | **Étiquettes**            | Voir [Étiquettes](/docs/tags)                                                                                           |
 
-Les modifications sont enregistrées immédiatement. Sélectionnez plusieurs fichiers pour modifier ensemble leur classement, description ou étiquettes ; les champs différents entre les fichiers affichent « (Valeurs multiples) ».
+Les modifications sont enregistrées immédiatement. Sélectionnez plusieurs fichiers pour modifier ensemble leur classement et leurs étiquettes (la description n’est modifiable que si un seul fichier est sélectionné). Les informations qui diffèrent entre les fichiers s’affichent sous forme de total, de plage ou de nombre de fichiers par valeur.
 
 ## Date de prise de vue et appareil photo
 
@@ -41,7 +41,7 @@ Les modifications sont enregistrées immédiatement. Sélectionnez plusieurs fic
 
 ## Relire les métadonnées
 
-Après avoir modifié un fichier, choisissez **Mettre à jour les métadonnées** dans son menu contextuel pour relire ses informations. Un emplacement défini manuellement sur la carte est conservé.
+Après avoir modifié un fichier, choisissez **Mettre à jour uniquement les métadonnées** dans son menu contextuel pour relire ses informations. Un emplacement défini manuellement sur la carte est conservé.
 
 ## Fichiers illisibles
 

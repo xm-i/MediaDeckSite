@@ -65,9 +65,9 @@ const faq: FaqMessages = {
         },
         {
           id: 'delete',
-          q: 'Quelle est la différence entre « Supprimer de la base de données » et « Déplacer vers la Corbeille » ?',
+          q: 'Quelle est la différence entre « Retirer de la bibliothèque » et « Déplacer vers la Corbeille » ?',
           a: [
-            '« Supprimer de la base de données » (touche Suppr) retire uniquement le fichier de la bibliothèque tout en conservant le fichier sur le disque. « Déplacer vers la Corbeille » envoie le fichier dans la Corbeille Windows. Dans les deux cas, les étiquettes, le classement et les autres informations enregistrés dans MediaDeck sont perdus.',
+            '« Retirer de la bibliothèque » (touche Suppr) retire uniquement le fichier de la bibliothèque tout en conservant le fichier sur le disque. « Déplacer vers la Corbeille » envoie le fichier dans la Corbeille Windows. Dans les deux cas, les étiquettes, le classement et les autres informations enregistrés dans MediaDeck sont perdus.',
           ],
         },
         {

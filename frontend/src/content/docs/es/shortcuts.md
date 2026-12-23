@@ -11,7 +11,7 @@ description: Lista de atajos de teclado disponibles en MediaDeck.
 | --------------------------------------------------------- | -------------------------------------------------------------------- |
 | <kbd>Enter</kbd>                                          | Abrir el archivo seleccionado                                        |
 | <kbd>F2</kbd>                                             | Cambiar el nombre (se conservan la clasificación y las etiquetas)     |
-| <kbd>Supr</kbd>                                           | Quitar de la base de datos (el archivo se conserva)                  |
+| <kbd>Supr</kbd>                                           | Quitar de la biblioteca (el archivo se conserva)                     |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd>                              | Ir a la barra de búsqueda                                            |
 | <kbd>Ctrl</kbd>+<kbd>T</kbd>                              | Nueva pestaña                                                        |
 | <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | Cerrar pestaña                                                       |

@@ -46,7 +46,7 @@ const feedback: FeedbackMessages = {
   successTitle: 'Feedback received',
   successBody:
     'Thank you for sharing your report or suggestion. It will help us improve MediaDeck.',
-  sendAnother: 'Send another feedback',
+  sendAnother: 'Send more feedback',
   backHome: 'Back to home',
   privacyNote: 'Your submission is sent to the developer and used only to improve MediaDeck.',
   privacyLink: 'Privacy Policy',

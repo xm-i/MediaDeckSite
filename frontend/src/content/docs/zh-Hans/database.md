@@ -71,7 +71,7 @@ caption: 数据库版本 {version} 的表与关系。点击图可按原始尺寸
 
 | 列 | 内容 |
 | --- | --- |
-| `MediaItems.Metadata` | 从文件读取的元数据，形式为 `{"Entries":[{"Key":"…","Value":"…"}]}`，值全部为字符串。使用**更新元数据**重新读取时会被改写 |
+| `MediaItems.Metadata` | 从文件读取的元数据，形式为 `{"Entries":[{"Key":"…","Value":"…"}]}`，值全部为字符串。使用**仅更新元数据**重新读取时会被改写 |
 | `MediaItems.AdditionalInfo` | 目前未使用 |
 | `Albums.SmartSearchConditionJson` | 智能相册的搜索条件。为 NULL 时是普通相册。格式为 MediaDeck 内部使用，可能随版本变化，请勿编辑。智能相册在 `MediaItemAlbums` 中没有行，文件按搜索条件收集 |
 

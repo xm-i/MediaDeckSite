@@ -65,9 +65,9 @@ const faq: FaqMessages = {
         },
         {
           id: 'delete',
-          q: 'Was ist der Unterschied zwischen „Aus Datenbank entfernen“ und „In den Papierkorb verschieben“?',
+          q: 'Was ist der Unterschied zwischen „Aus Bibliothek entfernen“ und „In den Papierkorb verschieben“?',
           a: [
-            '„Aus Datenbank entfernen“ (Taste Entf) entfernt die Datei nur aus der Bibliothek; die Datei selbst bleibt erhalten. „In den Papierkorb verschieben“ legt die Datei im Windows-Papierkorb ab. In beiden Fällen gehen die in MediaDeck gespeicherten Tags, Bewertungen und sonstigen Angaben verloren.',
+            '„Aus Bibliothek entfernen“ (Taste Entf) entfernt die Datei nur aus der Bibliothek; die Datei selbst bleibt erhalten. „In den Papierkorb verschieben“ legt die Datei im Windows-Papierkorb ab. In beiden Fällen gehen die in MediaDeck gespeicherten Tags, Bewertungen und sonstigen Angaben verloren.',
           ],
         },
         {

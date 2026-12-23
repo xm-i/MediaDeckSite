@@ -72,9 +72,9 @@ Faites un clic droit sur un ou plusieurs fichiers sélectionnés pour accéder a
 | **Renommer** (<kbd>F2</kbd>)                           | Renomme le fichier. Le classement et les étiquettes sont conservés                                                               |
 | **Déplacer vers...**                                   | Choisit une destination parmi les dossiers ajoutés (au sein de la bibliothèque uniquement)                                       |
 | **Déplacer vers la Corbeille**                         | Envoie le fichier dans la Corbeille Windows. Le fichier reste récupérable, mais ses étiquettes et informations MediaDeck sont perdues |
-| **Supprimer de la base de données** (<kbd>Suppr</kbd>) | Retire le fichier de la bibliothèque. Le fichier sur le disque est conservé                                                      |
+| **Retirer de la bibliothèque** (<kbd>Suppr</kbd>)      | Retire le fichier de la bibliothèque. Le fichier sur le disque est conservé                                                      |
 
-Le menu inclut également **Ajouter à l’album**, **Régénérer la miniature**, **Mettre à jour les métadonnées** et **Réanalyser**. Faites glisser des fichiers vers l’Explorateur de fichiers ou une autre application pour les copier.
+Le menu inclut également **Ajouter à l’album**, **Régénérer la miniature**, **Mettre à jour uniquement les métadonnées** et **Réanalyser**. Faites glisser des fichiers vers l’Explorateur de fichiers ou une autre application pour les copier.
 
 ::: figure docs-context-menu
 alt: Menu contextuel d’un fichier

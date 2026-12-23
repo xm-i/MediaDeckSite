@@ -31,7 +31,7 @@ items:
 | **Descripción**    | Nota libre. Puede buscarla con `prop.Description`                                                                                 |
 | **Etiquetas**      | Consulte [Etiquetas](/docs/tags)                                                                                                  |
 
-Los cambios se guardan al instante. Al seleccionar varios archivos puede editar su clasificación, descripción y etiquetas a la vez; los campos con valores distintos muestran «(Varios valores)».
+Los cambios se guardan al instante. Al seleccionar varios archivos puede editar su clasificación y sus etiquetas a la vez (la descripción solo se puede editar con un único archivo seleccionado). Los datos que difieren se muestran como total, intervalo o número de archivos por valor.
 
 ## Fecha de captura y cámara
 
@@ -41,7 +41,7 @@ Los cambios se guardan al instante. Al seleccionar varios archivos puede editar 
 
 ## Volver a leer los metadatos
 
-Después de editar un archivo, elija **Actualizar metadatos** en su menú contextual para volver a leer la información. La ubicación establecida manualmente en el mapa se conserva.
+Después de editar un archivo, elija **Actualizar solo los metadatos** en su menú contextual para volver a leer la información. La ubicación establecida manualmente en el mapa se conserva.
 
 ## Errores de lectura
 

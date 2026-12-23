@@ -20,7 +20,7 @@ const download: DownloadMessages = {
     'ほとんどの PC は x64 版です。Snapdragon など ARM プロセッサーを搭載した PC では ARM64 版を選んでください。',
   portablePoints: [
     'インストールは不要です。zip を展開して MediaDeck.exe を起動します',
-    '新しい版が出るとアプリ内で通知され、そのまま更新できます',
+    '新しいバージョンが出るとアプリ内で通知され、そのまま更新できます',
     '起動時に --base オプションを付けると、ライブラリ（設定・データベース・サムネイル）の保存先を指定できます',
   ],
   smartScreenTitle: '「Windows によって PC が保護されました」と表示された場合',
@@ -36,7 +36,7 @@ const download: DownloadMessages = {
   ],
   sourceTitle: 'ソースコード',
   sourceBody:
-    'ソースコードは GitHub で公開しています。各版のソースはリリースのタグから取得できます。',
+    'ソースコードは GitHub で公開しています。各バージョンのソースはリリースのタグから取得できます。',
   sourceLink: 'GitHub のリポジトリ',
   olderLink: '過去のリリース',
 }

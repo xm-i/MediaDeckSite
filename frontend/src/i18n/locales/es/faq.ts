@@ -65,9 +65,9 @@ const faq: FaqMessages = {
         },
         {
           id: 'delete',
-          q: '¿Cuál es la diferencia entre «Quitar de la base de datos» y «Mover a la papelera de reciclaje»?',
+          q: '¿Cuál es la diferencia entre «Quitar de la biblioteca» y «Mover a la papelera de reciclaje»?',
           a: [
-            '«Quitar de la base de datos» (tecla Supr) solo quita el registro de la biblioteca y conserva el archivo. «Mover a la papelera de reciclaje» envía el archivo a la papelera de reciclaje de Windows. En ambos casos se pierden las etiquetas, la clasificación y los demás datos guardados en MediaDeck.',
+            '«Quitar de la biblioteca» (tecla Supr) solo quita el registro de la biblioteca y conserva el archivo. «Mover a la papelera de reciclaje» envía el archivo a la papelera de reciclaje de Windows. En ambos casos se pierden las etiquetas, la clasificación y los demás datos guardados en MediaDeck.',
           ],
         },
         {

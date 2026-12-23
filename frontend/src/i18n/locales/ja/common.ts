@@ -12,7 +12,7 @@ const common: CommonMessages = {
   feedback: 'フィードバック',
   download: 'ダウンロード',
   releases: 'リリース',
-  xmiFooter: 'xmi (他のプロダクト)',
+  xmiFooter: 'xmi のほかのアプリ',
   toggleMenu: 'メニューを開閉',
   languageLabel: '表示言語',
   selectLanguageLabel: '表示言語を選択',

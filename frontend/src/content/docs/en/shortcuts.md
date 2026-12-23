@@ -11,7 +11,7 @@ description: All keyboard shortcuts in MediaDeck.
 | --------------------------------------------------------- | --------------------------------------------------- |
 | <kbd>Enter</kbd>                                          | Open the selected file                              |
 | <kbd>F2</kbd>                                             | Rename the selected file (rating and tags are kept) |
-| <kbd>Delete</kbd>                                         | Remove from database (the file itself is kept)      |
+| <kbd>Delete</kbd>                                         | Remove from library (the file itself is kept)       |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd>                              | Focus the search bar                                |
 | <kbd>Ctrl</kbd>+<kbd>T</kbd>                              | New tab                                             |
 | <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | Close the tab                                       |

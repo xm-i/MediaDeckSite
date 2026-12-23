@@ -11,7 +11,7 @@ description: Elenco delle scorciatoie da tastiera disponibili in MediaDeck.
 | --------------------------------------------------------- | ------------------------------------------------------------ |
 | <kbd>Enter</kbd>                                          | Apri il file selezionato                                     |
 | <kbd>F2</kbd>                                             | Rinomina il file selezionato (classificazione e tag restano) |
-| <kbd>Canc</kbd>                                           | Rimuovi dal database (il file resta su disco)                |
+| <kbd>Canc</kbd>                                           | Rimuovi dalla raccolta (il file resta su disco)              |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd>                              | Vai alla barra di ricerca                                    |
 | <kbd>Ctrl</kbd>+<kbd>T</kbd>                              | Nuova scheda                                                 |
 | <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | Chiudi la scheda                                             |

@@ -72,9 +72,9 @@ Right-click a file, or several selected files, for these actions.
 | **Rename...** (<kbd>F2</kbd>)                | Renames the file. Its rating and tags are kept                                                                                |
 | **Move to...**                               | Choose a destination from your library folders (only within the library)                                                      |
 | **Move to Recycle Bin**                      | Moves the file to the Windows Recycle Bin. You can restore the file, but its tags and other information in MediaDeck are lost |
-| **Remove from database** (<kbd>Delete</kbd>) | Removes the file from the library. The file itself is kept                                                                    |
+| **Remove from library** (<kbd>Delete</kbd>)  | Removes the file from the library. The file itself is kept                                                                    |
 
-There are also **Add to album**, **Regenerate thumbnail**, **Update metadata**, and **Reanalyze**. Drag files to File Explorer or another app to copy them.
+There are also **Add to album**, **Regenerate thumbnail**, **Update metadata only**, and **Reanalyze**. Drag files to File Explorer or another app to copy them.
 
 ::: figure docs-context-menu
 alt: The right-click menu of a file

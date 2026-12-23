@@ -31,7 +31,7 @@ items:
 | **Beschreibung**     | Freie Notiz. Durchsuchbar mit `prop.Description`                                                              |
 | **Tags**             | Siehe [Tags](/docs/tags)                                                                                      |
 
-Änderungen werden sofort gespeichert. Wenn Sie mehrere Dateien auswählen, können Sie Bewertung, Beschreibung und Tags gemeinsam ändern; abweichende Felder zeigen „(Mehrere Werte)“.
+Änderungen werden sofort gespeichert. Wenn Sie mehrere Dateien auswählen, können Sie Bewertung und Tags gemeinsam ändern (die Beschreibung lässt sich nur bei einer einzelnen ausgewählten Datei bearbeiten). Abweichende Angaben werden als Summe, Bereich oder Anzahl je Wert angezeigt.
 
 ## Aufnahmedatum und Kamera
 
@@ -41,7 +41,7 @@ items:
 
 ## Metadaten erneut einlesen
 
-Wählen Sie nach dem Bearbeiten einer Datei im Kontextmenü **Metadaten aktualisieren**, um die Angaben neu einzulesen. Ein manuell auf der Karte festgelegter Ort bleibt dabei erhalten.
+Wählen Sie nach dem Bearbeiten einer Datei im Kontextmenü **Nur Metadaten aktualisieren**, um die Angaben neu einzulesen. Ein manuell auf der Karte festgelegter Ort bleibt dabei erhalten.
 
 ## Lesefehler
 
