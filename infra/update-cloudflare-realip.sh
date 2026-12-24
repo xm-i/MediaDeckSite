@@ -14,7 +14,8 @@ curl -fsS --max-time 30 https://www.cloudflare.com/ips-v6 -o "$WORK_DIR/ips-v6"
 
 {
     echo "# このファイルは infra/update-cloudflare-realip.sh が生成する。手で編集しない"
-    for cidr in $(cat "$WORK_DIR/ips-v4" "$WORK_DIR/ips-v6"); do
+    # 取得した一覧の末尾には改行がないため、間に改行を入れてつなぐ（入れないと IPv4 の最後と IPv6 の最初がくっつく）
+    for cidr in $(cat "$WORK_DIR/ips-v4"; echo; cat "$WORK_DIR/ips-v6"); do
         # IP 範囲の形（数字・16 進数・. ・: と /長さ）以外の行は使わない
         if ! printf '%s\n' "$cidr" | grep -Eq '^[0-9A-Fa-f.:]+/[0-9]{1,3}$'; then
             echo "Unexpected line in Cloudflare IP list: $cidr" >&2
