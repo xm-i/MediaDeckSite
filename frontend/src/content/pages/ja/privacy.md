@@ -2,10 +2,10 @@
 title: プライバシーポリシー
 description: MediaDeck のアプリ本体とサイトで扱う情報（フィードバックで受け取る内容、外部との通信）について。
 lead: MediaDeck（アプリ本体）と、このサイト（mediadeck.xm-i.net）で扱う情報について説明します。
-lastUpdated: '2026-12-23'
+lastUpdated: '2026-12-25'
 ---
 
-最終更新日: 2026-12-23
+最終更新日: 2026-12-25
 
 ## アプリ本体
 
@@ -54,7 +54,8 @@ Web ビューアは、PC 上で動くサーバーに同じネットワーク内�
 
 ## このサイト
 
-- アクセス解析や広告のための Cookie・トラッキングは使っていません。
+- アクセス数や表示の速さを知るために、Cloudflare Web Analytics を使っています。見たページ・参照元・ページの表示にかかった時間などが Cloudflare に送られます。Cloudflare によると、Cookie や localStorage は使わず、IP アドレスやブラウザの情報から個人を識別することもありません（[Cloudflare Web Analytics の説明](https://www.cloudflare.com/web-analytics/)）。
+- 広告のための Cookie・トラッキングは使っていません。
 - 表示言語の選択は、ブラウザ（localStorage）にだけ保存します。
 - Windows 以外での表示に使う日本語フォント（日本語ページのみ）を Google Fonts から読み込むため、ブラウザが Google のサーバーに接続します。
 - サーバーは障害対応と不正アクセス対策のために、一般的なアクセスログを記録します。

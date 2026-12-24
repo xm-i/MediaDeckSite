@@ -2,10 +2,10 @@
 title: Datenschutz
 description: 'Welche Informationen die MediaDeck-App und diese Website verarbeiten, einschließlich Feedback und Netzwerkverbindungen.'
 lead: 'Hier erfahren Sie, welche Informationen die MediaDeck-App und diese Website (mediadeck.xm-i.net) verarbeiten.'
-lastUpdated: '2026-12-23'
+lastUpdated: '2026-12-25'
 ---
 
-Zuletzt aktualisiert: 2026-12-23
+Zuletzt aktualisiert: 2026-12-25
 
 Diese Seite ist eine Übersetzung des japanischen Originals. Bei Abweichungen ist die japanische Fassung maßgeblich.
 
@@ -56,7 +56,8 @@ Eingegangenes Feedback wird in einer Datenbank auf einem vom Entwickler verwalte
 
 ## Diese Website
 
-- Es werden keine Cookies oder Tracking-Verfahren für Analyse- oder Werbezwecke eingesetzt.
+- Um die Zahl der Zugriffe und die Ladezeiten der Seiten zu erfassen, wird Cloudflare Web Analytics eingesetzt. Dabei werden Informationen wie die aufgerufene Seite, die verweisende Seite und die Ladezeit an Cloudflare übermittelt. Nach Angaben von Cloudflare werden weder Cookies noch localStorage verwendet und keine Personen anhand von IP-Adressen oder Browserinformationen identifiziert ([Informationen zu Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/)).
+- Es werden keine Cookies oder Tracking-Verfahren für Werbezwecke eingesetzt.
 - Ihre Sprachauswahl wird ausschließlich lokal in Ihrem Browser (`localStorage`) gespeichert.
 - Nur auf japanischen Seiten werden japanische Schriftarten (für die Darstellung außerhalb von Windows) von Google Fonts geladen; dabei stellt Ihr Browser eine Verbindung zu den Servern von Google her.
 - Der Server führt übliche Zugriffsprotokolle zur Fehleranalyse und Missbrauchsabwehr.

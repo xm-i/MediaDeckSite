@@ -2,10 +2,10 @@
 title: Informativa sulla privacy
 description: 'Informazioni gestite dall''app MediaDeck e dal sito web (feedback ricevuti e connessioni di rete).'
 lead: 'Questa informativa descrive quali dati vengono gestiti da MediaDeck (l''app) e da questo sito web (mediadeck.xm-i.net).'
-lastUpdated: '2026-12-23'
+lastUpdated: '2026-12-25'
 ---
 
-Ultimo aggiornamento: 2026-12-23
+Ultimo aggiornamento: 2026-12-25
 
 Questa pagina è una traduzione dell'originale giapponese. In caso di discrepanze, prevale la versione giapponese.
 
@@ -56,7 +56,8 @@ I feedback ricevuti vengono conservati nel database di un server gestito dallo s
 
 ## Questo sito web
 
-- Non vengono utilizzati cookie né strumenti di tracciamento per statistiche o pubblicità.
+- Per conoscere il numero di visite e la velocità di caricamento delle pagine viene utilizzato Cloudflare Web Analytics. A Cloudflare vengono inviate informazioni come la pagina visitata, la pagina di provenienza e il tempo di caricamento. Secondo Cloudflare, non vengono utilizzati cookie né localStorage e le persone non vengono identificate in base all'indirizzo IP o alle informazioni del browser ([informazioni su Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/)).
+- Non vengono utilizzati cookie né strumenti di tracciamento per scopi pubblicitari.
 - La scelta della lingua di visualizzazione viene salvata esclusivamente nel browser (localStorage).
 - Solo sulle pagine in giapponese vengono caricati da Google Fonts i caratteri giapponesi utilizzati su sistemi diversi da Windows, pertanto solo in quel caso il browser si connette ai server di Google.
 - Il server registra log di accesso standard per la risoluzione di problemi tecnici e la prevenzione degli abusi.

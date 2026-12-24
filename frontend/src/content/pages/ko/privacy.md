@@ -2,10 +2,10 @@
 title: 개인정보 처리방침
 description: 'MediaDeck 앱과 이 사이트에서 처리하는 정보(피드백으로 받는 내용 및 외부 통신)에 대한 안내.'
 lead: 'MediaDeck(앱)과 이 사이트(mediadeck.xm-i.net)에서 처리하는 정보에 대해 설명합니다.'
-lastUpdated: '2026-12-23'
+lastUpdated: '2026-12-25'
 ---
 
-최종 수정일: 2026-12-23
+최종 수정일: 2026-12-25
 
 이 페이지는 일본어 원문을 번역한 것입니다. 내용이 서로 다를 경우 일본어 원문이 우선합니다.
 
@@ -56,7 +56,8 @@ MediaDeck은 등록한 폴더의 파일을 PC에서 읽어 라이브러리를 �
 
 ## 이 사이트
 
-- 분석이나 광고 목적의 쿠키 또는 추적을 사용하지 않습니다.
+- 방문 수와 페이지 표시 속도를 파악하기 위해 Cloudflare Web Analytics를 사용합니다. 열람한 페이지, 유입 경로, 페이지 로딩 시간 등의 정보가 Cloudflare로 전송됩니다. Cloudflare에 따르면 쿠키나 localStorage를 사용하지 않으며, IP 주소나 브라우저 정보로 개인을 식별하지도 않습니다([Cloudflare Web Analytics 안내](https://www.cloudflare.com/web-analytics/)).
+- 광고 목적의 쿠키 또는 추적을 사용하지 않습니다.
 - 표시 언어 선택 값은 브라우저(localStorage)에만 저장됩니다.
 - 일본어 페이지에서만 Windows 이외 환경의 표시에 사용하는 일본어 폰트를 Google Fonts에서 불러오므로, 이때 브라우저가 Google 서버에 연결됩니다.
 - 서버는 장애 대응과 부정 액세스 방지를 위해 일반적인 액세스 로그를 기록합니다.

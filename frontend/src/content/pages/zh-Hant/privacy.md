@@ -2,10 +2,10 @@
 title: 隱私權政策
 description: 說明 MediaDeck 應用程式本體與本網站所處理的資訊，包括意見反應收集的內容與外部網路連線。
 lead: 說明 MediaDeck（應用程式本體）與本網站（mediadeck.xm-i.net）所處理的資訊。
-lastUpdated: '2026-12-23'
+lastUpdated: '2026-12-25'
 ---
 
-最後更新日期：2026-12-23
+最後更新日期：2026-12-25
 
 本頁面為日文原文的譯文。如內容有出入，以日文版為準。
 
@@ -56,7 +56,8 @@ Web 檢視器是讓同一區域網路內的裝置連線至您電腦上執行的�
 
 ## 本網站
 
-- 不會使用用於網站分析或廣告的 Cookie 或追蹤技術。
+- 為了解造訪次數與頁面載入速度，本網站使用 Cloudflare Web Analytics。所瀏覽的頁面、來源頁面與頁面載入時間等資訊會傳送給 Cloudflare。根據 Cloudflare 的說明，該服務不使用 Cookie 或 localStorage，也不會透過 IP 位址或瀏覽器資訊識別個人（[Cloudflare Web Analytics 介紹](https://www.cloudflare.com/web-analytics/)）。
+- 不會使用用於廣告的 Cookie 或追蹤技術。
 - 顯示語言的選擇僅儲存在您的瀏覽器中（localStorage）。
 - 僅在日文頁面中，本網站會從 Google Fonts 載入日文字型（供非 Windows 環境使用），因此瀏覽器在開啟日文頁面時會連線至 Google 伺服器。
 - 為因應系統故障排除與防範未經授權的存取，伺服器會保留一般的存取記錄。

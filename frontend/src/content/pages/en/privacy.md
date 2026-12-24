@@ -2,10 +2,10 @@
 title: Privacy Policy
 description: What information the MediaDeck app and website handle, including feedback and network connections.
 lead: What information MediaDeck (the app) and this website (mediadeck.xm-i.net) handle.
-lastUpdated: '2026-12-23'
+lastUpdated: '2026-12-25'
 ---
 
-Last updated: 2026-12-23
+Last updated: 2026-12-25
 
 This page is a translation of the Japanese original. If the two differ, the Japanese version prevails.
 
@@ -56,7 +56,8 @@ Feedback is stored in a database on a server managed by the developer for as lon
 
 ## This website
 
-- No cookies or tracking are used for analytics or advertising.
+- The site uses Cloudflare Web Analytics to see how many visits it gets and how fast pages load. Information such as the page you viewed, the referring page, and the page load time is sent to Cloudflare. According to Cloudflare, it does not use cookies or localStorage and does not identify individuals from IP addresses or browser information ([about Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/)).
+- No cookies or tracking are used for advertising.
 - Your language choice is stored only in your browser (localStorage).
 - On Japanese pages, the site loads Japanese fonts (used on systems other than Windows) from Google Fonts, so your browser connects to Google's servers.
 - The server keeps standard access logs for troubleshooting and to prevent abuse.
