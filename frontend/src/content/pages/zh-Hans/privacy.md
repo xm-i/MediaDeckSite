@@ -2,10 +2,10 @@
 title: 隐私政策
 description: 说明 MediaDeck 应用本体和本网站所处理的信息（反馈接收内容及外部网络通信）。
 lead: 说明 MediaDeck（应用本体）和本网站（mediadeck.xm-i.net）如何处理相关信息。
-lastUpdated: '2026-12-23'
+lastUpdated: '2026-12-25'
 ---
 
-最后更新日期：2026-12-23
+最后更新日期：2026-12-25
 
 本页面为日文原文的译文。如内容存在差异，以日文版为准。
 
@@ -56,7 +56,8 @@ Web 查看器功能允许同一网络中的设备连接到运行在您电脑上�
 
 ## 本网站
 
-- 不使用任何用于访问统计或广告的 Cookie 或跟踪技术。
+- 为了解访问量和页面加载速度，本网站使用 Cloudflare Web Analytics。所浏览的页面、来源页面和页面加载时间等信息会发送给 Cloudflare。据 Cloudflare 说明，该服务不使用 Cookie 或 localStorage，也不会通过 IP 地址或浏览器信息识别个人（[Cloudflare Web Analytics 介绍](https://www.cloudflare.com/web-analytics/)）。
+- 不使用任何用于广告的 Cookie 或跟踪技术。
 - 显示语言的选择仅保存在您的浏览器（localStorage）中。
 - 仅在日文页面上，本网站会从 Google Fonts 加载日文字体（用于非 Windows 系统），此时浏览器会连接到 Google 的服务器。
 - 为便于故障排查和防范非法访问，服务器会记录常规的访问日志。

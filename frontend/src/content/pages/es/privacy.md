@@ -2,10 +2,10 @@
 title: Política de privacidad
 description: Información que gestionan la aplicación MediaDeck y este sitio web, incluidos los comentarios enviados y las conexiones externas.
 lead: 'A continuación se explica qué información gestionan MediaDeck (la aplicación) y este sitio web (mediadeck.xm-i.net).'
-lastUpdated: '2026-12-23'
+lastUpdated: '2026-12-25'
 ---
 
-Última actualización: 2026-12-23
+Última actualización: 2026-12-25
 
 Esta página es una traducción del original en japonés. En caso de discrepancia, prevalecerá la versión japonesa.
 
@@ -56,7 +56,8 @@ Los comentarios recibidos se almacenan en una base de datos en un servidor gesti
 
 ## Este sitio web
 
-- No utilizamos cookies ni seguimiento con fines de analítica o publicidad.
+- Utilizamos Cloudflare Web Analytics para conocer el número de visitas y la velocidad de carga de las páginas. Se envía a Cloudflare información como la página visitada, la página de procedencia y el tiempo de carga. Según Cloudflare, no se utilizan cookies ni localStorage, ni se identifica a las personas a partir de la dirección IP o la información del navegador ([información sobre Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/)).
+- No utilizamos cookies ni seguimiento con fines publicitarios.
 - La selección de idioma se guarda únicamente en el navegador (`localStorage`).
 - Únicamente en las páginas en japonés, el sitio carga fuentes japonesas desde Google Fonts (empleadas en sistemas distintos de Windows), por lo que en esas páginas el navegador se conecta a los servidores de Google.
 - El servidor registra los datos de acceso habituales para resolver incidencias y prevenir accesos no autorizados.

@@ -2,10 +2,10 @@
 title: Politique de confidentialité
 description: 'Informations traitées par l’application MediaDeck et ce site web, y compris les commentaires et les connexions réseau.'
 lead: Informations traitées par MediaDeck (l’application) et ce site web (mediadeck.xm-i.net).
-lastUpdated: '2026-12-23'
+lastUpdated: '2026-12-25'
 ---
 
-Dernière mise à jour : 2026-12-23
+Dernière mise à jour : 2026-12-25
 
 Cette page est une traduction de l’original japonais. En cas de divergence, la version japonaise fait foi.
 
@@ -56,7 +56,8 @@ Les commentaires reçus sont conservés dans une base de données sur un serveur
 
 ## Ce site web
 
-- Aucun cookie ni outil de suivi n’est utilisé à des fins d’analyse d’audience ou de publicité.
+- Cloudflare Web Analytics est utilisé pour connaître le nombre de visites et la vitesse d’affichage des pages. Des informations telles que la page consultée, la page de provenance et le temps de chargement sont envoyées à Cloudflare. Selon Cloudflare, ni cookies ni localStorage ne sont utilisés, et aucune personne n’est identifiée à partir de son adresse IP ou des informations de son navigateur ([à propos de Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/)).
+- Aucun cookie ni outil de suivi n’est utilisé à des fins publicitaires.
 - Votre choix de langue est enregistré uniquement dans votre navigateur (localStorage).
 - Sur les pages japonaises uniquement, le site charge des polices japonaises (utilisées sur les systèmes autres que Windows) depuis Google Fonts ; votre navigateur se connecte alors aux serveurs de Google.
 - Le serveur conserve des journaux d’accès standard pour le dépannage et la prévention des abus.
