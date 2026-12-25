@@ -134,7 +134,8 @@ public class SlackNotifier(
         var payload = new
         {
             channel = slack.ChannelId,
-            text = $"{categoryLabel} #{feedback.Id}: {feedback.Title}",
+            // 通知やプレビューに出る本文。ここは mrkdwn として解釈されるため、タイトルをエスケープしてメンションやリンクを差し込めないようにする
+            text = $"{categoryLabel} #{feedback.Id}: {EscapeMrkdwn(feedback.Title)}",
             blocks,
         };
 

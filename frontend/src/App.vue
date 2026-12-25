@@ -1,52 +1,87 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { useLocale } from '@/i18n'
+import { useHead, type ResolvableLink } from '@unhead/vue'
+import LanguageMenu from '@/components/LanguageMenu.vue'
+import LocaleLink from '@/components/LocaleLink.vue'
+import RichText from '@/components/RichText.vue'
+import { stripLocalePrefix, useLocale } from '@/i18n'
+import type { DocSlug } from '@/docs/pages'
+import { GITHUB_URL, LICENSE_URL, RELEASES_URL, XMI_URL } from '@/links'
+import { OG_IMAGE_PATH, SITE_NAME, SITE_URL, resolvePageSeo } from '@/seo'
 import './index.css'
-import logoImage from './images/Square150x150Logo.scale-200.png'
+import logoImage from './images/logo-48.png'
 
 const route = useRoute()
-const { locale, setLocale } = useLocale()
+const { locale, localeConfig, messages } = useLocale()
 const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
 
-const t = computed(() =>
-  locale.value === 'ja'
-    ? {
-        mainNavLabel: 'メインナビゲーション',
-        mobileNavLabel: 'モバイルナビゲーション',
-        footerNavLabel: 'フッターナビゲーション',
-        features: '機能',
-        formats: '対応形式',
-        docs: 'ドキュメント',
-        docsFooter: 'ドキュメント',
-        feedback: 'フィードバック',
-        download: 'ダウンロード',
-        releases: 'リリース',
-        xmiFooter: 'xmi (他のプロダクト)',
-        toggleMenu: 'メニューを開閉',
-        switchLanguageLabel: '表示言語の切り替え',
-        languageLabel: '表示言語',
-        footerDesc: 'Windows 10 / 11 向けの高機能メディア管理アプリケーション',
-      }
-    : {
-        mainNavLabel: 'Main navigation',
-        mobileNavLabel: 'Mobile navigation',
-        footerNavLabel: 'Footer navigation',
-        features: 'Features',
-        formats: 'Formats',
-        docs: 'Docs',
-        docsFooter: 'Documentation',
-        feedback: 'Feedback',
-        download: 'Download',
-        releases: 'Releases',
-        xmiFooter: 'xmi (More Products)',
-        toggleMenu: 'Toggle menu',
-        switchLanguageLabel: 'Switch language',
-        languageLabel: 'Language',
-        footerDesc: 'Advanced media management application for Windows 10 / 11',
-      }
+const t = computed(() => messages.value.common)
+const logicalPath = computed(() =>
+  typeof route.meta.logicalPath === 'string'
+    ? route.meta.logicalPath
+    : stripLocalePrefix(route.path).path,
 )
+
+// ページごとの <title>・description・canonical・hreflang・OGP（ビルド時の静的 HTML にも書き出される）
+const pageSeo = computed(() =>
+  resolvePageSeo(messages.value, {
+    locale: locale.value,
+    logicalPath: logicalPath.value,
+    docSlug: typeof route.meta.docSlug === 'string' ? (route.meta.docSlug as DocSlug) : undefined,
+    isPrivacy: route.meta.isPrivacy === true,
+    isRedirectEntry: route.meta.isRedirectEntry === true,
+    isNotFound: route.meta.isNotFound === true,
+  }),
+)
+
+useHead({
+  htmlAttrs: { lang: computed(() => localeConfig.value.bcp47) },
+  title: computed(() => pageSeo.value.title),
+  meta: computed(() => [
+    { name: 'description', content: pageSeo.value.description },
+    ...(pageSeo.value.noindex ? [{ name: 'robots', content: 'noindex' }] : []),
+    { property: 'og:type', content: 'website' },
+    { property: 'og:site_name', content: SITE_NAME },
+    { property: 'og:title', content: pageSeo.value.title },
+    { property: 'og:description', content: pageSeo.value.description },
+    { property: 'og:url', content: pageSeo.value.canonical || `${SITE_URL}${route.path}` },
+    { property: 'og:image', content: `${SITE_URL}${OG_IMAGE_PATH}` },
+    { property: 'og:image:width', content: '1200' },
+    { property: 'og:image:height', content: '630' },
+    { property: 'og:locale', content: pageSeo.value.ogLocale },
+    ...pageSeo.value.ogAlternateLocales.map((altLocale) => ({
+      property: 'og:locale:alternate',
+      content: altLocale,
+    })),
+    { name: 'twitter:card', content: 'summary_large_image' },
+  ]),
+  link: computed<ResolvableLink[]>(() => {
+    const links: ResolvableLink[] = []
+
+    if (!pageSeo.value.noindex) {
+      links.push({ rel: 'canonical', href: pageSeo.value.canonical })
+      for (const alt of pageSeo.value.alternates) {
+        links.push({ rel: 'alternate', hreflang: alt.hreflang, href: alt.href })
+      }
+    }
+
+    // Windows 以外向けの日本語フォント（Noto Sans JP）は日本語ページだけで読み込む
+    if (locale.value === 'ja' && !route.meta.isRedirectEntry) {
+      links.push(
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap',
+        },
+      )
+    }
+
+    return links
+  }),
+})
 
 const handleScroll = () => {
   isScrolled.value = window.scrollY > 16
@@ -62,7 +97,34 @@ watch(
   () => route.fullPath,
   () => {
     isMobileMenuOpen.value = false
-  }
+  },
+)
+
+/** 本文（ページの h1、なければ main）にフォーカスを移す。スクリーンリーダーに新しいページを伝える */
+const focusMain = (preventScroll = true) => {
+  const main = document.getElementById('main')
+  const target = main?.querySelector<HTMLElement>('h1') ?? main
+  if (!target) return
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+  target.focus({ preventScroll })
+}
+
+// クライアント側でのページ遷移（パスが変わったとき）だけ本文へフォーカスを移す。同じページ内のアンカー移動では移さない
+watch(
+  () => route.path,
+  async () => {
+    await nextTick()
+    // /ja#features のようにアンカー付きで別ページから来たときは、その見出しにフォーカスする
+    const anchor = route.hash
+      ? document.getElementById(decodeURIComponent(route.hash.slice(1)))
+      : null
+    if (anchor) {
+      if (!anchor.hasAttribute('tabindex')) anchor.setAttribute('tabindex', '-1')
+      anchor.focus({ preventScroll: true })
+      return
+    }
+    focusMain()
+  },
 )
 
 onMounted(() => {
@@ -78,70 +140,35 @@ onUnmounted(() => {
 
 <template>
   <div class="app-wrapper">
-    <div class="grid-bg" aria-hidden="true"></div>
-
+    <a class="skip-link" href="#main" @click.prevent="focusMain(false)">{{ t.skipToContent }}</a>
     <header :class="['site-header', { 'site-header-scrolled': isScrolled || isMobileMenuOpen }]">
       <div class="nav-content container">
-        <router-link to="/" class="logo" @click="isMobileMenuOpen = false">
-          <img :src="logoImage" alt="MediaDeck Logo" class="logo-img" width="24" height="24" />
+        <LocaleLink to="/" class="logo" @click="isMobileMenuOpen = false">
+          <img :src="logoImage" alt="" class="logo-img" width="24" height="24" />
           <span class="logo-text">MediaDeck</span>
-        </router-link>
+        </LocaleLink>
 
         <nav class="nav-links" :aria-label="t.mainNavLabel">
-          <router-link to="/#features" class="nav-link">{{ t.features }}</router-link>
-          <router-link to="/#media" class="nav-link">{{ t.formats }}</router-link>
-          <router-link
+          <LocaleLink to="/#features" class="nav-link">{{ t.features }}</LocaleLink>
+          <LocaleLink to="/#media" class="nav-link">{{ t.formats }}</LocaleLink>
+          <LocaleLink
             to="/docs"
-            :class="['nav-link', { 'is-active': route.path.startsWith('/docs') }]"
+            :class="['nav-link', { 'is-active': logicalPath.startsWith('/docs') }]"
+            :aria-current="logicalPath.startsWith('/docs') ? 'page' : undefined"
           >
             {{ t.docs }}
-          </router-link>
-          <router-link
+          </LocaleLink>
+          <LocaleLink
             to="/feedback"
-            :class="['nav-link', { 'is-active': route.path === '/feedback' }]"
+            :class="['nav-link', { 'is-active': logicalPath === '/feedback' }]"
           >
             {{ t.feedback }}
-          </router-link>
-          <a href="https://www.xm-i.net/" target="_blank" rel="noopener noreferrer" class="nav-link">
-            xmi
-          </a>
+          </LocaleLink>
+          <a :href="XMI_URL" target="_blank" rel="noopener noreferrer" class="nav-link"> xmi </a>
           <div class="nav-divider" aria-hidden="true"></div>
-          <div class="lang-switch" role="group" :aria-label="t.switchLanguageLabel">
-            <svg
-              class="lang-icon"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
-              <path d="M2 12h20" />
-            </svg>
-            <button
-              type="button"
-              :class="['lang-btn', { 'is-active': locale === 'ja' }]"
-              :aria-pressed="locale === 'ja'"
-              @click="setLocale('ja')"
-            >
-              JA
-            </button>
-            <button
-              type="button"
-              :class="['lang-btn', { 'is-active': locale === 'en' }]"
-              :aria-pressed="locale === 'en'"
-              @click="setLocale('en')"
-            >
-              EN
-            </button>
-          </div>
+          <LanguageMenu variant="dropdown" />
           <a
-            href="https://github.com/xm-i/MediaDeck"
+            :href="GITHUB_URL"
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-secondary btn-sm"
@@ -153,23 +180,16 @@ onUnmounted(() => {
             </svg>
             GitHub
           </a>
-          <a
-            href="https://github.com/xm-i/MediaDeck/releases"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary btn-sm"
-          >
-            {{ t.download }}
-          </a>
+          <LocaleLink to="/download" class="btn btn-primary btn-sm">{{ t.download }}</LocaleLink>
         </nav>
 
         <button
           type="button"
           class="mobile-menu-btn"
-          @click="isMobileMenuOpen = !isMobileMenuOpen"
           :aria-expanded="isMobileMenuOpen"
           aria-controls="mobile-navigation-drawer"
           :aria-label="t.toggleMenu"
+          @click="isMobileMenuOpen = !isMobileMenuOpen"
         >
           <svg
             v-if="!isMobileMenuOpen"
@@ -206,34 +226,31 @@ onUnmounted(() => {
       </div>
 
       <transition name="drawer-drop">
-        <div
-          v-if="isMobileMenuOpen"
-          id="mobile-navigation-drawer"
-          class="mobile-menu-panel"
-        >
+        <div v-if="isMobileMenuOpen" id="mobile-navigation-drawer" class="mobile-menu-panel">
           <nav class="container mobile-menu-inner" :aria-label="t.mobileNavLabel">
-            <router-link to="/#features" class="mobile-nav-link" @click="isMobileMenuOpen = false">
+            <LocaleLink to="/#features" class="mobile-nav-link" @click="isMobileMenuOpen = false">
               {{ t.features }}
-            </router-link>
-            <router-link to="/#media" class="mobile-nav-link" @click="isMobileMenuOpen = false">
+            </LocaleLink>
+            <LocaleLink to="/#media" class="mobile-nav-link" @click="isMobileMenuOpen = false">
               {{ t.formats }}
-            </router-link>
-            <router-link
+            </LocaleLink>
+            <LocaleLink
               to="/docs"
-              :class="['mobile-nav-link', { 'is-active': route.path.startsWith('/docs') }]"
+              :class="['mobile-nav-link', { 'is-active': logicalPath.startsWith('/docs') }]"
+              :aria-current="logicalPath.startsWith('/docs') ? 'page' : undefined"
               @click="isMobileMenuOpen = false"
             >
               {{ t.docs }}
-            </router-link>
-            <router-link
+            </LocaleLink>
+            <LocaleLink
               to="/feedback"
-              :class="['mobile-nav-link', { 'is-active': route.path === '/feedback' }]"
+              :class="['mobile-nav-link', { 'is-active': logicalPath === '/feedback' }]"
               @click="isMobileMenuOpen = false"
             >
               {{ t.feedback }}
-            </router-link>
+            </LocaleLink>
             <a
-              href="https://www.xm-i.net/"
+              :href="XMI_URL"
               target="_blank"
               rel="noopener noreferrer"
               class="mobile-nav-link"
@@ -241,30 +258,10 @@ onUnmounted(() => {
             >
               xmi
             </a>
-            <div class="mobile-lang-row">
-              <span class="mobile-lang-label">{{ t.languageLabel }}</span>
-              <div class="mobile-lang-switch" role="group" :aria-label="t.switchLanguageLabel">
-                <button
-                  type="button"
-                  :class="['mobile-lang-btn', { 'is-active': locale === 'ja' }]"
-                  :aria-pressed="locale === 'ja'"
-                  @click="setLocale('ja')"
-                >
-                  日本語 (JA)
-                </button>
-                <button
-                  type="button"
-                  :class="['mobile-lang-btn', { 'is-active': locale === 'en' }]"
-                  :aria-pressed="locale === 'en'"
-                  @click="setLocale('en')"
-                >
-                  English (EN)
-                </button>
-              </div>
-            </div>
+            <LanguageMenu variant="mobile" @select="isMobileMenuOpen = false" />
             <div class="mobile-menu-actions">
               <a
-                href="https://github.com/xm-i/MediaDeck"
+                :href="GITHUB_URL"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-secondary btn-lg"
@@ -272,15 +269,13 @@ onUnmounted(() => {
               >
                 GitHub
               </a>
-              <a
-                href="https://github.com/xm-i/MediaDeck/releases"
-                target="_blank"
-                rel="noopener noreferrer"
+              <LocaleLink
+                to="/download"
                 class="btn btn-primary btn-lg"
                 @click="isMobileMenuOpen = false"
               >
                 {{ t.download }}
-              </a>
+              </LocaleLink>
             </div>
           </nav>
         </div>
@@ -303,24 +298,25 @@ onUnmounted(() => {
 
         <div class="footer-meta">
           <nav class="footer-links" :aria-label="t.footerNavLabel">
-            <router-link to="/docs">{{ t.docsFooter }}</router-link>
-            <router-link to="/feedback">{{ t.feedback }}</router-link>
-            <a href="https://github.com/xm-i/MediaDeck" target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-            <a
-              href="https://github.com/xm-i/MediaDeck/releases"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <LocaleLink to="/docs">{{ t.docsFooter }}</LocaleLink>
+            <LocaleLink to="/feedback">{{ t.feedback }}</LocaleLink>
+            <LocaleLink to="/faq">{{ t.faq }}</LocaleLink>
+            <LocaleLink to="/changelog">{{ t.changelog }}</LocaleLink>
+            <LocaleLink to="/privacy">{{ t.privacy }}</LocaleLink>
+            <a :href="GITHUB_URL" target="_blank" rel="noopener noreferrer"> GitHub </a>
+            <a :href="RELEASES_URL" target="_blank" rel="noopener noreferrer">
               {{ t.releases }}
             </a>
-            <a href="https://www.xm-i.net/" target="_blank" rel="noopener noreferrer">
+            <a :href="XMI_URL" target="_blank" rel="noopener noreferrer">
               {{ t.xmiFooter }}
             </a>
           </nav>
           <p class="copyright">
-            Released under the MIT License. &copy; {{ new Date().getFullYear() }} MediaDeck Contributors.
+            <RichText :template="t.licenseTemplate">
+              <template #license>
+                <a :href="LICENSE_URL" target="_blank" rel="noopener noreferrer">GNU GPL v3.0</a>
+              </template>
+            </RichText>
           </p>
         </div>
       </div>
@@ -336,24 +332,41 @@ onUnmounted(() => {
   flex-direction: column;
 }
 
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1100;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: var(--shadow-flyout);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
 .site-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 60px;
+  height: var(--header-height);
   z-index: 1000;
-  background-color: rgba(9, 10, 13, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background-color: var(--bg-header);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-subtle);
   transition:
-    background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
-    border-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out);
 }
 
 .site-header-scrolled {
-  background-color: var(--bg-glass);
   border-bottom-color: var(--border-hover);
 }
 
@@ -369,9 +382,9 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-body);
   color: var(--text-primary);
   text-decoration: none;
   border-radius: var(--radius-xs);
@@ -400,18 +413,18 @@ onUnmounted(() => {
   border-radius: var(--radius-sm);
   white-space: nowrap;
   transition:
-    color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+    color 140ms var(--ease-out),
+    background-color 140ms var(--ease-out);
 }
 
 .nav-link:hover {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: var(--fill-hover);
 }
 
 .nav-link.is-active {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: var(--fill-pressed);
 }
 
 .nav-divider {
@@ -419,66 +432,6 @@ onUnmounted(() => {
   height: 18px;
   background-color: var(--border-subtle);
   margin: 0 4px;
-}
-
-.lang-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 2px;
-  min-height: 32px;
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-}
-
-.lang-icon {
-  color: var(--text-muted);
-  margin: 0 4px 0 6px;
-  flex-shrink: 0;
-}
-
-.lang-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 26px;
-  padding: 2px 8px;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--text-secondary);
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--radius-xs);
-  cursor: pointer;
-  user-select: none;
-  transition:
-    color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 80ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.lang-btn:hover {
-  color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.05);
-}
-
-.lang-btn:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 2px;
-}
-
-.lang-btn:active {
-  transform: scale(0.97);
-}
-
-.lang-btn.is-active {
-  color: var(--accent-primary);
-  background-color: var(--accent-subtle);
-  border-color: var(--accent-border);
 }
 
 .mobile-menu-btn {
@@ -493,12 +446,12 @@ onUnmounted(() => {
   color: var(--text-primary);
   cursor: pointer;
   transition:
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 80ms cubic-bezier(0.23, 1, 0.32, 1);
+    background-color 140ms var(--ease-out),
+    transform 80ms var(--ease-out);
 }
 
 .mobile-menu-btn:hover {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: var(--fill-pressed);
 }
 
 .mobile-menu-btn:active {
@@ -507,12 +460,14 @@ onUnmounted(() => {
 
 .mobile-menu-panel {
   position: fixed;
-  top: 60px;
+  top: var(--header-height);
   left: 0;
   right: 0;
+  max-height: calc(100vh - var(--header-height));
+  overflow-y: auto;
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--shadow-flyout);
   transform-origin: top center;
 }
 
@@ -534,82 +489,14 @@ onUnmounted(() => {
   color: var(--text-secondary);
   border-radius: var(--radius-sm);
   transition:
-    color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+    color 140ms var(--ease-out),
+    background-color 140ms var(--ease-out);
 }
 
 .mobile-nav-link:hover,
 .mobile-nav-link.is-active {
   color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.05);
-}
-
-.mobile-lang-row {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 8px;
-  padding: 12px 12px 4px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.mobile-lang-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.mobile-lang-switch {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  padding: 4px;
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-}
-
-.mobile-lang-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 8px 12px;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  user-select: none;
-  transition:
-    color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 80ms cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.mobile-lang-btn:hover {
-  color: var(--text-primary);
-  background-color: rgba(255, 255, 255, 0.04);
-}
-
-.mobile-lang-btn:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 2px;
-}
-
-.mobile-lang-btn:active {
-  transform: scale(0.97);
-}
-
-.mobile-lang-btn.is-active {
-  color: var(--accent-primary);
-  background-color: var(--accent-subtle);
-  border-color: var(--accent-border);
-  font-weight: 600;
+  background-color: var(--fill-hover);
 }
 
 .mobile-menu-actions {
@@ -624,8 +511,8 @@ onUnmounted(() => {
 .drawer-drop-enter-active,
 .drawer-drop-leave-active {
   transition:
-    opacity 180ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
 }
 
 .drawer-drop-enter-from,
@@ -696,6 +583,16 @@ onUnmounted(() => {
   color: var(--text-primary);
 }
 
+.copyright a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.copyright a:hover {
+  color: var(--text-primary);
+}
+
 .copyright {
   color: var(--text-muted);
   font-size: 0.8125rem;
@@ -716,7 +613,7 @@ onUnmounted(() => {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 860px) {
   .nav-links {
     display: none;
   }
@@ -739,7 +636,7 @@ onUnmounted(() => {
   }
 }
 
-@media (min-width: 769px) {
+@media (min-width: 861px) {
   .mobile-menu-panel {
     display: none;
   }

@@ -1,68 +1,58 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { useLocale } from '@/i18n'
+import LocaleLink from '@/components/LocaleLink.vue'
+import { docLogicalPath, docPages, type DocGroup } from '@/docs/pages'
+import { normalizeLogicalPath, useLocale } from '@/i18n'
 
 interface NavItem {
   path: string
   title: string
+  group: DocGroup
+}
+
+interface NavGroup {
+  id: DocGroup
+  title: string
+  items: NavItem[]
 }
 
 const route = useRoute()
-const { locale } = useLocale()
+const { messages, toLocalePath } = useLocale()
 const isDocsMenuOpen = ref(false)
 
-const t = computed(() =>
-  locale.value === 'ja'
-    ? {
-        docsFallback: 'ドキュメント',
-        mobilePrefix: '目次',
-        sidebarTitle: 'ドキュメント目次',
-        closeAriaLabel: '閉じる',
-        breadcrumbAriaLabel: 'パンくずリスト',
-        pagerAriaLabel: '前後のページ',
-        prevLabel: '前のページ',
-        nextLabel: '次のページ',
-      }
-    : {
-        docsFallback: 'Documentation',
-        mobilePrefix: 'Contents',
-        sidebarTitle: 'Documentation',
-        closeAriaLabel: 'Close',
-        breadcrumbAriaLabel: 'Breadcrumb',
-        pagerAriaLabel: 'Page navigation',
-        prevLabel: 'Previous',
-        nextLabel: 'Next',
-      }
-)
+const t = computed(() => messages.value.common.docsUi)
 
 const navItems = computed<NavItem[]>(() =>
-  locale.value === 'ja'
-    ? [
-        { path: '/docs/getting-started', title: '1. はじめに' },
-        { path: '/docs/basic-operations', title: '2. 基本操作' },
-        { path: '/docs/repository', title: '3. リポジトリ管理' },
-        { path: '/docs/search-filter', title: '4. 検索・フィルタリング' },
-        { path: '/docs/tags', title: '5. タグ管理' },
-        { path: '/docs/metadata', title: '6. 詳細情報・メタデータ' },
-        { path: '/docs/tools', title: '7. ツール' },
-        { path: '/docs/settings', title: '8. 設定' },
-        { path: '/docs/map', title: '9. マップビュー' },
-      ]
-    : [
-        { path: '/docs/getting-started', title: '1. Getting Started' },
-        { path: '/docs/basic-operations', title: '2. Basic Operations' },
-        { path: '/docs/repository', title: '3. Repository Management' },
-        { path: '/docs/search-filter', title: '4. Search & Filtering' },
-        { path: '/docs/tags', title: '5. Tag Management' },
-        { path: '/docs/metadata', title: '6. Details & Metadata' },
-        { path: '/docs/tools', title: '7. Tools' },
-        { path: '/docs/settings', title: '8. Settings' },
-        { path: '/docs/map', title: '9. Map View' },
-      ]
+  docPages.map((page) => ({
+    path: toLocalePath(docLogicalPath(page.slug)),
+    title: messages.value.contentMeta.docs[page.slug].title,
+    group: page.group,
+  })),
 )
 
-const currentIndex = computed(() => navItems.value.findIndex((item) => item.path === route.path))
+// pages.ts の順のまま、同じグループが続く範囲を 1 つの見出しにまとめる
+const navGroups = computed<NavGroup[]>(() => {
+  const groups: NavGroup[] = []
+  for (const item of navItems.value) {
+    const last = groups[groups.length - 1]
+    if (last && last.id === item.group) {
+      last.items.push(item)
+    } else {
+      groups.push({
+        id: item.group,
+        title: t.value.docGroups[item.group],
+        items: [item],
+      })
+    }
+  }
+  return groups
+})
+
+const currentPath = computed(() => normalizeLogicalPath(route.path))
+const currentIndex = computed(() =>
+  navItems.value.findIndex((item) => item.path === currentPath.value),
+)
 
 const currentTitle = computed(() => {
   const idx = currentIndex.value
@@ -90,7 +80,7 @@ watch(
   () => route.path,
   () => {
     isDocsMenuOpen.value = false
-  }
+  },
 )
 
 onMounted(() => {
@@ -109,9 +99,9 @@ onUnmounted(() => {
       <button
         type="button"
         class="docs-mobile-menu-btn"
-        @click="isDocsMenuOpen = !isDocsMenuOpen"
         :aria-expanded="isDocsMenuOpen"
         aria-controls="docs-sidebar-nav"
+        @click="isDocsMenuOpen = !isDocsMenuOpen"
       >
         <span class="docs-mobile-label-group">
           <span class="docs-mobile-prefix">{{ t.mobilePrefix }}</span>
@@ -140,8 +130,8 @@ onUnmounted(() => {
         <button
           type="button"
           class="close-btn"
-          @click="isDocsMenuOpen = false"
           :aria-label="t.closeAriaLabel"
+          @click="isDocsMenuOpen = false"
         >
           <svg
             width="20"
@@ -160,19 +150,21 @@ onUnmounted(() => {
         </button>
       </div>
 
-      <div class="sidebar-section-label">{{ t.sidebarTitle }}</div>
       <nav class="docs-nav" :aria-label="t.sidebarTitle">
-        <ul>
-          <li v-for="item in navItems" :key="item.path">
-            <router-link
-              :to="item.path"
-              :class="{ active: route.path === item.path }"
-              @click="isDocsMenuOpen = false"
-            >
-              {{ item.title }}
-            </router-link>
-          </li>
-        </ul>
+        <section v-for="group in navGroups" :key="group.id" class="docs-nav-group">
+          <h2 :id="`docs-nav-${group.id}`" class="docs-nav-heading">{{ group.title }}</h2>
+          <ul :aria-labelledby="`docs-nav-${group.id}`">
+            <li v-for="item in group.items" :key="item.path">
+              <router-link
+                :to="item.path"
+                :class="{ active: currentPath === item.path }"
+                @click="isDocsMenuOpen = false"
+              >
+                {{ item.title }}
+              </router-link>
+            </li>
+          </ul>
+        </section>
       </nav>
     </aside>
 
@@ -181,16 +173,16 @@ onUnmounted(() => {
       <div
         v-if="isDocsMenuOpen"
         class="docs-mobile-overlay"
-        @click="isDocsMenuOpen = false"
         aria-hidden="true"
+        @click="isDocsMenuOpen = false"
       ></div>
     </transition>
 
     <!-- Main Content Area -->
-    <main class="docs-main">
+    <main id="main" class="docs-main">
       <div class="docs-article-column">
         <nav class="docs-breadcrumb" :aria-label="t.breadcrumbAriaLabel">
-          <router-link to="/docs" class="breadcrumb-root mono">Docs</router-link>
+          <LocaleLink to="/docs" class="breadcrumb-root">{{ t.breadcrumbRoot }}</LocaleLink>
           <span class="breadcrumb-sep" aria-hidden="true">/</span>
           <span class="breadcrumb-current">{{ currentTitle }}</span>
         </nav>
@@ -199,16 +191,8 @@ onUnmounted(() => {
           <router-view />
         </article>
 
-        <nav
-          v-if="prevItem || nextItem"
-          class="docs-pager"
-          :aria-label="t.pagerAriaLabel"
-        >
-          <router-link
-            v-if="prevItem"
-            :to="prevItem.path"
-            class="pager-card pager-prev"
-          >
+        <nav v-if="prevItem || nextItem" class="docs-pager" :aria-label="t.pagerAriaLabel">
+          <router-link v-if="prevItem" :to="prevItem.path" class="pager-card pager-prev">
             <span class="pager-dir">
               <svg
                 width="14"
@@ -229,11 +213,7 @@ onUnmounted(() => {
           </router-link>
           <div v-else class="pager-spacer" aria-hidden="true"></div>
 
-          <router-link
-            v-if="nextItem"
-            :to="nextItem.path"
-            class="pager-card pager-next"
-          >
+          <router-link v-if="nextItem" :to="nextItem.path" class="pager-card pager-next">
             <span class="pager-dir">
               {{ t.nextLabel }}
               <svg
@@ -273,15 +253,29 @@ onUnmounted(() => {
   flex-shrink: 0;
   position: sticky;
   top: 84px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
 }
 
-.sidebar-section-label {
-  font-size: 0.75rem;
+/* グループの間に罫線を引き、見出しから次のグループが始まることを示す */
+.docs-nav-group + .docs-nav-group {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/*
+ * グループ見出し（押せない）: 小さめ・色を落とした文字で、リンクより左に置く。
+ * リンクは見出しの下に字下げし、縦の罫線でぶら下げる（Fluent の NavigationView の見出しと項目に合わせる）。
+ */
+.docs-nav-heading {
+  font-size: var(--text-caption);
   font-weight: 600;
+  line-height: 1.4;
   color: var(--text-muted);
-  padding: 0 12px 10px;
-  margin-bottom: 6px;
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 0 12px 8px;
+  margin: 0;
+  cursor: default;
 }
 
 .mobile-sidebar-header,
@@ -292,37 +286,50 @@ onUnmounted(() => {
 .docs-nav ul {
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin: 0 0 0 12px;
+  border-left: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
+/* 開けるページ: 見出しより大きく濃い文字、行全体が押せる範囲。ホバーで背景と左の線が出る */
 .docs-nav a {
   display: flex;
   align-items: center;
+  margin-left: -1px;
   padding: 8px 12px;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   text-decoration: none;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   border-left: 2px solid transparent;
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: var(--text-small);
+  font-weight: 400;
+  line-height: 1.4;
   transition:
-    color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+    color 140ms var(--ease-out),
+    background-color 140ms var(--ease-out),
+    border-color 140ms var(--ease-out);
 }
 
 .docs-nav a:hover {
-  background-color: rgba(255, 255, 255, 0.04);
-  color: var(--text-primary);
+  background-color: var(--fill-hover);
+  border-left-color: var(--border-strong);
+}
+
+.docs-nav a:active {
+  background-color: var(--fill-pressed);
+}
+
+/* サイドバーは overflow で切れるため、フォーカス枠は内側に描く */
+.docs-nav a:focus-visible {
+  outline-offset: -2px;
 }
 
 .docs-nav a.active {
   background-color: var(--accent-subtle);
-  border-left-color: var(--accent-primary);
-  color: var(--accent-primary);
+  border-left-color: var(--accent-text);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -349,7 +356,7 @@ onUnmounted(() => {
 }
 
 .breadcrumb-root:hover {
-  color: var(--accent-primary);
+  color: var(--accent-text);
 }
 
 .breadcrumb-current {
@@ -376,9 +383,9 @@ onUnmounted(() => {
   border-radius: var(--radius-md);
   text-decoration: none;
   transition:
-    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 80ms cubic-bezier(0.23, 1, 0.32, 1);
+    border-color 140ms var(--ease-out),
+    background-color 140ms var(--ease-out),
+    transform 80ms var(--ease-out);
 }
 
 .pager-card:hover {
@@ -411,7 +418,7 @@ onUnmounted(() => {
 
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: opacity 180ms var(--ease-out);
 }
 
 .fade-enter-from,
@@ -424,10 +431,6 @@ onUnmounted(() => {
     flex-direction: column;
     padding-top: 76px;
     gap: 16px;
-  }
-
-  .sidebar-section-label {
-    display: none;
   }
 
   .docs-mobile-header {
@@ -453,11 +456,11 @@ onUnmounted(() => {
     font-size: 0.875rem;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--shadow-flyout);
     transition:
-      border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-      background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-      transform 80ms cubic-bezier(0.23, 1, 0.32, 1);
+      border-color 140ms var(--ease-out),
+      background-color 140ms var(--ease-out),
+      transform 80ms var(--ease-out);
   }
 
   .docs-mobile-menu-btn:hover {
@@ -505,12 +508,12 @@ onUnmounted(() => {
     z-index: 2000;
     padding: 16px;
     transform: translateX(-100%);
-    transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    transition: transform 200ms var(--ease-out);
     display: flex;
     flex-direction: column;
     gap: 12px;
     overflow-y: auto;
-    box-shadow: 16px 0 40px rgba(0, 0, 0, 0.65);
+    box-shadow: var(--shadow-flyout);
   }
 
   .docs-sidebar.mobile-open {
@@ -543,13 +546,13 @@ onUnmounted(() => {
     align-items: center;
     justify-content: center;
     transition:
-      color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-      background-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+      color 140ms var(--ease-out),
+      background-color 140ms var(--ease-out);
   }
 
   .close-btn:hover {
     color: var(--text-primary);
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: var(--fill-hover);
   }
 
   .docs-nav a {
@@ -559,7 +562,7 @@ onUnmounted(() => {
   .docs-mobile-overlay {
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: var(--overlay);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     z-index: 1999;
@@ -619,6 +622,55 @@ onUnmounted(() => {
   font-size: 0.9375rem;
 }
 
+.docs-content ol {
+  margin-bottom: 20px;
+  padding-left: 24px;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.docs-content li > ul,
+.docs-content li > ol {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.docs-content a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.docs-content kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 6px;
+  border: 1px solid var(--border-hover);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.8125em;
+  line-height: 1.6;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 補足・注意（Fluent の InfoBar に寄せた罫線のみの囲み） */
+.docs-content .note {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+}
+
+.docs-content .note p:last-child,
+.docs-content .note ul:last-child {
+  margin-bottom: 0;
+}
+
 .docs-content li {
   margin-bottom: 8px;
   line-height: 1.65;
@@ -631,12 +683,16 @@ onUnmounted(() => {
 
 .docs-content code {
   font-family: var(--font-mono);
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  color: var(--accent-primary);
-  padding: 2px 6px;
-  border-radius: var(--radius-xs);
-  font-size: 0.85em;
+  background-color: var(--fill-hover);
+  color: var(--text-primary);
+  padding: 1px 4px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875em;
+}
+
+/* 表の中の長いコード（テーブル名・JSON の例など）で、スマートフォンの画面幅を超えないよう折り返す */
+.docs-content td code {
+  overflow-wrap: anywhere;
 }
 
 .docs-content table {
@@ -679,6 +735,14 @@ onUnmounted(() => {
 
 .docs-content td {
   color: var(--text-secondary);
+}
+
+.docs-content td:first-child {
+  min-width: 7em;
+}
+
+.docs-content td:has(> kbd) {
+  white-space: nowrap;
 }
 
 .docs-content td strong {

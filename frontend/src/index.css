@@ -1,40 +1,134 @@
+/*
+ * MediaDeck Site design tokens
+ *
+ * アプリ本体（WinUI 3 / Fluent）と同じ見た目の言葉で組む。
+ * - テーマは OS のライト／ダーク設定に追従する（color-scheme + light-dark()）
+ * - アクセントは Windows 既定のアクセント（アプリの既定「System」と同じ青）
+ * - 角丸はコントロール 4px / カード・画像 8px（Fluent と同じ）
+ * - 余白は 4px グリッド
+ * 色・文字・余白・角丸はここで定義したトークンだけを使い、各コンポーネントで直接色を書かない。
+ */
 :root {
-  /* Foundation Surface & Text Tokens */
-  --bg-canvas: #090a0d;
-  --bg-surface: #111318;
-  --bg-surface-elevated: #171a21;
-  --bg-glass: rgba(15, 17, 22, 0.84);
+  color-scheme: light dark;
 
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.16);
+  /* Surfaces */
+  --bg-canvas: light-dark(#f7f7f7, #1c1c1c);
+  --bg-surface: light-dark(#ffffff, #242424);
+  --bg-surface-elevated: light-dark(#fbfbfb, #2b2b2b);
+  --bg-header: light-dark(rgba(247, 247, 247, 0.9), rgba(28, 28, 28, 0.9));
+  --fill-hover: light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.06));
+  --fill-pressed: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.09));
+  --overlay: light-dark(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.6));
 
-  /* Accent (WinUI 3 Sky Cobalt from MediaDeck UI) */
-  --accent-primary: #38bdf8;
-  --accent-primary-hover: #7dd3fc;
-  --accent-foreground: #090a0d;
-  --accent-subtle: rgba(56, 189, 248, 0.12);
-  --accent-border: rgba(56, 189, 248, 0.28);
+  /* Borders */
+  --border-subtle: light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.08));
+  --border-hover: light-dark(rgba(0, 0, 0, 0.18), rgba(255, 255, 255, 0.16));
+  --border-strong: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.28));
 
-  --text-primary: #f4f4f5;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  /* Accent (Windows default accent) */
+  --accent-primary: light-dark(#005fb8, #60cdff);
+  --accent-primary-hover: light-dark(#1a6fc0, #7dd6ff);
+  --accent-foreground: light-dark(#ffffff, #002236);
+  --accent-text: light-dark(#005fb8, #60cdff);
+  --accent-subtle: light-dark(rgba(0, 95, 184, 0.08), rgba(96, 205, 255, 0.12));
+  --accent-border: light-dark(rgba(0, 95, 184, 0.35), rgba(96, 205, 255, 0.35));
 
-  /* Typography */
-  --font-sans: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  /* Text */
+  --text-primary: light-dark(#1a1a1a, #ffffff);
+  --text-secondary: light-dark(#4f4f4f, #cfcfcf);
+  --text-muted: light-dark(#6b6b6b, #a0a0a0);
 
-  /* Radii */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 12px;
+  /* Status */
+  --danger-text: light-dark(#b3261e, #ff99a4);
+  --danger-bg: light-dark(#fde7e9, rgba(255, 153, 164, 0.1));
+  --danger-border: light-dark(rgba(179, 38, 30, 0.35), rgba(255, 153, 164, 0.35));
 
-  /* Legacy Aliases */
-  --bg-color: var(--bg-canvas);
-  --bg-color-secondary: var(--bg-surface);
-  --border-color: var(--border-subtle);
-  --accent-color: var(--accent-primary);
-  --font-display: var(--font-sans);
+  /* Elevation */
+  --shadow-card: light-dark(0 2px 8px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.35));
+  --shadow-window: light-dark(0 16px 40px rgba(0, 0, 0, 0.16), 0 16px 40px rgba(0, 0, 0, 0.5));
+  --shadow-flyout: light-dark(0 8px 24px rgba(0, 0, 0, 0.14), 0 8px 24px rgba(0, 0, 0, 0.5));
+
+  /* Typography: デフォルトは欧文（Windows の Segoe UI 優先）、言語別フォントは下の :lang(...) で上書き */
+  --font-sans:
+    'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
+    Arial, sans-serif;
+  --font-display:
+    'Segoe UI Variable Display', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
+    Arial, sans-serif;
+  --font-mono: 'Cascadia Mono', Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-caption: 0.75rem; /* 12 */
+  --text-small: 0.875rem; /* 14 */
+  --text-body: 1rem; /* 16 */
+  --text-body-large: 1.125rem; /* 18 */
+  --text-subtitle: 1.25rem; /* 20 */
+  --text-title: 1.75rem; /* 28 */
+  --text-display: clamp(2rem, 1.4rem + 2.4vw, 2.75rem); /* 32-44 */
+
+  /* Spacing (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* Radii (Fluent) */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-fast: 120ms;
+  --duration-normal: 160ms;
+
+  /* Layout */
+  --header-height: 56px;
+  --content-max: 1200px;
+}
+
+/* 言語別フォント（漢字の字形違いを防ぎ、Noto Sans JP は日本語ページのみ読み込む） */
+:lang(ja) {
+  --font-sans:
+    'Segoe UI Variable Text', 'Segoe UI', 'Yu Gothic UI', 'Meiryo UI', 'Noto Sans JP',
+    -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+  --font-display:
+    'Segoe UI Variable Display', 'Segoe UI', 'Yu Gothic UI', 'Meiryo UI', 'Noto Sans JP',
+    -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+}
+
+:lang(zh-Hans) {
+  --font-sans:
+    'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC',
+    'Noto Sans SC', sans-serif;
+  --font-display:
+    'Segoe UI Variable Display', 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', 'PingFang SC',
+    'Noto Sans SC', sans-serif;
+}
+
+:lang(zh-Hant) {
+  --font-sans:
+    'Segoe UI Variable Text', 'Segoe UI', 'Microsoft JhengHei UI', 'Microsoft JhengHei',
+    'PingFang TC', 'Noto Sans TC', sans-serif;
+  --font-display:
+    'Segoe UI Variable Display', 'Segoe UI', 'Microsoft JhengHei UI', 'Microsoft JhengHei',
+    'PingFang TC', 'Noto Sans TC', sans-serif;
+}
+
+:lang(ko) {
+  --font-sans:
+    'Segoe UI Variable Text', 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR',
+    sans-serif;
+  --font-display:
+    'Segoe UI Variable Display', 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR',
+    sans-serif;
 }
 
 *,
@@ -47,14 +141,15 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: calc(var(--header-height) + var(--space-6));
 }
 
 body {
   font-family: var(--font-sans);
+  font-size: var(--text-body);
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  line-height: 1.6;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -71,29 +166,57 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--text-primary);
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  transition: color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+code,
+kbd {
+  font-family: var(--font-mono);
+}
+
+/* ページ遷移時にプログラムからフォーカスする見出しなどは、マウス操作ではリングを出さない */
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--text-primary);
   outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
-/* Layout & Utility Classes */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+/* Layout & utility classes */
 .container {
-  max-width: 1200px;
+  max-width: var(--content-max);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--space-6);
 }
 
 .tabular-nums {
@@ -105,31 +228,26 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
-/* Architectural Top Hairline Grid */
-.grid-bg {
+.visually-hidden {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 680px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 55%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 55%, transparent 100%);
-  z-index: -1;
-  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-/* 8-State Interactive Button System */
+/* Buttons (Fluent: accent / standard / subtle) */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   font-family: var(--font-sans);
-  font-weight: 500;
+  font-weight: 600;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   cursor: pointer;
@@ -137,49 +255,39 @@ a {
   text-decoration: none;
   white-space: nowrap;
   transition:
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 80ms cubic-bezier(0.23, 1, 0.32, 1);
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .btn svg {
   flex-shrink: 0;
 }
 
-.btn:focus-visible {
-  outline: 2px solid var(--accent-primary);
-  outline-offset: 2px;
-}
-
-.btn:active {
-  transform: scale(0.97);
-}
-
 .btn:disabled,
-.btn[aria-disabled="true"] {
+.btn[aria-disabled='true'] {
   opacity: 0.5;
   cursor: not-allowed;
   pointer-events: none;
 }
 
 .btn-sm {
-  padding: 6px 12px;
-  font-size: 0.8125rem;
+  padding: 4px 12px;
+  font-size: var(--text-small);
   line-height: 1.25rem;
   min-height: 32px;
 }
 
 .btn-md {
   padding: 8px 16px;
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   line-height: 1.25rem;
   min-height: 40px;
 }
 
 .btn-lg {
   padding: 10px 20px;
-  font-size: 0.9375rem;
+  font-size: var(--text-body);
   line-height: 1.5rem;
   min-height: 44px;
 }
@@ -187,24 +295,31 @@ a {
 .btn-primary {
   background-color: var(--accent-primary);
   color: var(--accent-foreground);
-  font-weight: 600;
 }
 
 .btn-primary:hover {
   background-color: var(--accent-primary-hover);
-  color: var(--accent-foreground);
+}
+
+.btn-primary:active {
+  opacity: 0.85;
 }
 
 .btn-secondary {
-  background-color: var(--bg-surface-elevated);
+  background-color: var(--bg-surface);
   color: var(--text-primary);
   border-color: var(--border-subtle);
+  border-bottom-color: var(--border-hover);
 }
 
 .btn-secondary:hover {
-  background-color: #1f232c;
+  background-color: var(--bg-surface-elevated);
   border-color: var(--border-hover);
-  color: var(--text-primary);
+}
+
+.btn-secondary:active {
+  background-color: var(--fill-pressed);
+  color: var(--text-secondary);
 }
 
 .btn-ghost {
@@ -213,32 +328,128 @@ a {
 }
 
 .btn-ghost:hover {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: var(--fill-hover);
   color: var(--text-primary);
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-canvas);
-}
-
-::-webkit-scrollbar-thumb {
-  background: #23262f;
-  border-radius: 5px;
-  border: 2px solid var(--bg-canvas);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #323642;
+.btn-ghost:active {
+  background-color: var(--fill-pressed);
 }
 
 @media (max-width: 640px) {
   .container {
-    padding: 0 16px;
+    padding: 0 var(--space-4);
+  }
+}
+
+/* Content pages (ダウンロード・FAQ・更新履歴・プライバシーポリシーなど) */
+.page {
+  padding-top: calc(var(--header-height) + var(--space-16));
+  padding-bottom: var(--space-20);
+}
+
+.page-narrow {
+  max-width: 800px;
+}
+
+.page-title {
+  font-size: var(--text-display);
+  line-height: 1.25;
+  margin-bottom: var(--space-4);
+}
+
+.page-lead {
+  font-size: var(--text-body-large);
+  color: var(--text-secondary);
+  max-width: 40em;
+  margin-bottom: var(--space-10);
+}
+
+.prose {
+  color: var(--text-secondary);
+}
+
+.prose h2 {
+  font-size: var(--text-title);
+  color: var(--text-primary);
+  margin: var(--space-12) 0 var(--space-4);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.prose h3 {
+  font-size: var(--text-subtitle);
+  color: var(--text-primary);
+  margin: var(--space-8) 0 var(--space-3);
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose table {
+  margin-bottom: var(--space-4);
+  max-width: 44em;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.5em;
+}
+
+.prose li + li {
+  margin-top: var(--space-1);
+}
+
+.prose strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.prose a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose a:hover {
+  color: var(--accent-primary-hover);
+}
+
+.prose code {
+  font-size: 0.875em;
+  padding: 1px 4px;
+  border-radius: var(--radius-sm);
+  background-color: var(--fill-hover);
+  color: var(--text-primary);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+
+.prose th,
+.prose td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.prose td:first-child,
+.prose th:first-child {
+  min-width: 7em;
+}
+
+.prose th {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-top: calc(var(--header-height) + var(--space-10));
+    padding-bottom: var(--space-12);
   }
 }

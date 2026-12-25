@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
+import LocaleLink from '@/components/LocaleLink.vue'
 import { useLocale } from '@/i18n'
-
-type FeedbackCategory = 'BugReport' | 'FeatureRequest' | 'Other'
+import type { FeedbackCategory } from '@/i18n/types'
 
 interface TurnstileRenderOptions {
   sitekey: string
@@ -46,7 +46,7 @@ const ALLOWED_IMAGE_MIME_TYPES = new Set([
 ])
 const ALLOWED_IMAGE_EXTENSIONS = /\.(png|jpe?g|gif|webp|bmp)$/i
 
-const { locale } = useLocale()
+const { messages } = useLocale()
 
 const category = ref<FeedbackCategory>('BugReport')
 const title = ref('')
@@ -76,133 +76,7 @@ const isSubmitting = ref(false)
 const isSubmitted = ref(false)
 const submitError = ref('')
 
-const t = computed(() =>
-  locale.value === 'ja'
-    ? {
-        pageTitle: 'フィードバック | MediaDeck',
-        defaultPageTitle: 'MediaDeck | 高機能メディア管理アプリケーション',
-        heading: 'フィードバックを送る',
-        lead: '不具合の報告、機能のご要望、導入前のご質問などをお送りください。アプリが起動しない場合や別端末からでも送信できます。',
-        appTipTitle: 'アプリが起動している場合',
-        appTipBody:
-          'MediaDeck 本体の「ヘルプ」→「フィードバック」から送ると、OS・アプリバージョン・ライブラリ統計（件数などの数値のみ）・ログを簡単に添付できます。',
-        categoryLabel: '種別',
-        required: '必須',
-        optional: '任意',
-        categories: [
-          {
-            value: 'BugReport' as FeedbackCategory,
-            label: 'バグ報告',
-            hint: '不具合やクラッシュの報告',
-          },
-          {
-            value: 'FeatureRequest' as FeedbackCategory,
-            label: '機能要望',
-            hint: '新機能や改善のアイデア',
-          },
-          {
-            value: 'Other' as FeedbackCategory,
-            label: '質問・その他',
-            hint: '使い方や導入前のご相談',
-          },
-        ],
-        titleLabel: '件名',
-        titlePlaceholder: '例: 動画再生時にアプリが終了する',
-        descriptionLabel: '詳細',
-        descriptionPlaceholder:
-          '発生した状況や再現手順、ご要望の詳細、ご質問の内容などをご記入ください。',
-        environmentLabel: 'ご利用環境',
-        environmentPlaceholder: '例: Windows 11 24H2 / MediaDeck v1.x.x',
-        contactLabel: '連絡先',
-        contactPlaceholder: '例: メールアドレス、GitHub や X のアカウントなど',
-        screenshotLabel: 'スクリーンショット',
-        screenshotHint: 'PNG / JPEG / GIF / WebP / BMP（最大 10 MB）',
-        dropPrompt: 'クリックして画像を選択、またはここにドロップ',
-        removeScreenshot: '画像を削除',
-        screenshotInvalidType: '対応していない画像形式です。PNG / JPEG / GIF / WebP / BMP を選択してください。',
-        screenshotTooLarge: '画像サイズが 10 MB を超えています。別の画像を選択してください。',
-        screenshotReadError: '画像の読み込みに失敗しました。',
-        turnstileLabel: 'スパム防止の確認',
-        turnstileLoadFailed: '確認ウィジェットの読み込みに失敗しました。広告ブロッカー等をご確認のうえ再読み込みしてください。',
-        turnstileExpired: '確認の有効期限が切れました。もう一度チェックしてください。',
-        submit: 'フィードバックを送信',
-        submitting: '送信中...',
-        validationRequired: '件名と詳細を入力してください。',
-        validationTurnstile: 'スパム防止の確認を完了してください。',
-        errorRateLimit: '送信回数の上限に達しました。1 分ほど待ってからもう一度お試しください。',
-        errorTooLarge: '送信データが大きすぎます。スクリーンショットのサイズを減らしてお試しください。',
-        errorBadRequest: '入力内容を確認してください。',
-        errorGeneric: '送信に失敗しました。しばらくしてからもう一度お試しください。',
-        errorNetwork: 'ネットワークエラーが発生しました。接続をご確認のうえ再度お試しください。',
-        successTitle: 'フィードバックを受け付けました',
-        successBody: 'ご報告・ご意見ありがとうございます。今後の開発・改善の参考にさせていただきます。',
-        sendAnother: '別のフィードバックを送る',
-        backHome: 'トップページへ戻る',
-        privacyNote: '送信された内容は開発者へ通知され、製品改善の目的でのみ利用されます。',
-      }
-    : {
-        pageTitle: 'Feedback | MediaDeck',
-        defaultPageTitle: 'MediaDeck | Advanced Media Management Application for Windows',
-        heading: 'Send Feedback',
-        lead: 'Report bugs, request features, or ask questions before getting started—even if MediaDeck cannot launch or from another device.',
-        appTipTitle: 'If MediaDeck is running',
-        appTipBody:
-          'Sending from Help → Feedback inside the app lets you easily attach your OS/app version, numeric-only library statistics, and recent logs.',
-        categoryLabel: 'Category',
-        required: 'Required',
-        optional: 'Optional',
-        categories: [
-          {
-            value: 'BugReport' as FeedbackCategory,
-            label: 'Bug Report',
-            hint: 'Issues, errors, or crashes',
-          },
-          {
-            value: 'FeatureRequest' as FeedbackCategory,
-            label: 'Feature Request',
-            hint: 'New features or improvements',
-          },
-          {
-            value: 'Other' as FeedbackCategory,
-            label: 'Question / Other',
-            hint: 'Usage help or general inquiries',
-          },
-        ],
-        titleLabel: 'Subject',
-        titlePlaceholder: 'e.g., App closes when playing a video',
-        descriptionLabel: 'Details',
-        descriptionPlaceholder:
-          'Describe what happened, steps to reproduce, feature details, or your question.',
-        environmentLabel: 'Environment',
-        environmentPlaceholder: 'e.g., Windows 11 24H2 / MediaDeck v1.x.x',
-        contactLabel: 'Contact',
-        contactPlaceholder: 'e.g., Email address, GitHub, or X handle',
-        screenshotLabel: 'Screenshot',
-        screenshotHint: 'PNG / JPEG / GIF / WebP / BMP (up to 10 MB)',
-        dropPrompt: 'Click to select an image, or drop it here',
-        removeScreenshot: 'Remove image',
-        screenshotInvalidType: 'Unsupported image format. Please select PNG, JPEG, GIF, WebP, or BMP.',
-        screenshotTooLarge: 'The image exceeds the 10 MB limit. Please choose a smaller file.',
-        screenshotReadError: 'Failed to read the selected image.',
-        turnstileLabel: 'Human verification',
-        turnstileLoadFailed: 'Failed to load the verification widget. Check your blocker settings and reload the page.',
-        turnstileExpired: 'Verification expired. Please complete it again.',
-        submit: 'Send Feedback',
-        submitting: 'Sending...',
-        validationRequired: 'Please enter both a subject and details.',
-        validationTurnstile: 'Please complete the human verification check.',
-        errorRateLimit: 'Too many requests. Please wait about a minute and try again.',
-        errorTooLarge: 'Payload is too large. Please try a smaller screenshot.',
-        errorBadRequest: 'Please review your input and try again.',
-        errorGeneric: 'Failed to send feedback. Please try again later.',
-        errorNetwork: 'A network error occurred. Please check your connection and try again.',
-        successTitle: 'Feedback received',
-        successBody: 'Thank you for sharing your report or suggestion. It will help us improve MediaDeck.',
-        sendAnother: 'Send another feedback',
-        backHome: 'Back to home',
-        privacyNote: 'Your submission is sent to the developer and used only to improve MediaDeck.',
-      }
-)
+const t = computed(() => messages.value.feedback)
 
 const canSubmit = computed(() => {
   if (isSubmitting.value) {
@@ -227,14 +101,6 @@ const formattedScreenshotSize = computed(() => {
   }
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`
 })
-
-watch(
-  locale,
-  () => {
-    document.title = t.value.pageTitle
-  },
-  { immediate: true, flush: 'post' }
-)
 
 const clearScreenshot = () => {
   screenshotFileName.value = ''
@@ -367,7 +233,7 @@ const renderTurnstileWidget = async () => {
     turnstileError.value = ''
     turnstileWidgetId = window.turnstile.render(turnstileContainerRef.value, {
       sitekey: turnstileSiteKey.value,
-      theme: 'dark',
+      theme: 'auto',
       callback: (token: string) => {
         turnstileToken.value = token
         turnstileError.value = ''
@@ -409,7 +275,11 @@ const fetchFeedbackConfig = async () => {
       return
     }
 
-    if (data.turnstileEnabled && typeof data.turnstileSiteKey === 'string' && data.turnstileSiteKey.trim()) {
+    if (
+      data.turnstileEnabled &&
+      typeof data.turnstileSiteKey === 'string' &&
+      data.turnstileSiteKey.trim()
+    ) {
       turnstileEnabled.value = true
       turnstileSiteKey.value = data.turnstileSiteKey.trim()
       await renderTurnstileWidget()
@@ -538,12 +408,11 @@ onUnmounted(() => {
     window.turnstile.remove(turnstileWidgetId)
     turnstileWidgetId = null
   }
-  document.title = t.value.defaultPageTitle
 })
 </script>
 
 <template>
-  <main class="feedback-page">
+  <main id="main" class="feedback-page">
     <div class="container feedback-container">
       <header class="feedback-header">
         <h1 class="feedback-title">{{ t.heading }}</h1>
@@ -594,18 +463,13 @@ onUnmounted(() => {
           <button type="button" class="btn btn-primary btn-md" @click="resetForm">
             {{ t.sendAnother }}
           </button>
-          <router-link to="/" class="btn btn-secondary btn-md">
+          <LocaleLink to="/" class="btn btn-secondary btn-md">
             {{ t.backHome }}
-          </router-link>
+          </LocaleLink>
         </div>
       </section>
 
-      <form
-        v-else
-        class="feedback-card feedback-form"
-        novalidate
-        @submit.prevent="handleSubmit"
-      >
+      <form v-else class="feedback-card feedback-form" novalidate @submit.prevent="handleSubmit">
         <div v-if="submitError" class="alert alert-error" role="alert">
           <svg
             width="16"
@@ -658,7 +522,9 @@ onUnmounted(() => {
                   <path d="m8 2 1.88 1.88" />
                   <path d="M14.12 3.88 16 2" />
                   <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" />
-                  <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" />
+                  <path
+                    d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"
+                  />
                   <path d="M12 20v-9" />
                   <path d="M6.53 9C4.6 8.8 3 7.1 3 5" />
                   <path d="M6 13H2" />
@@ -678,7 +544,9 @@ onUnmounted(() => {
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 >
-                  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+                  <path
+                    d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"
+                  />
                   <path d="M9 18h6" />
                   <path d="M10 22h4" />
                 </svg>
@@ -710,9 +578,7 @@ onUnmounted(() => {
               <span>{{ t.titleLabel }}</span>
               <span class="label-badge label-required">{{ t.required }}</span>
             </label>
-            <span class="char-count mono">
-              {{ title.length }} / {{ MAX_TITLE_LENGTH }}
-            </span>
+            <span class="char-count mono"> {{ title.length }} / {{ MAX_TITLE_LENGTH }} </span>
           </div>
           <input
             id="feedback-title"
@@ -797,6 +663,8 @@ onUnmounted(() => {
             ref="fileInputRef"
             type="file"
             class="sr-only"
+            tabindex="-1"
+            :aria-label="t.screenshotLabel"
             accept="image/png,image/jpeg,image/gif,image/webp,image/bmp"
             :disabled="isSubmitting"
             @change="handleFileChange"
@@ -833,11 +701,7 @@ onUnmounted(() => {
           </div>
 
           <div v-else class="screenshot-preview">
-            <img
-              :src="screenshotPreviewUrl"
-              :alt="screenshotFileName"
-              class="preview-thumb"
-            />
+            <img :src="screenshotPreviewUrl" :alt="screenshotFileName" class="preview-thumb" />
             <div class="preview-meta">
               <span class="preview-name">{{ screenshotFileName }}</span>
               <span class="preview-size mono">{{ formattedScreenshotSize }}</span>
@@ -893,12 +757,11 @@ onUnmounted(() => {
         </div>
 
         <div class="form-footer">
-          <p class="privacy-note">{{ t.privacyNote }}</p>
-          <button
-            type="submit"
-            class="btn btn-primary btn-lg submit-btn"
-            :disabled="!canSubmit"
-          >
+          <p class="privacy-note">
+            {{ t.privacyNote }}
+            <LocaleLink to="/privacy" class="privacy-link">{{ t.privacyLink }}</LocaleLink>
+          </p>
+          <button type="submit" class="btn btn-primary btn-lg submit-btn" :disabled="!canSubmit">
             <svg
               v-if="isSubmitting"
               class="spinner"
@@ -977,7 +840,7 @@ onUnmounted(() => {
 }
 
 .app-tip-icon {
-  color: var(--accent-primary);
+  color: var(--accent-text);
   margin-top: 2px;
   flex-shrink: 0;
 }
@@ -1029,9 +892,9 @@ onUnmounted(() => {
 }
 
 .alert-error {
-  color: #fecaca;
-  background-color: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: var(--danger-text);
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
 }
 
 .form-group {
@@ -1077,7 +940,7 @@ onUnmounted(() => {
 }
 
 .label-required {
-  color: var(--accent-primary);
+  color: var(--accent-text);
   background-color: var(--accent-subtle);
   border: 1px solid var(--accent-border);
 }
@@ -1112,14 +975,14 @@ onUnmounted(() => {
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition:
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    transform 80ms cubic-bezier(0.23, 1, 0.32, 1);
+    background-color 140ms var(--ease-out),
+    border-color 140ms var(--ease-out),
+    transform 80ms var(--ease-out);
 }
 
 .category-card:hover {
   border-color: var(--border-hover);
-  background-color: #1c2029;
+  background-color: var(--fill-hover);
 }
 
 .category-card:active {
@@ -1127,7 +990,7 @@ onUnmounted(() => {
 }
 
 .category-card:has(.category-radio:focus-visible) {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
 
@@ -1154,7 +1017,7 @@ onUnmounted(() => {
 }
 
 .category-card.is-selected .category-icon {
-  color: var(--accent-primary);
+  color: var(--accent-text);
 }
 
 .category-copy {
@@ -1188,8 +1051,8 @@ onUnmounted(() => {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   transition:
-    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+    border-color 140ms var(--ease-out),
+    background-color 140ms var(--ease-out);
 }
 
 .form-control::placeholder {
@@ -1201,9 +1064,9 @@ onUnmounted(() => {
 }
 
 .form-control:focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--accent-text);
   outline-offset: 0;
-  border-color: var(--accent-primary);
+  border-color: var(--accent-text);
 }
 
 .form-control:disabled {
@@ -1235,20 +1098,20 @@ onUnmounted(() => {
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition:
-    border-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    background-color 140ms cubic-bezier(0.23, 1, 0.32, 1),
-    color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+    border-color 140ms var(--ease-out),
+    background-color 140ms var(--ease-out),
+    color 140ms var(--ease-out);
 }
 
 .dropzone:hover:not(.is-disabled),
 .dropzone.is-dragging {
-  border-color: var(--accent-primary);
+  border-color: var(--accent-text);
   background-color: var(--accent-subtle);
   color: var(--text-primary);
 }
 
 .dropzone:focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
 
@@ -1304,7 +1167,7 @@ onUnmounted(() => {
 
 .inline-error {
   font-size: 0.8125rem;
-  color: #fca5a5;
+  color: var(--danger-text);
 }
 
 .turnstile-wrap {
@@ -1338,6 +1201,12 @@ onUnmounted(() => {
   gap: 16px;
   padding-top: 8px;
   border-top: 1px solid var(--border-subtle);
+}
+
+.privacy-link {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .privacy-note {
@@ -1380,7 +1249,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent-primary);
+  color: var(--accent-text);
   background-color: var(--accent-subtle);
   border: 1px solid var(--accent-border);
 }

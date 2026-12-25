@@ -1,0 +1,100 @@
+erDiagram
+  MediaItems ||--o| ImageFiles : ""
+  MediaItems ||--o| VideoFiles : ""
+  MediaItems ||--o| PdfFiles : ""
+  MediaItems ||--o| ArchiveFiles : ""
+  MediaItems ||--o| FolderGroupFiles : ""
+  Positions |o..o{ MediaItems : ""
+  Positions ||--o{ PositionAddresses : ""
+  Positions ||--o{ PositionNameDetails : ""
+  MediaItems ||--o{ MediaItemTags : ""
+  Tags ||--o{ MediaItemTags : ""
+  Tags ||--o{ TagAliases : ""
+  TagCategories |o..o{ Tags : ""
+  Tags |o..o{ Tags : "parent"
+  MediaItems ||--o{ MediaItemAlbums : ""
+  Albums ||--o{ MediaItemAlbums : ""
+
+  MediaItems {
+    INTEGER MediaItemId PK
+    INTEGER MediaType
+    TEXT DirectoryPath
+    TEXT FilePath UK
+    REAL Latitude FK
+    REAL Longitude FK
+    TEXT Metadata "JSON"
+    TEXT AdditionalInfo "JSON"
+  }
+  ImageFiles {
+    INTEGER MediaItemId PK FK
+    INTEGER Orientation
+  }
+  VideoFiles {
+    INTEGER MediaItemId PK FK
+    REAL Duration
+    INTEGER Rotation
+    REAL ThumbnailTime
+    REAL ResumeTime
+  }
+  PdfFiles {
+    INTEGER MediaItemId PK FK
+    INTEGER ThumbnailPage
+  }
+  ArchiveFiles {
+    INTEGER MediaItemId PK FK
+    TEXT ThumbnailEntry
+  }
+  FolderGroupFiles {
+    INTEGER MediaItemId PK FK
+    TEXT ThumbnailItemPath
+  }
+  Positions {
+    REAL Latitude PK
+    REAL Longitude PK
+    TEXT DisplayName
+  }
+  PositionAddresses {
+    REAL Latitude PK FK
+    REAL Longitude PK FK
+    TEXT Type PK
+    TEXT Name
+  }
+  PositionNameDetails {
+    REAL Latitude PK FK
+    REAL Longitude PK FK
+    TEXT Desc PK
+    TEXT Name
+  }
+  Tags {
+    INTEGER TagId PK
+    INTEGER TagCategoryId FK
+    INTEGER ParentTagId FK
+    TEXT TagName UK
+  }
+  TagAliases {
+    INTEGER TagId PK FK
+    INTEGER TagAliasId PK
+    TEXT Alias
+  }
+  TagCategories {
+    INTEGER TagCategoryId PK
+    TEXT TagCategoryName
+  }
+  MediaItemTags {
+    INTEGER MediaItemId PK FK
+    INTEGER TagId PK FK
+  }
+  Albums {
+    INTEGER AlbumId PK
+    TEXT Path UK
+    TEXT SmartSearchConditionJson "JSON"
+  }
+  MediaItemAlbums {
+    INTEGER MediaItemId PK FK
+    INTEGER AlbumId PK FK
+    TEXT AddedTime
+  }
+  DbVersions {
+    INTEGER Id PK
+    INTEGER Version
+  }

@@ -1,0 +1,57 @@
+import type { CommonMessages } from '../../types'
+
+const common: CommonMessages = {
+  skipToContent: 'Vai al contenuto principale',
+  mainNavLabel: 'Navigazione principale',
+  mobileNavLabel: 'Navigazione mobile',
+  footerNavLabel: 'Navigazione del piè di pagina',
+  features: 'Funzioni',
+  formats: 'Formati',
+  docs: 'Docs',
+  docsFooter: 'Documentazione',
+  feedback: 'Feedback',
+  download: 'Download',
+  releases: 'Release',
+  xmiFooter: 'xmi (altri prodotti)',
+  toggleMenu: 'Apri/chiudi menu',
+  languageLabel: 'Lingua',
+  selectLanguageLabel: 'Seleziona la lingua',
+  footerDesc: 'Applicazione avanzata per la gestione multimediale su Windows 10 / 11',
+  faq: 'FAQ',
+  changelog: 'Note sulla versione',
+  privacy: 'Privacy',
+  separator: '·',
+  licenseTemplate: 'MediaDeck è un software libero rilasciato con licenza {license}.',
+  notFound: {
+    title: 'Pagina non trovata',
+    body: "La pagina richiesta potrebbe essere stata spostata o rimossa. Verificare l'URL o utilizzare uno dei link qui sotto.",
+    home: 'Home',
+    docs: 'Documentazione',
+    feedback: 'Feedback',
+  },
+  redirect: {
+    title: 'MediaDeck',
+    chooseLanguage: 'Scegli la lingua',
+  },
+  docsUi: {
+    docsFallback: 'Documentazione',
+    breadcrumbRoot: 'Docs',
+    mobilePrefix: 'Indice',
+    sidebarTitle: 'Documentazione',
+    closeAriaLabel: 'Chiudi',
+    breadcrumbAriaLabel: 'Percorso di navigazione',
+    pagerAriaLabel: 'Navigazione tra le pagine',
+    prevLabel: 'Precedente',
+    nextLabel: 'Successiva',
+    docGroups: {
+      start: 'Per iniziare',
+      organize: 'Organizzare',
+      find: 'Cercare',
+      view: 'Visualizzare',
+      tools: 'Strumenti e impostazioni',
+      advanced: 'Avanzate',
+    },
+  },
+}
+
+export default common

@@ -1,0 +1,109 @@
+---
+title: 資料庫結構
+description: 儲存 MediaDeck 媒體庫的 SQLite 資料庫的資料表結構與 ER 圖，以及使用外部工具直接檢視或編輯時的注意事項。
+---
+
+# 資料庫結構
+
+MediaDeck 將已登錄的檔案、標籤、相簿、位置資訊等媒體庫資訊，儲存在一個 SQLite 資料庫中。本頁是給想用外部 SQLite 工具直接檢視或編輯資料庫的進階使用者參考的資料。
+
+::: note
+直接編輯資料庫不在支援範圍內，一切後果須自行承擔。一旦資料完整性遭到破壞，MediaDeck 可能無法啟動，或遺失媒體庫的資訊。如果只是檢視內容，開啟複製出來的檔案較為安全。
+:::
+
+## 資料庫的位置
+
+資料庫是資料資料夾中的 `pix.db`。資料資料夾可從設定的 **環境** &gt; **資料** 按一下 [開啟資料儲存位置] 來開啟（變更位置的方法請參閱[設定](/docs/settings)）。
+
+同一資料夾中還有下列檔案。
+
+| 檔案 | 內容 |
+| --- | --- |
+| `pix.db-wal` / `pix.db-shm` | 暫時存放寫入中變更的檔案（WAL 模式）。請一律與 `pix.db` 視為一組 |
+| `pix.db.bak-v<版本>-<日期時間>` | MediaDeck 更新使資料庫結構改變前，由 MediaDeck 自動建立的備份 |
+
+## 編輯之前
+
+1. 結束 MediaDeck，並在工作管理員中確認沒有殘留的 `MediaDeck.exe`。在 MediaDeck 執行中編輯，會與其寫入衝突，導致變更遺失或資料庫損毀。
+2. 將 `pix.db` 複製到其他位置備份；若有 `pix.db-wal` 和 `pix.db-shm`，請一併複製。
+3. 請勿只刪除 `pix.db-wal` 和 `pix.db-shm`，也不要只移動 `pix.db`。`-wal` 中可能還有尚未寫回 `pix.db` 的變更。通常在 MediaDeck 結束時會寫回並刪除這些檔案。
+4. 在外部工具中開啟後，請先執行 `PRAGMA foreign_keys = ON;`。SQLite 預設不啟用外部索引鍵限制與連動的刪除，因此行為會與 MediaDeck 不同，其他資料表中會殘留資料列。
+
+## ER 圖
+
+::: diagram db-schema
+alt: MediaDeck 資料庫的 ER 圖。以 MediaItems 為中心，連接各類型的附加資訊（ImageFiles、VideoFiles、PdfFiles、ArchiveFiles、FolderGroupFiles）、位置資訊（Positions、PositionAddresses、PositionNameDetails）、標籤（Tags、TagAliases、TagCategories、MediaItemTags）與相簿（Albums、MediaItemAlbums），DbVersions 則獨立存在。
+caption: 資料庫版本 {version} 的資料表與關聯。按一下圖即可以原始大小開啟。PK 為主索引鍵，FK 為外部索引鍵，UK 為唯一的資料行。虛線表示父項可以不存在（可為 NULL）的關聯。
+:::
+
+## 資料表
+
+| 資料表 | 內容 |
+| --- | --- |
+| `MediaItems` | 媒體庫中登錄的每個檔案一列。路徑、大小、解析度、日期時間、評等、描述、雜湊、位置等 |
+| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | 各類型的附加資訊（與 `MediaItems` 一對一。用於縮圖的播放位置、頁碼、內部檔案，以及影片停止播放的位置等） |
+| `Positions` | 位置（緯度與經度的組合）及其顯示名稱 |
+| `PositionAddresses` / `PositionNameDetails` | 位置的地址與名稱詳細資料（尚未取得的位置沒有資料列） |
+| `Tags` | 標籤（名稱、讀音、描述、類別、上層標籤） |
+| `TagAliases` | 標籤的別名及其讀音 |
+| `TagCategories` | 標籤的類別 |
+| `MediaItemTags` | 哪個檔案加上了哪個標籤 |
+| `Albums` | 相簿（路徑、建立時間、智慧相簿的搜尋條件） |
+| `MediaItemAlbums` | 哪個檔案在哪個相簿中（及加入時間） |
+| `DbVersions` | 資料庫版本（只有一列） |
+
+`MediaItems` 的主要資料行如下。
+
+| 資料行 | 內容 |
+| --- | --- |
+| `MediaType` | 類型。0：圖片，1：影片，2：PDF，3：封存檔，4：資料夾群組，99：未知 |
+| `FilePath` / `DirectoryPath` | 檔案的完整路徑及其上層資料夾。`FilePath` 不分大小寫且唯一 |
+| `Rate` / `UsageCount` / `Description` | 評等、使用次數、描述 |
+| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` | 拍攝日期、建立日期、修改日期、登錄日期 |
+| `Latitude` / `Longitude` | 位置。指向 `Positions` 中的資料列。沒有位置時為 NULL |
+| `IsExists` | 是否能找到檔案（0 / 1） |
+| `HealthStatus` / `ErrorMessage` | 檔案的讀取狀態（0：正常，1：讀取錯誤）及錯誤內容 |
+| `ThumbnailFileName` | 縮圖圖片的位置（相對於資料資料夾中 `thumbs` 的路徑） |
+
+`Tags` 中的 `ParentTagId` 是上層標籤的 `TagId`，最上層的標籤為 NULL。
+
+## 以 JSON 儲存的資料行
+
+| 資料行 | 內容 |
+| --- | --- |
+| `MediaItems.Metadata` | 從檔案讀取的中繼資料，形式為 `{"Entries":[{"Key":"…","Value":"…"}]}`，值全部是字串。使用 **僅更新中繼資料** 重新讀取時會被改寫 |
+| `MediaItems.AdditionalInfo` | 目前未使用 |
+| `Albums.SmartSearchConditionJson` | 智慧相簿的搜尋條件。為 NULL 時是一般相簿。格式為 MediaDeck 內部使用，可能隨版本改變，請勿編輯。智慧相簿在 `MediaItemAlbums` 中沒有資料列，檔案依搜尋條件收集 |
+
+## 值的格式
+
+- 字串比較不分大小寫（定序 `NOCASE`）。標籤名稱、檔案路徑與相簿路徑的唯一性也依此比較。
+- 日期時間是 `2026-12-21 13:45:00.1234567` 形式的字串。
+- 布林值為 0 和 1。
+
+## 保持資料一致
+
+- 請盡量在 MediaDeck 中刪除檔案與標籤。在啟用外部索引鍵的狀態下刪除 `MediaItems` 的資料列時，與標籤、相簿的對應以及各類型的附加資訊也會一併刪除，但 `thumbs` 中的縮圖圖片會保留。
+- 請勿變更 `DbVersions` 中的 `Version`。MediaDeck 每次啟動時都會讀取此值，以決定是否更新資料庫結構。
+- 編輯完成後，請確認 `PRAGMA integrity_check;` 傳回 `ok`，且 `PRAGMA foreign_key_check;` 不傳回任何內容。
+- 如果 MediaDeck 無法啟動，請保持結束狀態，刪除資料資料夾中的 `pix.db`、`pix.db-wal` 和 `pix.db-shm`，再放回備份的檔案。啟動錯誤的詳細資訊會記錄在資料資料夾的 `log` 中。
+
+## MediaDeck 的更新與資料庫版本
+
+更新 MediaDeck 後，可能會增加資料表或資料行。此時 MediaDeck 會在啟動時先建立舊結構的備份（`pix.db.bak-v<版本>-<日期時間>`），再更新結構。目前的版本可用 `SELECT Version FROM DbVersions;` 確認。為了保護資料，由新版 MediaDeck 更新過的資料庫無法在舊版 MediaDeck 中開啟。
+
+| 版本 | 變更 |
+| --- | --- |
+| 2 | 為 `MediaItems` 新增依資料夾與雜湊尋找用的索引 |
+| 3 | 為 `MediaItems` 新增大縮圖的大小（`LargeThumbnailSize`） |
+| 4 | 合併重複的標籤名稱，並使 `Tags` 的標籤名稱唯一 |
+| 5 | 為 `MediaItems` 新增拍攝資訊的資料行（`TakenTime` 等） |
+| 6 | 為 `Tags` 新增上層標籤（`ParentTagId`） |
+| 7 | 為 `Albums` 新增智慧相簿的搜尋條件（`SmartSearchConditionJson`） |
+| 8 | 為 `MediaItems` 新增檔案的讀取狀態（`HealthStatus`、`ErrorMessage`） |
+| 9 | 為 `VideoFiles` 新增縮圖的播放位置（`ThumbnailTime`） |
+| 10 | 新增 `PdfFiles` 與 `ArchiveFiles` |
+| 11 | 新增 `FolderGroupFiles` |
+| 12 | 為 `VideoFiles` 新增停止播放的位置（`ResumeTime`） |
+
+從舊版本更新而來的資料庫，與新建立的資料庫相比，限制與索引的細節定義可能略有不同。準確的定義請用 `SELECT sql FROM sqlite_master;` 確認。

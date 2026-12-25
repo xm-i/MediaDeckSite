@@ -1,0 +1,76 @@
+[
+  {
+    "tag": "v1.2.0",
+    "name": "Release v1.2.0",
+    "publishedAt": "2026-12-13T04:05:46Z",
+    "url": "https://github.com/xm-i/MediaDeck/releases/tag/v1.2.0",
+    "assets": [
+      "MediaDeck-1.2.0-win-arm64-full.nupkg",
+      "MediaDeck-1.2.0-win-x64-full.nupkg",
+      "MediaDeck-win-arm64-Portable.zip",
+      "MediaDeck-win-x64-Portable.zip",
+      "releases.win-arm64.json",
+      "releases.win-x64.json"
+    ]
+  },
+  {
+    "tag": "v1.1.1",
+    "name": "Release v1.1.1",
+    "publishedAt": "2026-12-05T02:57:36Z",
+    "url": "https://github.com/xm-i/MediaDeck/releases/tag/v1.1.1",
+    "assets": [
+      "MediaDeck-v1.1.1-win-arm64.zip",
+      "MediaDeck-v1.1.1-win-x64.zip"
+    ]
+  },
+  {
+    "tag": "v1.1.0",
+    "name": "Release v1.1.0",
+    "publishedAt": "2026-11-15T05:35:40Z",
+    "url": "https://github.com/xm-i/MediaDeck/releases/tag/v1.1.0",
+    "assets": [
+      "MediaDeck-v1.1.0-win-arm64.zip",
+      "MediaDeck-v1.1.0-win-x64.zip"
+    ]
+  },
+  {
+    "tag": "v1.0.3",
+    "name": "Release v1.0.3",
+    "publishedAt": "2026-08-23T14:21:56Z",
+    "url": "https://github.com/xm-i/MediaDeck/releases/tag/v1.0.3",
+    "assets": [
+      "MediaDeck-v1.0.3-win-arm64.zip",
+      "MediaDeck-v1.0.3-win-x64.zip"
+    ]
+  },
+  {
+    "tag": "v1.0.2",
+    "name": "Release v1.0.2",
+    "publishedAt": "2026-06-01T15:22:46Z",
+    "url": "https://github.com/xm-i/MediaDeck/releases/tag/v1.0.2",
+    "assets": [
+      "MediaDeck-v1.0.2-win-arm64.zip",
+      "MediaDeck-v1.0.2-win-x64.zip"
+    ]
+  },
+  {
+    "tag": "v1.0.1",
+    "name": "Release v1.0.1",
+    "publishedAt": "2026-05-21T14:48:37Z",
+    "url": "https://github.com/xm-i/MediaDeck/releases/tag/v1.0.1",
+    "assets": [
+      "MediaDeck-v1.0.1-win-arm64.zip",
+      "MediaDeck-v1.0.1-win-x64.zip"
+    ]
+  },
+  {
+    "tag": "v1.0.0",
+    "name": "Release v1.0.0",
+    "publishedAt": "2026-05-19T12:19:22Z",
+    "url": "https://github.com/xm-i/MediaDeck/releases/tag/v1.0.0",
+    "assets": [
+      "MediaDeck-v1.0.0-win-arm64.zip",
+      "MediaDeck-v1.0.0-win-x64.zip"
+    ]
+  }
+]
