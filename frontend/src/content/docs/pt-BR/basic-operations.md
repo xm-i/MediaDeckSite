@@ -28,14 +28,16 @@ items:
 | **Painel de detalhes**   | Informações do arquivo selecionado, classificação, descrição e marcas                                                                     |
 | **Barra de status**      | Contagem e tempo de pesquisa, seletor de modo, tamanho das miniaturas, **Exibir** (informações sobrepostas) e tarefas em segundo plano    |
 
-Arraste as bordas entre os painéis para ajustar a largura. Em **Configurações / Settings** &gt; **Interface** &gt; **Barra de ferramentas**, você pode mover Ordenar, Agrupar e Filtro para o painel esquerdo.
+Arraste as bordas entre os painéis para ajustar a largura. O painel esquerdo e o painel de detalhes podem ser ocultados ou exibidos pelos botões no topo de cada painel ou com <kbd>Ctrl</kbd>+<kbd>B</kbd> (painel esquerdo) e <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> (painel de detalhes). Quando estiverem ocultos, use os botões nas bordas da janela para abri-los. Em **Configurações / Settings** &gt; **Interface** &gt; **Barra de ferramentas**, você pode mover Ordenar, Agrupar e Filtro para o painel esquerdo.
 
-O **Menu** reúne Gerenciador de marcas, Gerenciador de pastas, Detector de arquivos duplicados, Estatísticas, Visualizador web, Configurações / Settings, Ajuda (Sobre o MediaDeck, Informações de licença, Enviar comentários, Console de log) e Sair.
+O **Menu** reúne Gerenciador de marcas, Gerenciador de pastas, Detector de arquivos duplicados, Estatísticas, Visualizador web, Manutenção, Configurações / Settings, Ajuda (Sobre o MediaDeck, Informações de licença, Enviar comentários, Console de log) e Sair.
 
 ## Guias e janelas
 
 - Pressione <kbd>Ctrl</kbd>+<kbd>T</kbd> para abrir uma nova guia e <kbd>Ctrl</kbd>+<kbd>W</kbd> para fechar. A nova guia herda o estado da última guia utilizada.
-- Cada guia salva suas próprias condições de pesquisa, ordenação, filtros, agrupamento, modo de exibição, largura dos painéis e expansão da árvore, restaurando tudo na próxima inicialização.
+- Cada guia salva suas próprias condições de pesquisa, ordenação, filtros, agrupamento, modo de exibição, largura dos painéis e expansão da árvore, restaurando tudo na próxima inicialização. A posição e o tamanho da janela também são lembrados e restaurados ao iniciar novamente.
+- Arraste uma guia para reordená-la, movê-la para a barra de guias de outra janela ou soltá-la fora da janela para destacá-la em uma nova janela.
+- Para renomear uma guia, além de clicar com o botão direito e escolher **Renomear guia**, você pode clicar duas vezes nela ou selecioná-la e pressionar <kbd>F2</kbd>.
 - Clique com o botão direito em uma guia para **Renomear guia**, **Mover a guia para uma nova janela**, **Mover a guia para outra janela** ou **Fechar guia**.
 - Ao fechar uma janela que ainda tem guias abertas, você pode movê-las para outra janela ou fechá-las diretamente.
 - Para evitar fechar guias sem querer, oculte o botão Fechar em **Configurações / Settings** &gt; **Interface** &gt; **Guias** (ainda é possível fechá-las pelo menu de contexto).
@@ -50,6 +52,8 @@ Alterne entre eles pelos botões na barra de status.
 | **Lista**    | Tabela com nome do arquivo, resolução, tamanho, data de criação e classificação                               |
 | **Detalhes** | Prévia grande com uma faixa de miniaturas abaixo. Consulte [Visualizador de detalhes](/docs/viewer)           |
 | **Mapa**     | Arquivos com localização exibidos em um mapa. Consulte [Mapa](/docs/map)                                      |
+
+Na grade, ao passar o mouse sobre um vídeo e aguardar um instante, uma prévia sem som começa a tocar a partir da posição da miniatura. Mova o cursor para a esquerda ou para a direita para mudar a posição e afaste-o para parar (pode ser desativado em **Configurações / Settings** &gt; **Interface** &gt; **Reprodução de vídeo**).
 
 Quando há muitos itens, os resultados carregam em lotes. Clique em **Carregar mais** ao final da lista para exibir o restante (os tamanhos dos lotes podem ser alterados em **Configurações / Settings** &gt; **Pesquisa**).
 
@@ -74,7 +78,7 @@ Clique com o botão direito em um arquivo (ou em vários selecionados) para aces
 | **Mover para a Lixeira**                                  | Envia o arquivo para a Lixeira do Windows; o arquivo pode ser restaurado, mas as marcas e informações no MediaDeck são perdidas     |
 | **Remover da biblioteca** (<kbd>Delete</kbd>)             | Remove o registro da biblioteca; o arquivo no disco permanece intacto                                                               |
 
-Também há **Adicionar ao álbum**, **Regenerar miniatura...**, **Atualizar somente os metadados** e **Analisar novamente**. Arraste arquivos para o Explorador de Arquivos ou outro aplicativo para copiá-los.
+Também há **Adicionar ao álbum**, **Comparar lado a lado** (quando de 2 a 4 imagens estiverem selecionadas; veja [Visualizador de detalhes](/docs/viewer)), **Regenerar miniatura...**, **Atualizar somente os metadados** e **Analisar novamente**. Arraste arquivos para o Explorador de Arquivos ou outro aplicativo para copiá-los.
 
 ::: figure docs-context-menu
 alt: Menu de contexto exibido ao clicar com o botão direito em um arquivo

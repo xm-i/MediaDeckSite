@@ -14,8 +14,11 @@ description: Lista de atajos de teclado disponibles en MediaDeck.
 | <kbd>Supr</kbd>                                           | Quitar de la biblioteca (el archivo se conserva)                     |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd>                              | Ir a la barra de búsqueda                                            |
 | <kbd>Ctrl</kbd>+<kbd>T</kbd>                              | Nueva pestaña                                                        |
-| <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | Cerrar pestaña                                                       |
-| <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | Retroceder / avanzar en el historial de búsqueda                     |
+| <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | Cerrar pestaña                                                                                |
+| <kbd>Ctrl</kbd>+<kbd>B</kbd>                              | Mostrar u ocultar el panel izquierdo                                                          |
+| <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>B</kbd>             | Mostrar u ocultar el panel de detalles                                                        |
+| <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | Retroceder / avanzar en el historial de búsqueda                                              |
+| <kbd>1</kbd>–<kbd>5</kbd> / <kbd>0</kbd>                  | Clasificar los archivos seleccionados / quitar clasificación (cuadrícula, lista, detalles, comparación; también teclado numérico) |
 
 ## Visor de detalles
 
@@ -24,7 +27,7 @@ description: Lista de atajos de teclado disponibles en MediaDeck.
 | <kbd>←</kbd> / <kbd>→</kbd>             | Archivo anterior / siguiente                                    |
 | <kbd>F11</kbd>                          | Vista previa a pantalla completa (F11 o Esc para salir)         |
 | <kbd>F5</kbd>                           | Presentación desde el archivo actual                            |
-| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | Pasar páginas de un archivo comprimido (o con la rueda del ratón) |
+| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | Pasar páginas de un PDF o archivo comprimido (o con la rueda del ratón) |
 
 ## Vídeos (visor de detalles)
 
@@ -45,3 +48,11 @@ description: Lista de atajos de teclado disponibles en MediaDeck.
 | ---------------- | ----------------------- |
 | <kbd>Space</kbd> | Pausar / reanudar       |
 | <kbd>Esc</kbd>   | Finalizar la presentación |
+
+## Comparar en paralelo
+
+| Tecla                                    | Acción                                                  |
+| ---------------------------------------- | ------------------------------------------------------- |
+| <kbd>←</kbd> / <kbd>→</kbd>              | Cambiar la imagen activa para clasificar o etiquetar    |
+| <kbd>1</kbd>–<kbd>5</kbd> / <kbd>0</kbd> | Clasificar la imagen activa / quitar clasificación (también teclado numérico) |
+| <kbd>Esc</kbd>                           | Cerrar comparación                                      |

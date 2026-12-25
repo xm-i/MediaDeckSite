@@ -28,14 +28,16 @@ items:
 | **Detail pane** | Information about the selected files, rating, description, and tags                                                         |
 | **Status bar**  | Item count and search time, view switcher, thumbnail size, **View** (information shown on thumbnails), and background tasks |
 
-Drag the borders between panes to resize them. You can move Sort, Group by, and Filter to the left pane in Settings under **UI** &gt; **Toolbar**.
+Drag the borders between panes to resize them. You can hide or show the left pane and detail pane using the button at the top of each pane or with <kbd>Ctrl</kbd>+<kbd>B</kbd> (left pane) and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> (detail pane). When hidden, reopen them from the buttons along the window edges. You can move Sort, Group by, and Filter to the left pane in Settings under **UI** &gt; **Toolbar**.
 
-**Menu** holds Tag Manager, Folder Manager, Duplicate File Finder, Statistics, Web viewer, Settings, Help (About MediaDeck, License information, Send feedback, Log console), and Exit.
+**Menu** holds Tag Manager, Folder Manager, Duplicate File Finder, Statistics, Web viewer, Maintenance, Settings, Help (About MediaDeck, License information, Send feedback, Log console), and Exit.
 
 ## Tabs and windows
 
 - Press <kbd>Ctrl</kbd>+<kbd>T</kbd> for a new tab and <kbd>Ctrl</kbd>+<kbd>W</kbd> to close one. A new tab starts with the state of the tab you used last.
-- Each tab keeps its own search, sort, filter, grouping, view, pane sizes, and expanded tree items, and they are restored the next time you start MediaDeck.
+- Each tab keeps its own search, sort, filter, grouping, view, pane sizes, and expanded tree items, and they are restored the next time you start MediaDeck. Window position and size are also remembered and restored on the next launch.
+- Drag tabs to reorder them, move them to another window's tab bar, or pull them out of the window to detach them into a new window.
+- Rename a tab by right-clicking it and choosing **Rename tab**, double-clicking the tab, or pressing <kbd>F2</kbd> with the tab selected.
 - Right-click a tab to **Rename tab**, **Move tab to new window**, **Move tab to another window**, or **Close tab**.
 - When you close a window that still has tabs, you can move them to another window or close them.
 - To avoid closing tabs by accident, hide the close button in Settings under **UI** &gt; **Tabs** (you can still close tabs from the right-click menu).
@@ -50,6 +52,8 @@ Switch between them with the buttons in the status bar.
 | **List**   | A table of file name, resolution, size, date created, and rating                                        |
 | **Detail** | A large preview with a strip of thumbnails below. See [Detail viewer](/docs/viewer)                     |
 | **Map**    | Files with location data on a map. See [Map](/docs/map)                                                 |
+
+In grid view, hover over a video briefly to play a muted preview starting from its thumbnail position. Move the cursor left or right to scrub through the video, and move it away to stop (turn this off in Settings under **UI** &gt; **Video playback**).
 
 Large results load in batches. Select **Load more** at the end of the list to show more (change the batch sizes in Settings under **Search**).
 
@@ -74,7 +78,7 @@ Right-click a file, or several selected files, for these actions.
 | **Move to Recycle Bin**                      | Moves the file to the Windows Recycle Bin. You can restore the file, but its tags and other information in MediaDeck are lost |
 | **Remove from library** (<kbd>Delete</kbd>)  | Removes the file from the library. The file itself is kept                                                                    |
 
-There are also **Add to album**, **Regenerate thumbnail**, **Update metadata only**, and **Reanalyze**. Drag files to File Explorer or another app to copy them.
+There are also **Add to album**, **Compare side by side** (when 2 to 4 images are selected; see [Detail viewer](/docs/viewer)), **Regenerate thumbnail**, **Update metadata only**, and **Reanalyze**. Drag files to File Explorer or another app to copy them.
 
 ::: figure docs-context-menu
 alt: The right-click menu of a file

@@ -20,9 +20,11 @@ Im selben Ordner liegen außerdem diese Dateien.
 | Datei | Inhalt |
 | --- | --- |
 | `pix.db-wal` / `pix.db-shm` | Temporäre Dateien mit Änderungen, die gerade geschrieben werden (WAL-Modus). Immer zusammen mit `pix.db` behandeln |
-| `pix.db.bak-v<Version>-<Datum>` | Eine Sicherung, die MediaDeck automatisch anlegt, bevor ein Update die Datenbankstruktur ändert |
+| `pix.db.bak-v<Version>-<Datum>` | Eine Datenbanksicherung. Neben automatischen Sicherungen vor einem Update gibt es auch Sicherungen mit der Endung `-manual` (manuell unter Wartung erstellt) oder `-restore` (automatisch vor einer Wiederherstellung erstellt) |
 
 ## Vor dem Bearbeiten
+
+Wenn Sie die Datenbank nur sichern oder wiederherstellen möchten, erledigen Sie das direkt in der App unter **Menu** &gt; **Wartung** (siehe [Tools](/docs/tools)). Für die direkte Bearbeitung mit einem externen Programm befolgen Sie diese Schritte.
 
 1. Beenden Sie MediaDeck und prüfen Sie im Task-Manager, dass kein `MediaDeck.exe` mehr läuft. Wenn Sie bei laufendem MediaDeck bearbeiten, kann das mit dessen Schreibvorgängen kollidieren, sodass Änderungen verloren gehen oder die Datenbank beschädigt wird.
 2. Sichern Sie `pix.db`, indem Sie die Datei an einen anderen Ort kopieren, zusammen mit `pix.db-wal` und `pix.db-shm`, falls vorhanden.

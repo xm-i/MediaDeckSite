@@ -33,6 +33,8 @@ items:
 
 Changes are saved right away. Select several files to change their rating or tags together (the description can only be edited when a single file is selected). Properties that differ between them are shown as totals, ranges, or a count for each value.
 
+In grid, list, detail view (including full screen and slideshow), and side-by-side comparison, you can also rate files quickly with number keys (<kbd>1</kbd>–<kbd>5</kbd> to set a rating, <kbd>0</kbd> to clear it; the numpad works too). When multiple files are selected, the rating applies to all of them. Turn on **Move to the next file after rating** in Settings under **UI** &gt; **Rating** to advance automatically after pressing a number key in the detail viewer or full screen (this does not advance during a slideshow).
+
 ## Date taken and camera
 
 - The date taken comes from EXIF for images and from the creation date stored in the file for videos.

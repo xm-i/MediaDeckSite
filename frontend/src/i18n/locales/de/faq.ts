@@ -60,7 +60,8 @@ const faq: FaqMessages = {
           id: 'backup',
           q: 'Wie sichere ich die Bibliothek?',
           a: [
-            'Beenden Sie MediaDeck und kopieren Sie den gesamten Bibliotheksordner. Wenn ein Update das Datenbankformat ändert, erstellt die App vorher automatisch eine Sicherung.',
+            'Wenn Sie nur die Datenbank (Tags, Bewertungen, Alben und mehr) sichern oder wiederherstellen möchten, nutzen Sie bei laufendem MediaDeck „Menu“ → „Wartung“.',
+            'Für eine vollständige Sicherung inklusive Einstellungen und Miniaturansichten beenden Sie MediaDeck und kopieren den gesamten Bibliotheksordner. Vor Strukturänderungen durch ein Update und vor einer Wiederherstellung sichert die App die Datenbank außerdem automatisch.',
           ],
         },
         {

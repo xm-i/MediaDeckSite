@@ -20,9 +20,11 @@ The same folder also contains these files.
 | File | Contents |
 | --- | --- |
 | `pix.db-wal` / `pix.db-shm` | Temporary files holding changes being written (WAL mode). Always treat them as a set with `pix.db` |
-| `pix.db.bak-v<version>-<date>` | A backup MediaDeck makes automatically before an update changes the database structure |
+| `pix.db.bak-v<version>-<date>` | A database backup. Besides automatic backups made before an update, some end with `-manual` (created from Maintenance) or `-restore` (created automatically before a restore) |
 
 ## Before you edit
+
+If you only need to back up or restore the database, you can do so inside the app from **Menu** &gt; **Maintenance** (see [Tools](/docs/tools)). When editing directly with an external tool, follow these steps.
 
 1. Exit MediaDeck and check in Task Manager that no `MediaDeck.exe` is left running. Editing while MediaDeck is running can collide with its writes, losing changes or corrupting the database.
 2. Back up `pix.db` by copying it to another place, together with `pix.db-wal` and `pix.db-shm` if they exist.

@@ -40,13 +40,13 @@ items:
 
 | Typ          | Formate                                                                                                          |
 | ------------ | ---------------------------------------------------------------------------------------------------------------- |
-| **Bilder**   | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm und weitere                         |
+| **Bilder**   | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), ICO, PCX, Netpbm und weitere |
 | **Videos**   | MP4, MKV, AVI, MOV, WebM, WMV und weitere Formate, die FFmpeg lesen kann                                         |
 | **PDF**      | Seitenvorschau und Miniaturansichten                                                                             |
 | **Archive**  | ZIP, 7z, RAR (ein enthaltenes Bild dient als Miniaturansicht; Seiten lassen sich in der Detailansicht blättern)  |
 
 ::: note
-7z und RAR sind nur bei Neuinstallationen standardmäßig enthalten. Wenn Sie eine ältere Version genutzt haben oder Bildformate scannen möchten, die nicht zu den Standard-Bilderweiterungen (JPEG, PNG, GIF, BMP, TIFF, HEIF/HEIC) gehören (z. B. WebP, PSD oder RAW), fügen Sie die entsprechenden Erweiterungen in den Einstellungen unter **Scannen** &gt; **Zu scannende Dateierweiterungen** hinzu.
+WebP, PSD, Kamera-RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), 7z und RAR sind nur bei Neuinstallationen standardmäßig enthalten. Wenn Sie von einer älteren Version aktualisiert haben oder weitere Formate (z. B. ICO, PCX oder Netpbm) scannen möchten, fügen Sie die entsprechenden Erweiterungen in den Einstellungen unter **Scannen** &gt; **Zu scannende Dateierweiterungen** hinzu.
 :::
 
 ## Speicherort der Bibliothek

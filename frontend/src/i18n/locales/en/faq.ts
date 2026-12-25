@@ -60,7 +60,8 @@ const faq: FaqMessages = {
           id: 'backup',
           q: 'How do I back up the library?',
           a: [
-            'Close MediaDeck and copy the whole library folder. When an update changes the database format, the app backs up the database automatically before upgrading.',
+            'To back up or restore only the database (tags, ratings, albums, and more), use Menu → Maintenance while MediaDeck is running.',
+            'To back up everything including settings and thumbnails, close MediaDeck and copy the whole library folder. The app also backs up the database automatically before an update changes its format and before restoring a backup.',
           ],
         },
         {

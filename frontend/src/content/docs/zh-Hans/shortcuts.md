@@ -14,8 +14,11 @@ description: MediaDeck 中可用的键盘快捷键列表。
 | <kbd>Delete</kbd>                                         | 从媒体库中移除（保留磁盘上的原文件）     |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd>                              | 跳转到搜索栏                             |
 | <kbd>Ctrl</kbd>+<kbd>T</kbd>                              | 新建选项卡                               |
-| <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | 关闭选项卡                               |
-| <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | 在搜索历史记录中后退 / 前进              |
+| <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | 关闭选项卡                                                                     |
+| <kbd>Ctrl</kbd>+<kbd>B</kbd>                              | 切换左窗格显示                                                                 |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>             | 切换详细信息窗格显示                                                           |
+| <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | 在搜索历史记录中后退 / 前进                                                    |
+| <kbd>1</kbd>～<kbd>5</kbd> / <kbd>0</kbd>                 | 为所选文件评分 / 清除评分（网格、列表、详细信息查看器、并排比较；支持小键盘）  |
 
 ## 详细信息查看器
 
@@ -24,7 +27,7 @@ description: MediaDeck 中可用的键盘快捷键列表。
 | <kbd>←</kbd> / <kbd>→</kbd>             | 上一个 / 下一个文件                          |
 | <kbd>F11</kbd>                          | 仅显示预览的全屏模式（按 F11 或 Esc 退出）   |
 | <kbd>F5</kbd>                           | 从当前文件开始幻灯片放映                     |
-| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | 翻阅压缩文件页面（也可使用鼠标滚轮）         |
+| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | 翻阅 PDF 和压缩文件页面（也可使用鼠标滚轮） |
 
 ## 视频（详细信息查看器）
 
@@ -45,3 +48,11 @@ description: MediaDeck 中可用的键盘快捷键列表。
 | ---------------- | ------------------ |
 | <kbd>Space</kbd> | 暂停 / 继续        |
 | <kbd>Esc</kbd>   | 结束幻灯片放映     |
+
+## 并排比较
+
+| 按键                                      | 操作                                 |
+| ----------------------------------------- | ------------------------------------ |
+| <kbd>←</kbd> / <kbd>→</kbd>               | 切换要评分或添加标签的图像           |
+| <kbd>1</kbd>～<kbd>5</kbd> / <kbd>0</kbd> | 为当前图像评分 / 清除评分（支持小键盘） |
+| <kbd>Esc</kbd>                            | 关闭比较                             |

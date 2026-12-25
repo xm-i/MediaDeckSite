@@ -40,13 +40,13 @@ items:
 
 | 유형          | 형식                                                                            |
 | ------------- | ------------------------------------------------------------------------------- |
-| **이미지**    | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm 등 |
+| **이미지**    | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), ICO, PCX, Netpbm 등 |
 | **동영상**    | MP4, MKV, AVI, MOV, WebM, WMV 등 FFmpeg에서 읽을 수 있는 형식                   |
 | **PDF**       | 페이지 미리 보기 및 썸네일                                                      |
 | **압축 파일** | ZIP, 7z, RAR(안의 이미지를 썸네일로 만들고 상세 보기 뷰어에서 페이지를 넘김)    |
 
 ::: note
-7z와 RAR은 새로 설치한 경우에만 처음부터 대상에 포함됩니다. 이전 버전부터 사용 중이거나 기본 이미지 확장자(JPEG, PNG, GIF, BMP, TIFF, HEIF/HEIC) 이외의 형식(WebP, PSD, RAW 등)을 불러오려면 설정의 **스캔** &gt; **대상 확장자**에 해당 확장자를 추가하세요.
+WebP, PSD, 카메라 RAW(ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), 7z, RAR은 새로 설치한 경우에만 처음부터 대상에 포함됩니다. 이전 버전에서 업데이트했거나 다른 형식(ICO, PCX, Netpbm 등)을 불러오려면 설정의 **스캔** &gt; **대상 확장자**에 해당 확장자를 추가하세요.
 :::
 
 ## 라이브러리 저장 위치

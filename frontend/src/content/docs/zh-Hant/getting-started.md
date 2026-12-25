@@ -40,13 +40,13 @@ items:
 
 | 類型       | 格式                                                                                |
 | ---------- | ----------------------------------------------------------------------------------- |
-| **圖片**   | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm 等     |
+| **圖片**   | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), ICO, PCX, Netpbm 等 |
 | **影片**   | MP4, MKV, AVI, MOV, WebM, WMV 等 FFmpeg 可讀取的格式                                |
 | **PDF**    | 頁面預覽與縮圖                                                                      |
 | **封存檔** | ZIP, 7z, RAR（將其中的圖片作為縮圖，並可在詳細資料檢視器中翻頁瀏覽）                |
 
 ::: note
-7z 與 RAR 僅在全新安裝時預設納入掃描範圍。若您是從較舊版本升級，或想讀取預設圖片副檔名（JPEG、PNG、GIF、BMP、TIFF、HEIF/HEIC）以外的格式（如 WebP、PSD、RAW 等），請在設定的 **掃描** &gt; **目標副檔名** 中新增對應的副檔名。
+WebP、PSD、相機 RAW（ARW、CR2、CR3、DNG、NEF、ORF、PEF、RAF、RW2）、7z 與 RAR 僅在全新安裝時預設納入掃描範圍。若您是從較舊版本更新，或想讀取其他格式（如 ICO、PCX、Netpbm 等），請在設定的 **掃描** &gt; **目標副檔名** 中新增對應的副檔名。
 :::
 
 ## 媒體櫃的儲存位置

@@ -60,7 +60,8 @@ const faq: FaqMessages = {
           id: 'backup',
           q: 'Come si esegue il backup della raccolta?',
           a: [
-            "Chiudere MediaDeck e copiare l'intera cartella della raccolta. Quando un aggiornamento modifica il formato del database, l'app ne crea automaticamente un backup prima di procedere.",
+            "Se serve eseguire il backup del solo database (tag, classificazioni, album ecc.), è possibile crearlo e ripristinarlo con l'app aperta da Menu → Manutenzione.",
+            "Per eseguire il backup completo, incluse impostazioni e miniature, chiudere MediaDeck e copiare l'intera cartella della raccolta. L'app crea inoltre backup automatici prima che un aggiornamento modifichi la struttura del database e prima di un ripristino.",
           ],
         },
         {

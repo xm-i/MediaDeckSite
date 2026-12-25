@@ -142,7 +142,7 @@ const home: HomeMessages = {
     {
       kind: 'Images',
       formats:
-        'JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm, and more',
+        'JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), ICO, PCX, Netpbm, and more',
       note: 'Date taken, camera, location, and more are read automatically',
     },
     {
@@ -158,7 +158,7 @@ const home: HomeMessages = {
     },
   ],
   mediaNote:
-    '7z and RAR are included by default for new installs. If you have used an earlier version, or want to scan image formats not included by default (such as WebP, PSD, or RAW), add their extensions under "File extensions to scan" in Settings.',
+    'WebP, PSD, camera RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), 7z, and RAR are included by default for new installs. If you updated from an earlier version, or want to scan other formats, add their extensions under "File extensions to scan" in Settings.',
   specsTitle: 'System requirements',
   specsLead: 'Installation and usage are covered in the documentation.',
   specs: [

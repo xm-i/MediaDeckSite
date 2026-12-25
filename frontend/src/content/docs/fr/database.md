@@ -20,9 +20,11 @@ Le même dossier contient aussi ces fichiers.
 | Fichier | Contenu |
 | --- | --- |
 | `pix.db-wal` / `pix.db-shm` | Fichiers temporaires qui contiennent les modifications en cours d’écriture (mode WAL). À toujours traiter comme un ensemble avec `pix.db` |
-| `pix.db.bak-v<version>-<date>` | Sauvegarde que MediaDeck crée automatiquement avant qu’une mise à jour ne modifie la structure de la base de données |
+| `pix.db.bak-v<version>-<date>` | Sauvegarde de la base de données. En plus des sauvegardes automatiques avant une mise à jour, certaines se terminent par `-manual` (créées depuis Maintenance) ou `-restore` (créées automatiquement avant une restauration) |
 
 ## Avant de modifier
+
+Si vous souhaitez uniquement sauvegarder ou restaurer la base de données, vous pouvez le faire dans l’application depuis **Menu** &gt; **Maintenance** (voir [Outils](/docs/tools)). Pour la modifier directement avec un outil externe, suivez ces étapes.
 
 1. Quittez MediaDeck et vérifiez dans le Gestionnaire des tâches qu’aucun `MediaDeck.exe` ne reste en cours d’exécution. Modifier la base pendant que MediaDeck tourne peut entrer en conflit avec ses écritures, ce qui peut faire perdre des modifications ou endommager la base de données.
 2. Sauvegardez `pix.db` en le copiant ailleurs, avec `pix.db-wal` et `pix.db-shm` s’ils existent.

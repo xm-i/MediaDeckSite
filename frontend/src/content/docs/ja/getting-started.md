@@ -40,13 +40,13 @@ items:
 
 | 種類           | 形式                                                                              |
 | -------------- | --------------------------------------------------------------------------------- |
-| **画像**       | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm など |
+| **画像**       | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), ICO, PCX, Netpbm など |
 | **動画**       | MP4, MKV, AVI, MOV, WebM, WMV など、FFmpeg で読める形式                           |
 | **PDF**        | ページのプレビューとサムネイル                                                    |
 | **アーカイブ** | ZIP, 7z, RAR（中の画像をサムネイルにし、詳細ビューアでページをめくれます）        |
 
 ::: note
-7z と RAR は、新しくインストールした場合だけ最初から対象になります。以前のバージョンから使っている場合や、既定の画像拡張子（JPEG・PNG・GIF・BMP・TIFF・HEIF/HEIC）以外の形式（WebP・PSD・RAW など）を読み込みたい場合は、設定の **スキャン** &gt; **対象拡張子** に該当する拡張子を追加してください。
+WebP・PSD・カメラの RAW（ARW・CR2・CR3・DNG・NEF・ORF・PEF・RAF・RW2）・7z・RAR は、新しくインストールした場合だけ最初から対象になります。以前のバージョンから更新した場合や、そのほかの形式（ICO・PCX・Netpbm など）を読み込みたい場合は、設定の **スキャン** &gt; **対象拡張子** に該当する拡張子を追加してください。
 :::
 
 ## ライブラリの保存場所

@@ -28,14 +28,16 @@ items:
 | **Volet de détails** | Informations sur les fichiers sélectionnés, classement, description et étiquettes                                                           |
 | **Barre d’état**    | Nombre d’éléments et durée de recherche, sélecteur de vue, taille des miniatures, **Affichage** (informations sur les miniatures) et tâches en arrière-plan |
 
-Faites glisser la bordure entre les volets pour les redimensionner. Vous pouvez déplacer Tri, Grouper par et Filtre dans le volet gauche depuis les Paramètres sous **Interface** &gt; **Barre d’outils**.
+Faites glisser la bordure entre les volets pour les redimensionner. Vous pouvez masquer ou afficher le volet gauche et le volet de détails avec le bouton en haut de chaque volet, ou avec <kbd>Ctrl</kbd>+<kbd>B</kbd> (volet gauche) et <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>B</kbd> (volet de détails). Lorsqu’ils sont masqués, rouvrez-les avec les boutons situés sur les bords de la fenêtre. Vous pouvez déplacer Tri, Grouper par et Filtre dans le volet gauche depuis les Paramètres sous **Interface** &gt; **Barre d’outils**.
 
-**Menu** regroupe Gestion des étiquettes, Gestion des dossiers, Recherche de doublons, Statistiques, Visionneuse web, Paramètres / Settings, Aide (À propos de MediaDeck, Informations de licence, Envoyer des commentaires, Console de journalisation) et Quitter.
+**Menu** regroupe Gestion des étiquettes, Gestion des dossiers, Recherche de doublons, Statistiques, Visionneuse web, Maintenance, Paramètres / Settings, Aide (À propos de MediaDeck, Informations de licence, Envoyer des commentaires, Console de journalisation) et Quitter.
 
 ## Onglets et fenêtres
 
 - Appuyez sur <kbd>Ctrl</kbd>+<kbd>T</kbd> pour ouvrir un nouvel onglet et <kbd>Ctrl</kbd>+<kbd>W</kbd> pour le fermer. Un nouvel onglet reprend l’état du dernier onglet utilisé.
-- Chaque onglet conserve sa recherche, son tri, son filtre, son regroupement, sa vue, la taille des volets et l’état des arborescences, qui sont restaurés au lancement suivant.
+- Chaque onglet conserve sa recherche, son tri, son filtre, son regroupement, sa vue, la taille des volets et l’état des arborescences, qui sont restaurés au lancement suivant. La position et la taille de la fenêtre sont également mémorisées et restaurées au lancement suivant.
+- Faites glisser les onglets pour modifier leur ordre, les déplacer vers la barre d’onglets d’une autre fenêtre ou les détacher dans une nouvelle fenêtre.
+- Pour renommer un onglet, en plus du clic droit puis **Renommer l’onglet**, vous pouvez double-cliquer dessus ou appuyer sur <kbd>F2</kbd> lorsqu’il est sélectionné.
 - Faites un clic droit sur un onglet pour **Renommer l’onglet**, **Déplacer l’onglet vers une nouvelle fenêtre**, **Déplacer l’onglet vers une autre fenêtre** ou **Fermer l’onglet**.
 - Lorsque vous fermez une fenêtre qui contient encore des onglets, vous pouvez les transférer vers une autre fenêtre ou les fermer.
 - Pour éviter de fermer un onglet par erreur, masquez le bouton Fermer dans les Paramètres sous **Interface** &gt; **Onglets** (la fermeture reste possible via le menu contextuel).
@@ -50,6 +52,8 @@ Changez de vue grâce aux boutons de la barre d’état.
 | **Liste**       | Tableau affichant nom du fichier, résolution, taille, date de création et classement                                     |
 | **Visionneuse** | Grand aperçu avec une bande de miniatures en dessous. Voir [Visionneuse détaillée](/docs/viewer)                         |
 | **Carte**       | Fichiers géolocalisés affichés sur une carte. Voir [Carte](/docs/map)                                                    |
+
+En vue Grille, survolez brièvement une vidéo pour lancer un aperçu muet à partir de la position de sa miniature. Déplacez le curseur vers la gauche ou la droite pour parcourir la vidéo, puis éloignez-le pour arrêter l’aperçu (désactivable dans les Paramètres sous **Interface** &gt; **Lecture des vidéos**).
 
 Les listes volumineuses se chargent par lots. Cliquez sur **Charger plus** en bas de la liste pour afficher la suite (vous pouvez ajuster la taille des lots dans les Paramètres sous **Recherche**).
 
@@ -74,7 +78,7 @@ Faites un clic droit sur un ou plusieurs fichiers sélectionnés pour accéder a
 | **Déplacer vers la Corbeille**                         | Envoie le fichier dans la Corbeille Windows. Le fichier reste récupérable, mais ses étiquettes et informations MediaDeck sont perdues |
 | **Retirer de la bibliothèque** (<kbd>Suppr</kbd>)      | Retire le fichier de la bibliothèque. Le fichier sur le disque est conservé                                                      |
 
-Le menu inclut également **Ajouter à l’album**, **Régénérer la miniature**, **Mettre à jour uniquement les métadonnées** et **Réanalyser**. Faites glisser des fichiers vers l’Explorateur de fichiers ou une autre application pour les copier.
+Le menu inclut également **Ajouter à l’album**, **Comparer côte à côte** (lorsque 2 à 4 images sont sélectionnées ; voir [Visionneuse détaillée](/docs/viewer)), **Régénérer la miniature**, **Mettre à jour uniquement les métadonnées** et **Réanalyser**. Faites glisser des fichiers vers l’Explorateur de fichiers ou une autre application pour les copier.
 
 ::: figure docs-context-menu
 alt: Menu contextuel d’un fichier

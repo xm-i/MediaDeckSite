@@ -1,6 +1,6 @@
 ---
 title: Tools
-description: Duplicate File Finder, reviewing file changes, choosing and regenerating thumbnails, and Statistics.
+description: Duplicate File Finder, reviewing file changes, choosing and regenerating thumbnails, Statistics, and Maintenance (backups and restore).
 ---
 
 # Tools
@@ -10,8 +10,8 @@ description: Duplicate File Finder, reviewing file changes, choosing and regener
 **Menu** &gt; **Duplicate File Finder** finds files with identical content, even when their names differ.
 
 1. Choose how to **Compare by**. **First 1 MB (fast)** is quicker but may occasionally treat different files as the same. **Whole file (accurate)** is exact.
-2. Select **Start detection** to see the duplicate groups and how much space the duplicates take.
-3. Move the copies you don't need to the Recycle Bin right there.
+2. Select **Start detection** to see the duplicate groups and how much space the duplicates take. When you select a group, identical files appear side by side as cards with thumbnails and details (folder, resolution, modified date, rating, tag count, and usage count). Highlighted rows show the oldest modified date, highest rating, most tags, and highest usage count in the group to help you choose which file to keep.
+3. On each card, you can open the file, show it in File Explorer, or move it to the Recycle Bin.
 
 The hashes used for comparison are calculated in the background. Files whose hash has not been calculated yet are not included.
 
@@ -55,6 +55,8 @@ Select several files and choose **Regenerate thumbnail** to open **Regenerate th
 - **Recreate the same way as the current thumbnails**: uses the same frame, page, or image as each current thumbnail (useful after changing the thumbnail size).
 - **Retry files with read errors**: also tries files that could not be read before.
 
+Processing continues in the background even if you close the window. Check progress or reopen the window from **Background tasks** in the status bar.
+
 ::: figure docs-bulk-thumbnail-picker
 alt: 'The Regenerate thumbnails window: target files on the left, and settings by media type on the right'
 :::
@@ -74,7 +76,15 @@ Select an item to replace the search in the current tab of the main window with 
 alt: 'The Statistics window: items to organize, count by type, by year taken, and tag usage'
 :::
 
+## Maintenance
+
+In **Menu** &gt; **Maintenance**, you can create, restore, and delete backups of the database containing your tags, ratings, albums, and more (settings, thumbnails, and the original media files are not included).
+
+- **Back up now**: creates a database backup at the current moment while MediaDeck stays running.
+- **Automatic backups**: created automatically before an update changes the database structure and before restoring a backup. Backups are not removed automatically; use **Delete** to move ones you no longer need to the Recycle Bin.
+- **Restore**: select **Restore** on a backup and confirm to restart MediaDeck and return to that state. The current database is backed up automatically first so you can go back later (backups created by a newer version of MediaDeck cannot be restored by an older version).
+
 ## Background tasks and logs
 
-- **Background tasks** in the status bar shows the progress of adding files, updating metadata, calculating hashes, and more.
-- When errors are logged, their count appears in the status bar. Select it to open the **Log console** (also in **Menu** &gt; **Help**).
+- **Background tasks** in the status bar shows the progress of adding files, updating metadata, calculating hashes, regenerating thumbnails in bulk, and more.
+- When errors are logged, their count appears in the status bar. Select it to open the **Log console** (also in **Menu** &gt; **Help**). Select rows in the log console and press <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy them.

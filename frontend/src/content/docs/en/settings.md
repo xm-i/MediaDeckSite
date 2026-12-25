@@ -23,6 +23,9 @@ alt: 'The Environment page of the Settings window: theme, accent color, and back
 
 - **Show close button on tabs**: turn it off to avoid closing tabs by accident
 - **Show sorting / grouping / filters in the toolbar**: items turned off appear in the left pane
+- **Resume where you left off** (**Video playback**): remembers where you stopped in videos 5 minutes or longer and resumes from there next time (videos stopped near the end or shorter than 5 minutes start from the beginning). Turn it off to stop saving positions
+- **Preview videos on hover** (**Video playback**): hovering briefly over a video in grid view plays a muted preview from its thumbnail position. Moving left or right scrubs through the video, and moving away stops it
+- **Move to the next file after rating** (**Rating**): advances to the next file automatically after rating with a number key in the detail viewer or full screen (does not advance during a slideshow)
 
 ## Language
 

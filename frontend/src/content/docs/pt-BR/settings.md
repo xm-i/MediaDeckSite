@@ -23,6 +23,9 @@ alt: 'Página Ambiente da janela de configurações: tema, cor de destaque e efe
 
 - **Mostrar o botão Fechar nas guias**: desative para evitar fechar guias sem querer
 - **Mostrar a ordenação / o agrupamento / os filtros na barra de ferramentas**: itens desativados passam a aparecer no painel esquerdo
+- **Continuar de onde parou** (**Reprodução de vídeo**): lembra onde você parou em vídeos de 5 minutos ou mais e continua dali na próxima vez (vídeos vistos quase até o fim ou com menos de 5 minutos começam do início). Se desativado, a posição não é salva
+- **Prévia de vídeos ao passar o mouse** (**Reprodução de vídeo**): ao manter o cursor sobre um vídeo na grade, reproduz uma prévia sem som a partir da posição da miniatura; mover para a esquerda ou para a direita muda a posição e afastar o cursor interrompe
+- **Ir para o próximo arquivo após classificar** (**Classificação**): no visualizador de detalhes e em tela cheia, avança automaticamente para o próximo arquivo depois de classificar com as teclas numéricas (não avança durante a apresentação de slides)
 
 ## Idioma / Language
 

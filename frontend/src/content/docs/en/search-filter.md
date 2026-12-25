@@ -51,7 +51,7 @@ Examples: `prop.Width >= 3840`, `prop.Rate > 3`, `prop.TagCount = 0` (untagged)
 
 | Property                   | Description                                         |
 | -------------------------- | --------------------------------------------------- |
-| `Rate`                     | Rating                                              |
+| `Rate`                     | Rating (0 also finds unrated files)                 |
 | `Width`                    | Width                                               |
 | `Height`                   | Height                                              |
 | `UsageCount`               | Usage count                                         |

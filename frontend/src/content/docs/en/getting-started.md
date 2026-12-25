@@ -40,13 +40,13 @@ items:
 
 | Type         | Formats                                                                                                  |
 | ------------ | -------------------------------------------------------------------------------------------------------- |
-| **Images**   | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm, and more                   |
+| **Images**   | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), ICO, PCX, Netpbm, and more |
 | **Videos**   | MP4, MKV, AVI, MOV, WebM, WMV, and other formats FFmpeg can read                                         |
 | **PDF**      | Page previews and thumbnails                                                                             |
 | **Archives** | ZIP, 7z, RAR (an image inside is used as the thumbnail, and you can turn the pages in the detail viewer) |
 
 ::: note
-7z and RAR are included by default for new installs only. If you have used an earlier version, or want to scan image formats not included by default (JPEG, PNG, GIF, BMP, TIFF, HEIF/HEIC — for example WebP, PSD, or RAW), add their extensions in Settings under **Scan** &gt; **File extensions to scan**.
+WebP, PSD, camera RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), 7z, and RAR are included by default for new installs only. If you have updated from an earlier version, or want to scan other formats (such as ICO, PCX, or Netpbm), add their extensions in Settings under **Scan** &gt; **File extensions to scan**.
 :::
 
 ## Where your library is stored

@@ -14,8 +14,11 @@ description: MediaDeck で使えるキーボードショートカットの一覧
 | <kbd>Delete</kbd>                                         | ライブラリから削除（ファイル自体は残ります）   |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd>                              | 検索欄に移動                                   |
 | <kbd>Ctrl</kbd>+<kbd>T</kbd>                              | 新しいタブ                                     |
-| <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | タブを閉じる                                   |
-| <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | 検索の履歴を戻る / 進む                        |
+| <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | タブを閉じる                                                                                 |
+| <kbd>Ctrl</kbd>+<kbd>B</kbd>                              | 左ペインの表示を切り替え                                                                     |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>             | 詳細ペインの表示を切り替え                                                                   |
+| <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | 検索の履歴を戻る / 進む                                                                      |
+| <kbd>1</kbd>～<kbd>5</kbd> / <kbd>0</kbd>                 | 選択したファイルに評価を付ける / 評価なしに戻す（グリッド・リスト・詳細ビューア・並べて比較。テンキーも可） |
 
 ## 詳細ビューア
 
@@ -24,7 +27,7 @@ description: MediaDeck で使えるキーボードショートカットの一覧
 | <kbd>←</kbd> / <kbd>→</kbd>             | 前 / 次のファイル                                |
 | <kbd>F11</kbd>                          | プレビューだけの全画面（F11 か Esc で戻る）      |
 | <kbd>F5</kbd>                           | 現在のファイルからスライドショー                 |
-| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | アーカイブのページをめくる（マウスホイールも可） |
+| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | PDF とアーカイブのページをめくる（マウスホイールも可） |
 
 ## 動画（詳細ビューア）
 
@@ -45,3 +48,11 @@ description: MediaDeck で使えるキーボードショートカットの一覧
 | ---------------- | -------------------- |
 | <kbd>Space</kbd> | 一時停止 / 再開      |
 | <kbd>Esc</kbd>   | スライドショーを終了 |
+
+## 並べて比較
+
+| キー                                      | 操作                                            |
+| ----------------------------------------- | ----------------------------------------------- |
+| <kbd>←</kbd> / <kbd>→</kbd>               | 評価やタグを付ける画像を切り替え                |
+| <kbd>1</kbd>～<kbd>5</kbd> / <kbd>0</kbd> | 対象の画像に評価を付ける / 評価なしに戻す（テンキーも可） |
+| <kbd>Esc</kbd>                            | 比較を閉じる                                    |

@@ -1,6 +1,6 @@
 ---
 title: Visor de detalles
-description: Zoom, pantalla completa, presentación, controles de vídeo, paso de páginas en PDF y archivos comprimidos, y apertura con programas externos.
+description: Zoom, pantalla completa, presentación, controles de vídeo y reanudación, paso de páginas en PDF y archivos comprimidos, comparación en paralelo y apertura con programas externos.
 ---
 
 # Visor de detalles
@@ -18,7 +18,7 @@ items:
 :::
 
 - Pulse <kbd>←</kbd> / <kbd>→</kbd> para ir al archivo anterior o siguiente.
-- Gire la rueda del ratón sobre la imagen para hacer zoom o sobre la tira de miniaturas para cambiar de archivo.
+- Gire la rueda del ratón sobre la imagen para hacer zoom y arrastre para desplazarse mientras está ampliada. Haga doble clic para alternar entre ajuste a la ventana y tamaño real (o 2× si la imagen es menor que el área). Gire la rueda del ratón sobre la tira de miniaturas para cambiar de archivo.
 - Pulse <kbd>F11</kbd> para mostrar solo la vista previa a pantalla completa (se ocultan la barra lateral y la barra de búsqueda). Pulse <kbd>F11</kbd> o <kbd>Esc</kbd> para salir.
 
 ## Presentación
@@ -35,8 +35,11 @@ Debajo del vídeo encontrará una barra con los controles más frecuentes.
 | Control                                                  | Notas                                                                           |
 | -------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | **Reproducir / Pausar**                                  |                                                                                 |
+| **Reproducir desde el principio**                        | Reproduce desde el inicio aunque haya una posición de reanudación guardada      |
 | **Retroceder 10 segundos** / **Avanzar 10 segundos**     | Con <kbd>Mayús</kbd>+<kbd>←</kbd> / <kbd>Mayús</kbd>+<kbd>→</kbd> son 5 segundos |
 | **Velocidad de reproducción**, **Silenciar**             | El volumen y el silencio se mantienen al pasar al siguiente vídeo               |
+
+En los vídeos de 5 minutos o más, MediaDeck recuerda dónde los dejó y reanuda desde ese punto la próxima vez (los que se detuvieron en los primeros 10 segundos o cerca del final empiezan desde el principio). La posición se comparte con el Visor web y puede desactivarse en Configuración &gt; **Interfaz** &gt; **Reproducción de vídeo**.
 
 En el menú **Más opciones** (...) encontrará estas funciones:
 
@@ -51,8 +54,17 @@ alt: 'Barra de controles de vídeo y menú Más opciones'
 
 ## PDF y archivos comprimidos
 
-- Los archivos ZIP, 7z y RAR muestran las imágenes interiores como páginas. Use <kbd>PageUp</kbd> / <kbd>PageDown</kbd> o la rueda del ratón para pasarlas (<kbd>←</kbd> / <kbd>→</kbd> siguen cambiando de archivo).
+- Puede ver página a página las páginas de un PDF y las imágenes dentro de archivos ZIP, 7z y RAR. Use <kbd>PageUp</kbd> / <kbd>PageDown</kbd> o la rueda del ratón para pasarlas (<kbd>←</kbd> / <kbd>→</kbd> siguen cambiando de archivo). El número de página actual se muestra abajo a la derecha.
 - Con **Mostrar desde la página de la miniatura** en el menú contextual puede abrir el archivo en la página usada para su miniatura.
+
+## Comparar en paralelo
+
+Seleccione de 2 a 4 imágenes en la vista de cuadrícula o lista, haga clic con el botón derecho y elija **Comparar en paralelo** para examinarlas juntas.
+
+- Debajo de cada imagen se muestran el nombre de archivo, la resolución, el tamaño, la clasificación y la fecha de captura, destacando la resolución y el tamaño mayores.
+- De forma predeterminada, **Sincronizar zoom y desplazamiento** está activado: al hacer zoom (rueda o doble clic) o arrastrar una imagen, las demás se mueven al unísono. Desactívelo para moverlas por separado; al volver a activarlo se conserva el desplazamiento relativo.
+- Haga clic en una imagen o pulse <kbd>←</kbd> / <kbd>→</kbd> para cambiar la imagen activa, clasifíquela con las teclas numéricas (<kbd>1</kbd>–<kbd>5</kbd>, <kbd>0</kbd>) o edite sus etiquetas y descripción en el panel de detalles.
+- Use **Quitar de la comparación** en cada imagen para ir descartando candidatas (el archivo no se elimina). Quite la última imagen, pulse <kbd>Esc</kbd> o haga clic en **Cerrar** arriba a la derecha para terminar.
 
 ## Abrir con programas externos
 

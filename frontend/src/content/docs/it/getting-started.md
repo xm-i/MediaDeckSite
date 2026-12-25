@@ -40,13 +40,13 @@ items:
 
 | Tipo                  | Formati                                                                                                                 |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| **Immagini**          | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm e altri                                    |
+| **Immagini**          | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), ICO, PCX, Netpbm e altri |
 | **Video**             | MP4, MKV, AVI, MOV, WebM, WMV e altri formati leggibili da FFmpeg                                                       |
 | **PDF**               | Anteprima delle pagine e miniature                                                                                      |
 | **Archivi compressi** | ZIP, 7z, RAR (un'immagine contenuta viene usata come miniatura e le pagine si sfogliano nel visualizzatore dettagli)    |
 
 ::: note
-7z e RAR sono inclusi per impostazione predefinita solo nelle nuove installazioni. Se si usa una versione precedente o si desidera includere formati immagine diversi da quelli predefiniti (JPEG, PNG, GIF, BMP, TIFF, HEIF/HEIC; ad esempio WebP, PSD o RAW), aggiungere le relative estensioni in Impostazioni sotto **Analisi** &gt; **Estensioni da analizzare**.
+WebP, PSD, i formati RAW delle fotocamere (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF e RW2), 7z e RAR sono inclusi per impostazione predefinita solo nelle nuove installazioni. Se si è aggiornato da una versione precedente o si desidera includere altri formati (ad esempio ICO, PCX o Netpbm), aggiungere le relative estensioni in Impostazioni sotto **Analisi** &gt; **Estensioni da analizzare**.
 :::
 
 ## Dove viene salvata la raccolta

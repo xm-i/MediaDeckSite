@@ -60,7 +60,8 @@ const faq: FaqMessages = {
           id: 'backup',
           q: 'Como faço backup da biblioteca?',
           a: [
-            'Feche o MediaDeck e copie toda a pasta da biblioteca. Quando uma atualização muda o formato do banco de dados, o aplicativo faz um backup automático antes da atualização.',
+            'Se quiser fazer backup apenas do banco de dados (marcas, classificações, álbuns etc.), você pode criá-lo e restaurá-lo com o aplicativo aberto em Menu → Manutenção.',
+            'Para fazer backup de tudo, incluindo configurações e miniaturas, feche o MediaDeck e copie toda a pasta da biblioteca. O aplicativo também cria backups automáticos antes que uma atualização mude a estrutura do banco de dados e antes de uma restauração.',
           ],
         },
         {

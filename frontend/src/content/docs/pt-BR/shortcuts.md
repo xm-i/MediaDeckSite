@@ -14,8 +14,11 @@ description: Lista de todos os atalhos de teclado disponíveis no MediaDeck.
 | <kbd>Delete</kbd>                                         | Remover da biblioteca (o arquivo em si é mantido)                        |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd>                              | Ir para a barra de pesquisa                                              |
 | <kbd>Ctrl</kbd>+<kbd>T</kbd>                              | Nova guia                                                                |
-| <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | Fechar a guia                                                            |
-| <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | Voltar / avançar no histórico de pesquisa                                |
+| <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | Fechar a guia                                                                                                      |
+| <kbd>Ctrl</kbd>+<kbd>B</kbd>                              | Mostrar ou ocultar o painel esquerdo                                                                               |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>             | Mostrar ou ocultar o painel de detalhes                                                                            |
+| <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | Voltar / avançar no histórico de pesquisa                                                                          |
+| <kbd>1</kbd> a <kbd>5</kbd> / <kbd>0</kbd>                | Classificar / remover classificação dos arquivos selecionados (grade, lista, detalhes e comparação; teclado numérico também funciona) |
 
 ## Visualizador de detalhes
 
@@ -24,7 +27,7 @@ description: Lista de todos os atalhos de teclado disponíveis no MediaDeck.
 | <kbd>←</kbd> / <kbd>→</kbd>             | Arquivo anterior / próximo                                              |
 | <kbd>F11</kbd>                          | Prévia em tela cheia (F11 ou Esc para sair)                             |
 | <kbd>F5</kbd>                           | Apresentação de slides a partir do arquivo atual                        |
-| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | Virar as páginas de um arquivo compactado (a roda do mouse também vale) |
+| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | Virar as páginas de PDFs e arquivos compactados (a roda do mouse também vale) |
 
 ## Vídeos (visualizador de detalhes)
 
@@ -45,3 +48,11 @@ description: Lista de todos os atalhos de teclado disponíveis no MediaDeck.
 | ---------------- | --------------------------------- |
 | <kbd>Space</kbd> | Pausar / retomar                  |
 | <kbd>Esc</kbd>   | Encerrar a apresentação de slides |
+
+## Comparar lado a lado
+
+| Teclas                                     | Ação                                                                               |
+| ------------------------------------------ | ---------------------------------------------------------------------------------- |
+| <kbd>←</kbd> / <kbd>→</kbd>                | Trocar a imagem ativa para classificação ou marcas                                 |
+| <kbd>1</kbd> a <kbd>5</kbd> / <kbd>0</kbd> | Classificar / remover classificação da imagem ativa (teclado numérico também vale) |
+| <kbd>Esc</kbd>                             | Fechar a comparação                                                                |
