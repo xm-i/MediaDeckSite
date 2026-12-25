@@ -71,7 +71,7 @@ const home: HomeMessages = {
       title: 'Explore desde el teléfono',
       lead: 'Inicie el Visor web y escanee el código QR para abrir su biblioteca en el navegador de un teléfono o tableta, sin instalar ninguna aplicación.',
       points: [
-        'Busque con sugerencias de etiquetas y carpetas y vea fotos y vídeos',
+        'Vea fotos y vídeos, y lea archivos comprimidos y PDF página a página',
         'Los formatos que el navegador no muestra, como HEIC, RAW, MKV y WMV, se convierten al momento',
         'Solo pueden conectarse dispositivos de la misma red local. También admite PIN y HTTPS',
       ],

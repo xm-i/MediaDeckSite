@@ -69,7 +69,7 @@ const home: HomeMessages = {
       title: 'Sfogliare anche da smartphone',
       lead: 'Avviare il Visualizzatore web e scansionare il codice QR per aprire la raccolta nel browser di smartphone o tablet. Non serve installare alcuna app.',
       points: [
-        'Cercare con suggerimenti di tag e cartelle e visualizzare foto e video',
+        'Visualizza foto e video e leggi archivi compressi e PDF pagina per pagina',
         'Formati non supportati dai browser come HEIC, RAW, MKV e WMV vengono convertiti al momento',
         'Possono connettersi solo i dispositivi nella stessa rete locale. Sono disponibili PIN e HTTPS',
       ],

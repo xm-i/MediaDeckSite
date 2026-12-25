@@ -32,15 +32,24 @@ items:
 ## Funktionen im Browser
 
 - Suche nach Stichwörtern mit Vorschlägen für Tags und Ordner
+- Mit **Durchsuchen** nach Ordner, Tag oder Album filtern, außerdem nach Bewertung und den in der App gespeicherten Filtern
 - Filtern nach Medientyp (Alle, Bilder, Videos, PDF, Archive)
 - Sortieren (standardmäßig nach „Hinzugefügt am“; auch die in der App gespeicherten Sortierungen sind auswählbar und umkehrbar)
-- Fotos und Videos ansehen, zum vorherigen/nächsten Element wechseln und herunterladen
+- Fotos und Videos ansehen: Wischen wechselt zum vorherigen/nächsten Element, Auf- und Zuziehen oder Doppeltippen vergrößert. Über ⓘ sehen Sie Aufnahmedatum, Tags, Bewertung usw., über ⋯ erreichen Sie **Diashow** und den Download
+- Videos werden an derselben Stelle wie in der App fortgesetzt. Auch die Wiedergabegeschwindigkeit und Sprünge um 10 Sekunden sind möglich
 - Formate, die Browser nicht anzeigen können (z. B. HEIC, RAW, MKV und WMV), werden direkt umgewandelt. Lässt sich ein Video dennoch nicht abspielen, nutzen Sie **URL für externen Player kopieren** und öffnen es z. B. in VLC.
 
 ::: figure docs-web-viewer-phone
 alt: Web-Viewer im Browser eines Smartphones
 caption: Ansicht des Web-Viewers im Smartphone-Browser
 :::
+
+## Archive und PDFs lesen
+
+- Öffnen Sie eine Datei und tippen Sie auf **Lesen**, um sie ohne Download Seite für Seite zu lesen
+- Zum Blättern wischen oder auf den linken bzw. rechten Bildschirmrand tippen. Tippen in die Mitte blendet die Leiste ein oder aus, mit der Sie zu einer anderen Seite springen
+- Der Pfeil oben rechts wechselt die Leserichtung (von links nach rechts oder von rechts nach links). Der Browser merkt sich die Auswahl
+- Beim nächsten Öffnen beginnt die Datei auf der zuletzt gelesenen Seite. Dateien, die sich hier nicht öffnen lassen (z. B. mit Kennwortschutz), laden Sie bitte herunter
 
 ## Verbindungseinstellungen
 
@@ -50,8 +59,11 @@ caption: Ansicht des Web-Viewers im Smartphone-Browser
 | **HTTPS verwenden** | Verschlüsselt die Verbindung. Ein Zertifikat ist erforderlich (siehe unten)                                                                                                           |
 | **Portnummer**      | Ändern, wenn eine andere App den Port verwendet (80, 443, 1024–65535)                                                                                                                 |
 | **Domänenname**     | Wenn Sie diesem PC per eigenem DNS-Server oder hosts-Datei einen Namen geben, wird dieser für URL und QR-Code genutzt                                                                 |
+| **PC während der Anzeige wach halten** | Verhindert, dass der PC automatisch in den Energiesparmodus wechselt, während z. B. auf dem Smartphone Inhalte angesehen werden. Standardmäßig aktiviert |
 
-Ist **PIN erforderlich** aktiviert, meldet ein Klick auf **Neu generieren** unter **QR-Code und PIN neu generieren** alle verbundenen Geräte ab. QR-Code und PIN werden auch bei jedem Neustart von MediaDeck neu generiert.
+Ist **PIN erforderlich** aktiviert, meldet ein Klick auf **Neu generieren** unter **QR-Code und PIN neu generieren** alle Geräte ab. QR-Code und PIN ändern sich auch bei jedem Neustart von MediaDeck, bereits angemeldete Geräte bleiben jedoch bis 30 Tage nach der letzten Verwendung angemeldet.
+
+Unter **Zuletzt verwendete Geräte** stehen die angemeldeten Geräte und die Geräte, die seit dem Start von MediaDeck zugegriffen haben. Ist **PIN erforderlich** aktiviert, melden Sie mit **Trennen** ein einzelnes Gerät ab.
 
 ## HTTPS-Zertifikat
 

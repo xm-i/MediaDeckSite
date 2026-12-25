@@ -70,7 +70,7 @@ const home: HomeMessages = {
       title: 'Consultez votre bibliothèque depuis votre téléphone',
       lead: 'Démarrez la Visionneuse web et scannez le code QR pour ouvrir votre bibliothèque dans le navigateur d’un smartphone ou d’une tablette. Aucune application à installer.',
       points: [
-        'Recherchez avec des suggestions d’étiquettes et de dossiers, et parcourez photos et vidéos',
+        'Affichez photos et vidéos, et lisez archives et PDF page par page',
         'Les formats incompatibles avec les navigateurs (HEIC, RAW, MKV, WMV, etc.) sont convertis à la volée',
         'Seuls les appareils du même réseau local peuvent se connecter. Code PIN et HTTPS disponibles',
       ],

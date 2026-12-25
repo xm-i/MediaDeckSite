@@ -32,15 +32,24 @@ items:
 ## Qué puede hacer en el navegador
 
 - Buscar por palabra clave, con sugerencias de etiquetas y carpetas
+- Use **Explorar** para filtrar por carpeta, etiqueta o álbum, y también por valoración o con los filtros guardados en la aplicación
 - Filtrar por tipo multimedia (todos, imágenes, vídeos, PDF, archivos comprimidos)
 - Ordenar (de forma predeterminada por fecha de registro; también puede usar las condiciones de ordenación guardadas en la aplicación e invertir el orden)
-- Ver fotos y vídeos, ir al anterior o siguiente y descargarlos
+- Ver fotos y vídeos: deslice para ir al anterior o siguiente, y pellizque o toque dos veces para ampliar. Con ⓘ verá la fecha de captura, las etiquetas, la valoración, etc.; en ⋯ encontrará **Presentación** y la descarga
+- Los vídeos se reanudan en la misma posición que en la aplicación. También puede cambiar la velocidad y saltar 10 segundos
 - Los formatos que el navegador no puede mostrar, como HEIC, RAW, MKV y WMV, se convierten al momento. Si un vídeo sigue sin reproducirse, use **Copiar URL para reproductor externo** y ábralo en una aplicación como VLC.
 
 ::: figure docs-web-viewer-phone
 alt: Visor web abierto en el navegador de un teléfono
 caption: Vista en el navegador de un teléfono
 :::
+
+## Leer archivos comprimidos y PDF
+
+- Abra un archivo y pulse **Leer** para leerlo página a página sin descargarlo
+- Deslice o toque el borde izquierdo o derecho de la pantalla para pasar de página. Toque el centro para mostrar u ocultar la barra con la que puede ir a otra página
+- La flecha de la esquina superior derecha cambia el sentido de lectura (de izquierda a derecha o de derecha a izquierda). El navegador recuerda su elección
+- La próxima vez, el archivo se abre en la página en la que estaba. Descargue los archivos que no se puedan abrir aquí, como los protegidos con contraseña
 
 ## Configuración de conexión
 
@@ -50,8 +59,11 @@ caption: Vista en el navegador de un teléfono
 | **Usar HTTPS**    | Cifra la conexión. Se requiere un certificado (véase abajo)                                                                                                                  |
 | **Número de puerto** | Cámbielo si otra aplicación ocupa el puerto (80, 443, 1024–65535)                                                                                                            |
 | **Nombre de dominio** | Si ha asignado un nombre a este PC con su propio servidor DNS o archivo hosts, escríbalo para generar la URL y el código QR con ese nombre                                   |
+| **Mantener el PC activo durante la visualización** | Evita que el PC entre en suspensión automáticamente mientras se ve la biblioteca desde un teléfono u otro dispositivo. Activado de forma predeterminada |
 
-Cuando **Requerir un PIN** está activado, al hacer clic en **Volver a emitir** en **Volver a emitir el código QR y el PIN** se cerrará la sesión de todos los dispositivos conectados. También se vuelven a emitir cada vez que se reinicia MediaDeck.
+Cuando **Requerir un PIN** está activado, al hacer clic en **Volver a emitir** en **Volver a emitir el código QR y el PIN** se cierra la sesión de todos los dispositivos. El código QR y el PIN también cambian al reiniciar MediaDeck, pero los dispositivos que ya han iniciado sesión la mantienen durante 30 días desde el último uso.
+
+**Dispositivos recientes** muestra los dispositivos con la sesión iniciada y los que han accedido desde que se inició MediaDeck. Cuando **Requerir un PIN** está activado, use **Desconectar** para cerrar la sesión de un solo dispositivo.
 
 ## Certificado HTTPS
 

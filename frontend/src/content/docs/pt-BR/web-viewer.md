@@ -32,15 +32,24 @@ items:
 ## O que você pode fazer no navegador
 
 - Pesquisar por palavra-chave, com sugestões de marcas e pastas
+- Usar **Procurar** para filtrar por pasta, marca ou álbum, e também por classificação ou com os filtros salvos no aplicativo
 - Filtrar por tipo de mídia (todos, imagens, vídeos, PDF, arquivos compactados)
 - Ordenar (por data de adição por padrão, ou usando as condições salvas no aplicativo; também é possível inverter a ordem)
-- Ver fotos e vídeos, avançar ou voltar e baixar arquivos
+- Ver fotos e vídeos: deslize para ir ao anterior ou ao próximo e use o gesto de pinça ou toque duas vezes para ampliar. Em ⓘ ficam a data da foto, as marcas, a classificação etc.; em ⋯ ficam **Apresentação de slides** e o download
+- Os vídeos continuam da mesma posição do aplicativo. Também é possível mudar a velocidade e avançar ou voltar 10 segundos
 - Formatos que o navegador não exibe, como HEIC, RAW, MKV e WMV, são convertidos na hora. Para vídeos que não reproduzam, use **Copiar URL para player externo** e abra no VLC ou similar.
 
 ::: figure docs-web-viewer-phone
 alt: Visualizador web aberto no navegador de um celular
 caption: Visualizador web no navegador do celular
 :::
+
+## Ler arquivos compactados e PDFs
+
+- Abra um arquivo e toque em **Ler** para ler página por página, sem baixar
+- Deslize ou toque na borda esquerda ou direita da tela para virar a página. Toque no centro para mostrar ou ocultar a barra que leva a outra página
+- A seta no canto superior direito muda o sentido da leitura (da esquerda para a direita ou da direita para a esquerda). O navegador lembra a sua escolha
+- Na próxima vez, o arquivo abre na página em que você parou. Baixe os arquivos que não puderem ser abertos aqui, como os protegidos por senha
 
 ## Configurações de conexão
 
@@ -50,8 +59,11 @@ caption: Visualizador web no navegador do celular
 | **Usar HTTPS**       | Criptografa a conexão. É necessário um certificado (veja abaixo)                                                                                                     |
 | **Número da porta**  | Altere se outro aplicativo estiver usando a porta (80, 443, 1024–65535)                                                                                              |
 | **Nome de domínio**  | Se você atribuiu um nome a este PC no seu servidor DNS ou arquivo hosts, informe-o para usá-lo na URL e no código QR                                                 |
+| **Manter o PC ativo durante a visualização** | Impede que o PC entre em suspensão automaticamente enquanto alguém navega pelo celular ou por outro dispositivo. Ativado por padrão |
 
-Quando **Exigir um PIN** está ativado, clicar em **Gerar novamente** em **Gerar novamente o código QR e o PIN** encerra a sessão de todos os dispositivos conectados. Os códigos também são gerados novamente ao reiniciar o MediaDeck.
+Quando **Exigir um PIN** está ativado, clicar em **Gerar novamente** em **Gerar novamente o código QR e o PIN** encerra a sessão de todos os dispositivos. O código QR e o PIN também mudam ao reiniciar o MediaDeck, mas os dispositivos já conectados continuam conectados por 30 dias após o último uso.
+
+**Dispositivos recentes** mostra os dispositivos conectados e os que acessaram a biblioteca desde que o MediaDeck foi iniciado. Quando **Exigir um PIN** está ativado, use **Desconectar** para encerrar a sessão de um único dispositivo.
 
 ## Certificado HTTPS
 
