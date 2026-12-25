@@ -71,7 +71,7 @@ const home: HomeMessages = {
       title: 'Navegue também pelo celular',
       lead: 'Inicie o Visualizador web e leia o código QR para abrir sua biblioteca no navegador do celular ou tablet. Não é preciso instalar nenhum aplicativo.',
       points: [
-        'Pesquise com sugestões de marcas e pastas e visualize fotos e vídeos',
+        'Veja fotos e vídeos e leia arquivos compactados e PDFs página por página',
         'Formatos que o navegador não exibe, como HEIC, RAW, MKV e WMV, são convertidos na hora',
         'Somente dispositivos na mesma rede local podem se conectar; PIN e HTTPS estão disponíveis',
       ],

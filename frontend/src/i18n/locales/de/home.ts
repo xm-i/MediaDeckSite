@@ -71,7 +71,7 @@ const home: HomeMessages = {
       title: 'Auch vom Smartphone aus ansehen',
       lead: 'Starten Sie den Web-Viewer und scannen Sie den QR-Code, um Ihre Bibliothek im Browser eines Smartphones oder Tablets zu öffnen. Es muss keine App installiert werden.',
       points: [
-        'Mit Vorschlägen für Tags und Ordner suchen sowie Fotos und Videos ansehen',
+        'Fotos und Videos ansehen, Archive und PDFs Seite für Seite lesen',
         'Formate, die Browser nicht darstellen können, etwa HEIC, RAW, MKV und WMV, werden direkt umgewandelt',
         'Nur Geräte im selben lokalen Netzwerk können sich verbinden. PIN und HTTPS sind verfügbar',
       ],

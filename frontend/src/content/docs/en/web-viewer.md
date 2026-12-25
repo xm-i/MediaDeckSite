@@ -32,15 +32,24 @@ items:
 ## What you can do in the browser
 
 - Search by keyword, with tag and folder suggestions
+- Use **Browse** to filter by folder, tag, or album, and also by rating or the filters saved in the app
 - Filter by media type (all, images, videos, PDF, archives)
 - Sort (by date added by default, or with the sort orders saved in the app; can also be reversed)
-- View photos and videos, go to the previous or next one, and download them
+- View photos and videos. Swipe to go to the previous or next one, and pinch or double-tap to zoom. Select ⓘ for the date taken, tags, rating, and more, or ⋯ for **Slideshow** and download
+- Videos resume from the same position as in the app. You can also change the playback speed and skip 10 seconds
 - Formats that browsers cannot show, such as HEIC, RAW, MKV, and WMV, are converted on the fly. For a video that still won't play, use **Copy URL for external player** and open it in an app such as VLC.
 
 ::: figure docs-web-viewer-phone
 alt: The Web viewer in a phone browser
 caption: The Web viewer in a phone browser
 :::
+
+## Reading archives and PDFs
+
+- Open a file and select **Read** to read it page by page without downloading it
+- Swipe, or tap the left or right edge of the screen, to turn the page. Tap the center to show or hide the bar for jumping to another page
+- Use the arrow in the upper right to switch the reading direction (left to right or right to left). The browser remembers your choice
+- The next time you open the file, it starts from the page you were reading. Download files that cannot be opened here, such as password-protected ones
 
 ## Connection settings
 
@@ -50,8 +59,11 @@ caption: The Web viewer in a phone browser
 | **Use HTTPS**     | Encrypts the connection. A certificate is required (see below)                                                                                                  |
 | **Port number**   | Change it if another app uses the port (80, 443, 1024–65535)                                                                                                    |
 | **Domain name**   | If you named this PC with your own DNS server or hosts file, enter the name to use it in the URL and QR code                                                    |
+| **Keep the PC awake while viewing** | Prevents the PC from going to sleep automatically while someone is browsing from a phone or other device. On by default |
 
-When **Require a PIN** is on, selecting **Reissue** under **Reissue the QR code and PIN** signs out every connected device. They are also reissued when you restart MediaDeck.
+When **Require a PIN** is on, selecting **Reissue** under **Reissue the QR code and PIN** signs out every device. The QR code and PIN also change when you restart MediaDeck, but devices that are already signed in can keep browsing for 30 days after their last use.
+
+**Recent devices** lists the devices that are signed in and those that have browsed since MediaDeck started. When **Require a PIN** is on, select **Disconnect** to sign out a single device.
 
 ## HTTPS certificate
 

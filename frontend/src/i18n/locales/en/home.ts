@@ -69,7 +69,7 @@ const home: HomeMessages = {
       title: 'Browse from your phone',
       lead: 'Start the Web viewer and scan the QR code to open your library in the browser of a phone or tablet. Nothing to install.',
       points: [
-        'Search with tag and folder suggestions, and view photos and videos',
+        'View photos and videos, and read archives and PDFs page by page',
         'Formats browsers cannot show, such as HEIC, RAW, MKV, and WMV, are converted on the fly',
         'Only devices on the same local network can connect. PIN and HTTPS are available',
       ],
