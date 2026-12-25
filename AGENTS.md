@@ -117,8 +117,8 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
 - `infra/` — Ubuntu 本番環境用のインフラ設定ファイル（systemd サービス定義・Nginx 設定・sudoers 設定・構築手順書）
 - `mediadeck_docs_info.md` — MediaDeck 本体の機能・UI・画面構成・ドキュメント構成のまとめ（コンテンツ執筆時の一次参照資料）
 - `.agents/skills/anti-slop-design/SKILL.md` — UI/UX 設計・スタイリング・デザインレビュー用のワークスペーススキル（`anti-slop-design`）
-- `.github/workflows/ci.yml` — PR と develop / main への push で ESLint・Prettier・型チェック・ビルド・`dotnet build` を実行
-- `.github/workflows/deploy.yml` — GitHub Actions による本番ビルド・デプロイ定義
+- `.github/workflows/ci.yml` — PR と develop / master への push で ESLint・Prettier・型チェック・ビルド・`dotnet build` を実行
+- `.github/workflows/deploy.yml` — GitHub Actions による本番ビルド・デプロイ定義（master に入っているコミットだけを通す）
 
 ## 開発・編集上のルール
 
@@ -156,7 +156,12 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
 ## Git・デプロイ運用
 
 - **デフォルトブランチ**: `develop`（PR は develop 向け）
+- **本番へ出すブランチ**: `master`。本番へ出すときは、次の順に進める。
+  1. develop から master への PR をマージする
+  2. master のコミットにタグ（`v1.0.0` の形式。アプリ本体のリリースに合わせる場合は同じ版番号）を付けて push する
+  - アプリ本体のリリースを公開した後に更新履歴だけを反映する場合は、タグを付けずに、Actions の Deploy を `master` から手動で実行する（更新履歴は、ビルドした時点で公開済みのリリースから作られるため）。
 - **自動デプロイの注意点**: `.github/workflows/deploy.yml` により、**任意の Git タグのプッシュ（`tags: "*"`）または `workflow_dispatch` がトリガーとなって本番サーバー（`/opt/mediadeck.xm-i.net/`）へ `publish/`（ASP.NET Core 発行成果物＋`wwwroot/`）が `rsync -avz --delete` でデプロイ**されます。
+  - 手動の実行で master 以外のブランチを選んだ場合と、master に入っていないコミットにタグを付けた場合は、ビルドの前にエラーで止まります。
   - タグ形式の例: `v1.0.0`, `v1.0.1`, `v1.0.2`, `v1.0.3`
   - CI では `frontend/` で `VITE_APP_ENV=production` を指定して `npm ci` → `npm run build` を実行した後、`dotnet publish backend/MediaDeckSite.csproj -c Release -o publish` を実行します。
 - **禁止事項**: ユーザーからの明示的な指示がない限り、Git タグの作成・プッシュや `git push` を実行しないでください。

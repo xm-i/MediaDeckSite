@@ -23,6 +23,24 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # 次の手順で master に入っているコミットかを調べるため、履歴とすべてのブランチを取得する
+          fetch-depth: 0
+
+      # 本番には master に入っているものだけを出す。手動の実行で develop などを選んだ場合と、
+      # master に入っていないコミットにタグを付けた場合は、ビルドの前に止める
+      - name: Ensure the commit is on master
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REF_TYPE" = "branch" ] && [ "$GITHUB_REF_NAME" != "master" ]; then
+            echo "::error::Run this workflow from master (or a tag on master), not from $GITHUB_REF_NAME."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor HEAD origin/master; then
+            echo "::error::$GITHUB_REF_NAME is not on master. Merge develop into master first."
+            exit 1
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
