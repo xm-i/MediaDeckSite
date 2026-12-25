@@ -1,8 +1,9 @@
 // GitHub Releases（xm-i/MediaDeck）の公開済みリリースと、本体の言語ごとの CHANGELOG を取得し、
 // src/data/releases.json（版・公開日など）と src/data/changelog/<言語>.json（更新内容の HTML）に保存する。
 // `npm run build` の前（prebuild）に実行される。取得に失敗した場合は既存の JSON の内容をそのまま使う（ビルドは止めない）。
-// - 英語と日本語は、リリース本文の「### English」「### 日本語」の見出しで分けて使う。
+// - 英語は、リリース本文の「### English」の部分を使う。
 // - 他の言語は、本体の docs/changelog/CHANGELOG.<言語>.md の「## vX.Y.Z」の節を使う。
+//   日本語は、CHANGELOG にない版だけ、リリース本文の「### 日本語」の部分（v2.0.0 以前の本文にある）を使う。
 // - その言語の更新内容がない版は、英語、日本語の順に代わりの本文を入れ、実際の言語を lang に書く（画面で注記を出す）。
 // MEDIADECK_REPO_DIR に本体リポジトリのパスを渡すと、CHANGELOG を GitHub ではなくそのファイルから読む。
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -133,9 +134,9 @@ async function main() {
   }
   await Promise.all(
     locales
-      .filter((locale) => !FALLBACK_LOCALES.includes(locale))
+      .filter((locale) => locale !== 'en')
       .map(async (locale) => {
-        notes[locale] = await loadTranslatedNotes(locale)
+        notes[locale] = { ...notes[locale], ...(await loadTranslatedNotes(locale)) }
       }),
   )
 
