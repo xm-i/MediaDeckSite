@@ -96,7 +96,7 @@ dotnet publish backend/MediaDeckSite.csproj -c Release -o publish
   - `frontend/src/data/homeStructure.ts` — トップページの言語非依存な構造データ（画像名・縦横比・撮影メモ・入力例・リンク先）
   - `frontend/src/links.ts` — 外部リンク（GitHub・Microsoft Store・ポータブル版 zip など）。URL は直書きせずここから使う
   - `frontend/src/data/releases.json` / `releases.ts` — GitHub Releases の公開済みリリース（版・公開日など）。`npm run build` の前に `scripts/fetch-releases.mjs` が更新する（取得に失敗したら既存のファイルを使う。CI では `GITHUB_TOKEN` を渡す）
-  - `frontend/src/data/changelog/<locale>.json` / `changelog.ts` — 言語ごとの各版の更新内容（HTML と実際の言語）。同じスクリプトが、英・日は GitHub Releases の本文、ほかの言語は本体の `docs/changelog/CHANGELOG.<locale>.md`（既定ブランチ）から作る。更新履歴ページへ移る前に表示中の言語の分だけを読み込む。手元の本体から作るときは `MEDIADECK_REPO_DIR` に本体のパスを渡す
+  - `frontend/src/data/changelog/<locale>.json` / `changelog.ts` — 言語ごとの各版の更新内容（HTML と実際の言語）。同じスクリプトが、英語は GitHub Releases の本文、ほかの言語は本体の `docs/changelog/CHANGELOG.<locale>.md`（既定ブランチ）から作る。更新履歴ページへ移る前に表示中の言語の分だけを読み込む。手元の本体から作るときは `MEDIADECK_REPO_DIR` に本体のパスを渡す
   - `frontend/src/App.vue` — 共通レイアウト（固定ナビゲーションバー、言語ドロップダウン `LanguageMenu`、860px 以下のモバイルメニュー、フッター、`<router-view />`）
   - `frontend/src/components/LanguageMenu.vue` — 言語切り替え UI（デスクトップ用ドロップダウン・モバイルドロワー用展開リスト）
   - `frontend/src/components/LocaleLink.vue` — 現在の言語プレフィックスを自動で付ける `<router-link>` ラッパー
