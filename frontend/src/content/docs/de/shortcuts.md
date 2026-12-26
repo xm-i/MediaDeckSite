@@ -18,7 +18,7 @@ description: 'Übersicht aller Tastenkombinationen in MediaDeck.'
 | <kbd>Strg</kbd>+<kbd>B</kbd>                              | Linken Bereich ein-/ausblenden                                                              |
 | <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>B</kbd>          | Detailbereich ein-/ausblenden                                                               |
 | <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | Im Suchverlauf zurück / vor                                                                 |
-| <kbd>1</kbd>–<kbd>5</kbd> / <kbd>0</kbd>                  | Ausgewählte Dateien bewerten / Bewertung löschen (Raster, Liste, Detailviewer, Vergleich; auch Ziffernblock) |
+| <kbd>1</kbd>–<kbd>5</kbd> / <kbd>0</kbd>                  | Bewerten / Bewertung löschen (alle ausgewählten Dateien in Raster/Liste, aktuelle Datei im Detailviewer, aktives Bild im Vergleich; auch Ziffernblock) |
 
 ## Detailviewer
 

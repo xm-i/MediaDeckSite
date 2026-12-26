@@ -18,7 +18,7 @@ description: Lista de atajos de teclado disponibles en MediaDeck.
 | <kbd>Ctrl</kbd>+<kbd>B</kbd>                              | Mostrar u ocultar el panel izquierdo                                                          |
 | <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>B</kbd>             | Mostrar u ocultar el panel de detalles                                                        |
 | <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | Retroceder / avanzar en el historial de búsqueda                                              |
-| <kbd>1</kbd>–<kbd>5</kbd> / <kbd>0</kbd>                  | Clasificar los archivos seleccionados / quitar clasificación (cuadrícula, lista, detalles, comparación; también teclado numérico) |
+| <kbd>1</kbd>–<kbd>5</kbd> / <kbd>0</kbd>                  | Clasificar / quitar clasificación (archivos seleccionados en cuadrícula y lista; archivo actual en detalles; imagen activa en comparación; también teclado numérico) |
 
 ## Visor de detalles
 

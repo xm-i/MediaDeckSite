@@ -18,7 +18,7 @@ description: Liste de tous les raccourcis clavier disponibles dans MediaDeck.
 | <kbd>Ctrl</kbd>+<kbd>B</kbd>                              | Afficher ou masquer le volet gauche                                                           |
 | <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>B</kbd>               | Afficher ou masquer le volet de détails                                                       |
 | <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | Reculer / avancer dans l’historique de recherche                                              |
-| <kbd>1</kbd>–<kbd>5</kbd> / <kbd>0</kbd>                  | Classer les fichiers sélectionnés / retirer le classement (Grille, Liste, Visionneuse, comparaison ; pavé numérique pris en charge) |
+| <kbd>1</kbd>–<kbd>5</kbd> / <kbd>0</kbd>                  | Classer / retirer le classement (fichiers sélectionnés en Grille/Liste, fichier affiché dans la Visionneuse, image active en comparaison ; pavé numérique pris en charge) |
 
 ## Visionneuse détaillée
 

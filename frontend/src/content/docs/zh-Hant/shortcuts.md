@@ -18,7 +18,7 @@ description: MediaDeck 中所有可用的鍵盤快速鍵一覽。
 | <kbd>Ctrl</kbd>+<kbd>B</kbd>                              | 切換左窗格顯示                                                                 |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>             | 切換詳細資料窗格顯示                                                           |
 | <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | 在搜尋記錄中返回／前進                                                         |
-| <kbd>1</kbd>～<kbd>5</kbd> / <kbd>0</kbd>                 | 為選取的檔案評等／清除評等（網格、清單、詳細資料檢視器、並排比較；支援數字鍵盤） |
+| <kbd>1</kbd>～<kbd>5</kbd> / <kbd>0</kbd>                 | 評等／清除評等（網格與清單套用至選取的檔案，詳細資料檢視器套用至目前檔案，並排比較套用至目前圖片；支援數字鍵盤） |
 
 ## 詳細資料檢視器
 

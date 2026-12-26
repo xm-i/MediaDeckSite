@@ -33,7 +33,7 @@ items:
 
 Änderungen werden sofort gespeichert. Wenn Sie mehrere Dateien auswählen, können Sie Bewertung und Tags gemeinsam ändern (die Beschreibung lässt sich nur bei einer einzelnen ausgewählten Datei bearbeiten). Abweichende Angaben werden als Summe, Bereich oder Anzahl je Wert angezeigt.
 
-In Raster-, Listen- und Detailansicht (einschließlich Vollbildmodus und Diashow) sowie beim Bildvergleich können Sie Dateien auch schnell mit den Zifferntasten bewerten (<kbd>1</kbd>–<kbd>5</kbd> für die Bewertung, <kbd>0</kbd> für unbewertet; auch auf dem Ziffernblock). Bei Mehrfachauswahl gilt die Bewertung für alle ausgewählten Dateien. Wenn Sie in den Einstellungen unter **Benutzeroberfläche** &gt; **Bewertung** die Option **Nach dem Bewerten zur nächsten Datei wechseln** aktivieren, springt MediaDeck im Detailviewer und im Vollbildmodus nach einer Bewertung per Zifferntaste automatisch weiter (während einer Diashow nicht).
+In Raster-, Listen- und Detailansicht (einschließlich Vollbildmodus und Diashow) sowie beim Bildvergleich können Sie Dateien auch schnell mit den Zifferntasten bewerten (<kbd>1</kbd>–<kbd>5</kbd> für die Bewertung, <kbd>0</kbd> für unbewertet; auch auf dem Ziffernblock). In der Raster- und Listenansicht gilt die Bewertung für alle ausgewählten Dateien; im Detailviewer nur für die aktuell angezeigte Datei und beim Bildvergleich nur für das aktive Bild. Wenn Sie in den Einstellungen unter **Benutzeroberfläche** &gt; **Bewertung** die Option **Nach dem Bewerten zur nächsten Datei wechseln** aktivieren, springt MediaDeck im Detailviewer und im Vollbildmodus nach einer Bewertung per Zifferntaste automatisch weiter (während einer Diashow nicht).
 
 ## Aufnahmedatum und Kamera
 

@@ -18,7 +18,7 @@ description: Elenco delle scorciatoie da tastiera disponibili in MediaDeck.
 | <kbd>Ctrl</kbd>+<kbd>B</kbd>                              | Mostra o nascondi il riquadro sinistro                                                                                  |
 | <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>B</kbd>            | Mostra o nascondi il riquadro dei dettagli                                                                              |
 | <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | Indietro / avanti nella cronologia delle ricerche                                                                       |
-| <kbd>1</kbd>–<kbd>5</kbd> / <kbd>0</kbd>                  | Classifica / rimuovi classificazione dai file selezionati (griglia, elenco, dettagli e confronto affiancato; anche tastierino) |
+| <kbd>1</kbd>–<kbd>5</kbd> / <kbd>0</kbd>                  | Classifica / rimuovi classificazione (file selezionati in griglia/elenco; file corrente nei dettagli; immagine attiva nel confronto affiancato; anche tastierino) |
 
 ## Visualizzatore dettagli
 

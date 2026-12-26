@@ -18,7 +18,7 @@ description: 'MediaDeck에서 사용할 수 있는 바로 가기 키 목록.'
 | <kbd>Ctrl</kbd>+<kbd>B</kbd>                              | 왼쪽 창 표시 전환                                                               |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>             | 세부 정보 창 표시 전환                                                          |
 | <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | 검색 기록 뒤로 / 앞으로 이동                                                    |
-| <kbd>1</kbd>~<kbd>5</kbd> / <kbd>0</kbd>                  | 선택한 파일 등급 지정 / 해제(그리드, 목록, 상세 보기 뷰어, 나란히 비교. 숫자 패드 가능) |
+| <kbd>1</kbd>~<kbd>5</kbd> / <kbd>0</kbd>                  | 등급 지정 / 해제(그리드·목록은 선택한 파일 전체, 상세 보기 뷰어는 현재 파일 1개, 나란히 비교는 대상 이미지 1장. 숫자 패드 가능) |
 
 ## 상세 보기 뷰어
 

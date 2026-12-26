@@ -18,7 +18,7 @@ description: All keyboard shortcuts in MediaDeck.
 | <kbd>Ctrl</kbd>+<kbd>B</kbd>                              | Toggle the left pane                                                                          |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>             | Toggle the detail pane                                                                        |
 | <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | Back / forward through the search history                                                     |
-| <kbd>1</kbd>–<kbd>5</kbd> / <kbd>0</kbd>                 | Rate selected files / clear rating (grid, list, detail viewer, and comparison; numpad works too) |
+| <kbd>1</kbd>–<kbd>5</kbd> / <kbd>0</kbd>                 | Set or clear rating (all selected files in grid/list; current file in detail viewer; active image in comparison; numpad works too) |
 
 ## Detail viewer
 

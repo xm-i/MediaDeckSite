@@ -18,7 +18,7 @@ description: Lista de todos os atalhos de teclado disponíveis no MediaDeck.
 | <kbd>Ctrl</kbd>+<kbd>B</kbd>                              | Mostrar ou ocultar o painel esquerdo                                                                               |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>             | Mostrar ou ocultar o painel de detalhes                                                                            |
 | <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | Voltar / avançar no histórico de pesquisa                                                                          |
-| <kbd>1</kbd> a <kbd>5</kbd> / <kbd>0</kbd>                | Classificar / remover classificação dos arquivos selecionados (grade, lista, detalhes e comparação; teclado numérico também funciona) |
+| <kbd>1</kbd> a <kbd>5</kbd> / <kbd>0</kbd>                | Classificar / remover classificação (arquivos selecionados na grade/lista; arquivo atual em detalhes; imagem ativa na comparação; teclado numérico também funciona) |
 
 ## Visualizador de detalhes
 

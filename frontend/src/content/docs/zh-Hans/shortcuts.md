@@ -18,7 +18,7 @@ description: MediaDeck 中可用的键盘快捷键列表。
 | <kbd>Ctrl</kbd>+<kbd>B</kbd>                              | 切换左窗格显示                                                                 |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>             | 切换详细信息窗格显示                                                           |
 | <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | 在搜索历史记录中后退 / 前进                                                    |
-| <kbd>1</kbd>～<kbd>5</kbd> / <kbd>0</kbd>                 | 为所选文件评分 / 清除评分（网格、列表、详细信息查看器、并排比较；支持小键盘）  |
+| <kbd>1</kbd>～<kbd>5</kbd> / <kbd>0</kbd>                 | 评分 / 清除评分（网格和列表应用于所选文件，详细信息查看器应用于当前文件，并排比较应用于当前图像；支持小键盘）  |
 
 ## 详细信息查看器
 
