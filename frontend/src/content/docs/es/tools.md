@@ -1,6 +1,6 @@
 ---
 title: Herramientas
-description: Detector de archivos duplicados, confirmación de cambios de archivos, selección y regeneración masiva de miniaturas, y Estadísticas.
+description: Detector de archivos duplicados, confirmación de cambios de archivos, selección y regeneración masiva de miniaturas, Estadísticas y Mantenimiento (copias de seguridad y restauración).
 ---
 
 # Herramientas
@@ -10,8 +10,8 @@ description: Detector de archivos duplicados, confirmación de cambios de archiv
 En **Menu** &gt; **Buscar archivos duplicados** puede encontrar archivos con el mismo contenido aunque tengan nombres distintos.
 
 1. Elija el **Método de comparación**. **1 MB inicial (rápido)** es más veloz, pero en casos raros puede tratar dos archivos distintos como iguales. **Archivo completo (preciso)** es exacto.
-2. Haga clic en **Iniciar detección** para ver los grupos de duplicados y el espacio liberable.
-3. Puede mover los archivos sobrantes a la papelera de reciclaje desde allí mismo.
+2. Haga clic en **Iniciar detección** para ver los grupos de duplicados y el espacio liberable. Al seleccionar un grupo, los archivos idénticos aparecen en paralelo como tarjetas con miniatura y detalles (carpeta, resolución, fecha de modificación, clasificación, número de etiquetas y número de usos). Las filas coloreadas indican la fecha de modificación más antigua, la clasificación más alta, el mayor número de etiquetas y el mayor número de usos del grupo como guía para elegir qué archivo conservar.
+3. En cada tarjeta puede abrir el archivo, mostrarlo en el Explorador o moverlo a la papelera de reciclaje.
 
 Los hashes usados para comparar se calculan en segundo plano. Los archivos cuyo hash aún no se ha calculado no se incluyen en la búsqueda.
 
@@ -55,6 +55,8 @@ Seleccione varios archivos y elija **Regenerar miniatura...** para abrir **Regen
 - **Volver a crear de la misma forma que las miniaturas actuales**: regenera cada miniatura usando el mismo fotograma, página o imagen actual (útil tras cambiar el tamaño de las miniaturas).
 - **Reintentar también los archivos con errores de lectura**: vuelve a intentar crear las miniaturas de los archivos que antes fallaron.
 
+El proceso continúa en segundo plano aunque cierre la ventana. Puede comprobar el progreso o volver a abrir la ventana desde **Tareas en segundo plano** en la barra de estado.
+
 ::: figure docs-bulk-thumbnail-picker
 alt: 'Ventana de Regeneración masiva de miniaturas: archivos a la izquierda y configuración por tipo multimedia a la derecha'
 :::
@@ -74,7 +76,15 @@ Al hacer clic en un elemento, la búsqueda de la pestaña actual de la ventana p
 alt: 'Ventana de Estadísticas: estado de organización, por tipo multimedia, por año de captura y uso de etiquetas'
 :::
 
+## Mantenimiento
+
+En **Menu** &gt; **Mantenimiento** puede crear, restaurar y eliminar copias de seguridad de la base de datos que contiene sus etiquetas, clasificaciones, álbumes y más (no se incluyen la configuración, las miniaturas ni los archivos multimedia originales).
+
+- **Crear copia ahora**: crea una copia de seguridad del estado actual de la base de datos mientras MediaDeck sigue abierto.
+- **Copias automáticas**: se crean automáticamente antes de que una actualización cambie la estructura de la base de datos y antes de restaurar una copia. No se borran automáticamente; use **Eliminar** para mover a la papelera de reciclaje las que ya no necesite.
+- **Restaurar**: haga clic en **Restaurar** en una copia y confirme para reiniciar MediaDeck y volver a ese estado. La base de datos actual también se guarda automáticamente antes de restaurar para que pueda volver atrás más tarde (las copias creadas por una versión más nueva de MediaDeck no se pueden restaurar en una versión anterior).
+
 ## Tareas en segundo plano y registros
 
-- En **Tareas en segundo plano** de la barra de estado puede seguir el progreso del registro de archivos, la actualización de metadatos, el cálculo de hashes y más.
-- Si se registran errores, la barra de estado muestra cuántos hay. Haga clic para abrir la **Consola de registro** (también disponible en **Menu** &gt; **Ayuda**).
+- En **Tareas en segundo plano** de la barra de estado puede seguir el progreso del registro de archivos, la actualización de metadatos, el cálculo de hashes, la regeneración masiva de miniaturas y más.
+- Si se registran errores, la barra de estado muestra cuántos hay. Haga clic para abrir la **Consola de registro** (también disponible en **Menu** &gt; **Ayuda**). En la consola de registro puede seleccionar filas y pulsar <kbd>Ctrl</kbd>+<kbd>C</kbd> para copiarlas.

@@ -33,6 +33,8 @@ items:
 
 Les modifications sont enregistrées immédiatement. Sélectionnez plusieurs fichiers pour modifier ensemble leur classement et leurs étiquettes (la description n’est modifiable que si un seul fichier est sélectionné). Les informations qui diffèrent entre les fichiers s’affichent sous forme de total, de plage ou de nombre de fichiers par valeur.
 
+Dans les vues Grille, Liste, Visionneuse (y compris en plein écran et en diaporama) et en comparaison côte à côte, vous pouvez aussi classer rapidement les fichiers avec les touches numériques (<kbd>1</kbd>–<kbd>5</kbd> pour classer, <kbd>0</kbd> pour retirer le classement ; pavé numérique pris en charge). Dans les vues Grille et Liste, le classement s’applique à tous les fichiers sélectionnés ; dans la visionneuse, uniquement au fichier affiché, et en comparaison côte à côte, uniquement à l’image active. Activez **Passer au fichier suivant après le classement** dans les Paramètres sous **Interface** &gt; **Classement** pour avancer automatiquement après avoir pressé une touche numérique dans la visionneuse ou en plein écran (ne progresse pas pendant un diaporama).
+
 ## Date de prise de vue et appareil photo
 
 - La date de prise de vue provient des données EXIF pour les images et de la date de création interne pour les vidéos.

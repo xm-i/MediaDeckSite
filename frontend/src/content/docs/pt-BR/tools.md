@@ -1,6 +1,6 @@
 ---
 title: Ferramentas
-description: Detector de arquivos duplicados, confirmação de sincronização de arquivos, seleção e regeneração de miniaturas em massa e Estatísticas.
+description: Detector de arquivos duplicados, confirmação de sincronização de arquivos, seleção e regeneração de miniaturas em massa, Estatísticas e Manutenção (backup e restauração).
 ---
 
 # Ferramentas
@@ -10,8 +10,8 @@ description: Detector de arquivos duplicados, confirmação de sincronização d
 Em **Menu** &gt; **Detector de arquivos duplicados**, você encontra arquivos com conteúdo idêntico, mesmo quando têm nomes diferentes.
 
 1. Escolha o **Método de comparação**. **1 MB inicial (rápido)** é mais veloz, mas raramente pode considerar arquivos diferentes como iguais. **Arquivo inteiro (preciso)** é exato.
-2. Clique em **Iniciar detecção** para ver os grupos de duplicatas e o espaço recuperável.
-3. Os arquivos que você não quiser manter podem ser movidos para a Lixeira ali mesmo.
+2. Clique em **Iniciar detecção** para ver os grupos de duplicatas e o espaço recuperável. Ao selecionar um grupo, os arquivos idênticos aparecem lado a lado em cartões com miniatura e informações (pasta, resolução, data de modificação, classificação, número de marcas e número de usos). As linhas coloridas indicam a data de modificação mais antiga, a classificação mais alta, o maior número de marcas e o maior número de usos do grupo, ajudando a escolher qual arquivo manter.
+3. Em cada cartão, você pode usar **Abrir arquivo**, **Mostrar no Explorador de Arquivos** ou **Mover para a Lixeira**.
 
 Os hashes usados na comparação são calculados em segundo plano. Arquivos cujo hash ainda não foi calculado não entram na verificação.
 
@@ -55,6 +55,8 @@ Selecione vários arquivos e escolha **Regenerar miniatura...** para abrir **Reg
 - **Recriar da mesma forma que as miniaturas atuais**: usa o mesmo quadro, página ou imagem atual (útil depois de alterar o tamanho das miniaturas).
 - **Tentar novamente os arquivos com erro de leitura**: inclui arquivos que não puderam ser lidos anteriormente.
 
+Mesmo se você fechar a janela, o processo continua em segundo plano. Use **Tarefas em segundo plano** na barra de status para acompanhar o progresso ou reabrir a janela.
+
 ::: figure docs-bulk-thumbnail-picker
 alt: 'Janela Regeneração de miniaturas em massa: arquivos a processar à esquerda e configurações por tipo de mídia à direita'
 :::
@@ -74,7 +76,15 @@ Ao clicar em um item, a pesquisa da guia atual na janela principal é substituí
 alt: 'Janela Estatísticas: organização, quantidade por tipo, por ano da foto e uso de marcas'
 :::
 
+## Manutenção
+
+Em **Menu** &gt; **Manutenção**, você pode criar, restaurar e excluir backups do banco de dados que guarda marcas, classificações, álbuns e outros dados (configurações, miniaturas e os arquivos de mídia originais não são incluídos).
+
+- **Fazer backup agora**: cria um backup do banco de dados no estado atual com o MediaDeck em execução.
+- **Backups automáticos**: também são criados automaticamente antes de uma atualização alterar a estrutura do banco de dados e antes de restaurar um backup. Eles não são removidos automaticamente; use **Excluir** para enviar backups antigos para a Lixeira.
+- **Restaurar**: ao clicar em **Restaurar** e confirmar, o MediaDeck reinicia e volta para aquele estado. O banco de dados atual também é salvo automaticamente antes da restauração, permitindo voltar atrás depois (backups criados por uma versão mais recente do MediaDeck não podem ser restaurados em uma versão mais antiga).
+
 ## Tarefas em segundo plano e logs
 
-- Em **Tarefas em segundo plano**, na barra de status, você acompanha o progresso da adição de arquivos, atualização de metadados, cálculo de hashes e outras operações.
-- Quando houver erros registrados, a contagem aparece na barra de status. Clique nela para abrir o **Console de log** (também disponível em **Menu** &gt; **Ajuda**).
+- Em **Tarefas em segundo plano**, na barra de status, você acompanha o progresso da adição de arquivos, atualização de metadados, cálculo de hashes, regeneração de miniaturas em massa e outras operações.
+- Quando houver erros registrados, a contagem aparece na barra de status. Clique nela para abrir o **Console de log** (também disponível em **Menu** &gt; **Ajuda**). No console de log, selecione linhas e pressione <kbd>Ctrl</kbd>+<kbd>C</kbd> para copiá-las.

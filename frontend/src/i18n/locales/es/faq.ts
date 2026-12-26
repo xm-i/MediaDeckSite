@@ -60,7 +60,8 @@ const faq: FaqMessages = {
           id: 'backup',
           q: '¿Cómo hago una copia de seguridad de la biblioteca?',
           a: [
-            'Cierre MediaDeck y copie toda la carpeta donde se guarda la biblioteca. Cuando una actualización cambia el formato de la base de datos, se crea una copia de seguridad automática antes de actualizar.',
+            'Si solo necesita hacer una copia de seguridad o restaurar la base de datos (etiquetas, clasificaciones, álbumes, etc.), utilice «Menu» → «Mantenimiento» con MediaDeck abierto.',
+            'Para hacer una copia completa que incluya la configuración y las miniaturas, cierre MediaDeck y copie toda la carpeta donde se guarda la biblioteca. La aplicación también crea una copia automática de la base de datos antes de cambiar su estructura al actualizar y antes de restaurar.',
           ],
         },
         {

@@ -40,13 +40,13 @@ items:
 
 | Tipo                     | Formatos                                                                                                          |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| **Imágenes**             | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm y más                                |
+| **Imágenes**             | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), ICO, PCX, Netpbm y más |
 | **Vídeos**               | MP4, MKV, AVI, MOV, WebM, WMV y otros formatos compatibles con FFmpeg                                             |
 | **PDF**                  | Vista previa de páginas y miniaturas                                                                              |
 | **Archivos comprimidos** | ZIP, 7z, RAR (usa una imagen interior como miniatura y permite pasar las páginas en el visor de detalles)         |
 
 ::: note
-7z y RAR solo se incluyen de forma predeterminada en instalaciones nuevas. Si usa una versión anterior o desea leer formatos de imagen distintos de los predeterminados (JPEG, PNG, GIF, BMP, TIFF, HEIF/HEIC; por ejemplo, WebP, PSD o RAW), agregue sus extensiones en Configuración &gt; **Escaneo** &gt; **Extensiones incluidas**.
+WebP, PSD, RAW de cámara (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), 7z y RAR solo se incluyen de forma predeterminada en instalaciones nuevas. Si ha actualizado desde una versión anterior o desea leer otros formatos (por ejemplo, ICO, PCX o Netpbm), agregue sus extensiones en Configuración &gt; **Escaneo** &gt; **Extensiones incluidas**.
 :::
 
 ## Dónde se guarda la biblioteca

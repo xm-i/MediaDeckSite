@@ -14,8 +14,11 @@ description: MediaDeck 中所有可用的鍵盤快速鍵一覽。
 | <kbd>Delete</kbd>                                         | 從媒體櫃移除（檔案本身會保留）             |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd>                              | 移至搜尋欄                                 |
 | <kbd>Ctrl</kbd>+<kbd>T</kbd>                              | 新增索引標籤                               |
-| <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | 關閉索引標籤                               |
-| <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | 在搜尋記錄中返回／前進                     |
+| <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | 關閉索引標籤                                                                   |
+| <kbd>Ctrl</kbd>+<kbd>B</kbd>                              | 切換左窗格顯示                                                                 |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>             | 切換詳細資料窗格顯示                                                           |
+| <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | 在搜尋記錄中返回／前進                                                         |
+| <kbd>1</kbd>～<kbd>5</kbd> / <kbd>0</kbd>                 | 評等／清除評等（網格與清單套用至選取的檔案，詳細資料檢視器套用至目前檔案，並排比較套用至目前圖片；支援數字鍵盤） |
 
 ## 詳細資料檢視器
 
@@ -24,7 +27,7 @@ description: MediaDeck 中所有可用的鍵盤快速鍵一覽。
 | <kbd>←</kbd> / <kbd>→</kbd>             | 切換至上一個／下一個檔案                     |
 | <kbd>F11</kbd>                          | 僅預覽畫面的全螢幕模式（按 F11 或 Esc 返回） |
 | <kbd>F5</kbd>                           | 從目前的檔案開始投影片放映                   |
-| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | 翻閱封存檔頁面（也可使用滑鼠滾輪）           |
+| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | 翻閱 PDF 與封存檔頁面（也可使用滑鼠滾輪）    |
 
 ## 影片（詳細資料檢視器）
 
@@ -45,3 +48,11 @@ description: MediaDeck 中所有可用的鍵盤快速鍵一覽。
 | ---------------- | ---------------- |
 | <kbd>Space</kbd> | 暫停／繼續       |
 | <kbd>Esc</kbd>   | 結束投影片放映   |
+
+## 並排比較
+
+| 按鍵                                      | 動作                                       |
+| ----------------------------------------- | ------------------------------------------ |
+| <kbd>←</kbd> / <kbd>→</kbd>               | 切換要評等或加上標籤的圖片                 |
+| <kbd>1</kbd>～<kbd>5</kbd> / <kbd>0</kbd> | 為目標圖片評等／清除評等（支援數字鍵盤）   |
+| <kbd>Esc</kbd>                            | 關閉比較                                   |

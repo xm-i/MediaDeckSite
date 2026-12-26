@@ -40,13 +40,13 @@ items:
 
 | Type         | Formats                                                                                                                 |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| **Images**   | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm, etc.                                      |
+| **Images**   | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), ICO, PCX, Netpbm, etc. |
 | **Vidéos**   | MP4, MKV, AVI, MOV, WebM, WMV et les autres formats lisibles par FFmpeg                                                 |
 | **PDF**      | Aperçu des pages et miniatures                                                                                          |
 | **Archives** | ZIP, 7z, RAR (une image interne sert de miniature et vous pouvez tourner les pages dans la visionneuse)                 |
 
 ::: note
-7z et RAR ne sont inclus par défaut que pour les nouvelles installations. Si vous utilisiez une version antérieure ou souhaitez analyser des formats d’image non inclus par défaut (en dehors de JPEG, PNG, GIF, BMP, TIFF et HEIF/HEIC, par exemple WebP, PSD ou RAW), ajoutez leurs extensions dans les Paramètres sous **Analyse** &gt; **Extensions cibles**.
+WebP, PSD, les fichiers RAW d’appareil photo (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), 7z et RAR ne sont inclus par défaut que pour les nouvelles installations. Si vous avez mis à jour depuis une version antérieure ou souhaitez analyser d’autres formats (comme ICO, PCX ou Netpbm), ajoutez leurs extensions dans les Paramètres sous **Analyse** &gt; **Extensions cibles**.
 :::
 
 ## Emplacement de la bibliothèque

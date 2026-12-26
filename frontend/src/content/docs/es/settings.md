@@ -23,6 +23,9 @@ alt: 'Página Entorno de la ventana de Configuración: tema, color de énfasis y
 
 - **Mostrar el botón Cerrar en las pestañas**: desactívelo para evitar cerrar pestañas por accidente
 - **Mostrar la ordenación / la agrupación / los filtros en la barra de herramientas**: los elementos desactivados se muestran en el panel izquierdo
+- **Continuar donde lo dejó** (**Reproducción de vídeo**): recuerda dónde dejó un vídeo de 5 minutos o más y continúa desde ahí la próxima vez (los vídeos vistos casi hasta el final o de menos de 5 minutos se reproducen desde el principio). Al desactivarlo, no se guarda la posición
+- **Vista previa de vídeos al pasar el ratón** (**Reproducción de vídeo**): al mantener el puntero sobre un vídeo en la cuadrícula, se reproduce una vista previa sin sonido desde la posición de la miniatura; al moverlo a izquierda o derecha cambia la posición y al apartarlo se detiene
+- **Pasar al archivo siguiente después de clasificar** (**Clasificación**): en el visor de detalles y a pantalla completa, pasa automáticamente al archivo siguiente después de asignar una clasificación con las teclas numéricas (no avanza durante la presentación)
 
 ## Idioma / Language
 

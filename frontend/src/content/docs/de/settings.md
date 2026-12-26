@@ -23,6 +23,9 @@ alt: 'Seite „Umgebung“ im Einstellungsfenster mit Design, Akzentfarbe und Hi
 
 - **Schließen-Schaltfläche auf Registerkarten anzeigen**: Deaktivieren Sie die Option, um versehentliches Schließen zu verhindern
 - **Sortierung** / **Gruppierung** / **Filter** **in der Symbolleiste anzeigen**: Deaktivierte Elemente erscheinen im linken Bereich
+- **An der letzten Position fortsetzen** (**Videowiedergabe**): Merkt sich bei Videos ab 5 Minuten die letzte Position und setzt die Wiedergabe beim nächsten Öffnen dort fort (kürzere Videos oder fast bis zum Ende gesehene Videos starten von vorn). Deaktivieren, um keine Positionen zu speichern
+- **Videovorschau beim Zeigen mit der Maus** (**Videowiedergabe**): Verweilen Sie in der Rasteransicht kurz auf einem Video, startet eine stumme Vorschau ab der Miniaturansichtsposition. Seitliches Bewegen ändert die Position, Verlassen stoppt die Vorschau
+- **Nach dem Bewerten zur nächsten Datei wechseln** (**Bewertung**): Wechselt im Detailviewer und im Vollbildmodus nach einer Bewertung per Zifferntaste automatisch zur nächsten Datei (nicht während einer Diashow)
 
 ## Sprache / Language
 

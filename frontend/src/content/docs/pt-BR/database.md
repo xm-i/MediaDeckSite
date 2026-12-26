@@ -20,9 +20,11 @@ A mesma pasta também contém estes arquivos.
 | Arquivo | Conteúdo |
 | --- | --- |
 | `pix.db-wal` / `pix.db-shm` | Arquivos temporários com as alterações em gravação (modo WAL). Sempre trate-os como um conjunto com `pix.db` |
-| `pix.db.bak-v<versão>-<data>` | Backup que o MediaDeck cria automaticamente antes que uma atualização mude a estrutura do banco de dados |
+| `pix.db.bak-v<versão>-<data>` | Backup do banco de dados. Além do backup automático criado antes de uma atualização mudar a estrutura, há backups com sufixo `-manual` (criados na tela Manutenção) e `-restore` (criados automaticamente antes de uma restauração) |
 
 ## Antes de editar
+
+Se você precisa apenas criar ou restaurar backups, faça isso pelo aplicativo em **Menu** &gt; **Manutenção** ([Ferramentas](/docs/tools)). Para editar diretamente em uma ferramenta externa, siga os passos abaixo.
 
 1. Feche o MediaDeck e confira no Gerenciador de Tarefas que nenhum `MediaDeck.exe` continua em execução. Editar com o MediaDeck aberto pode entrar em conflito com as gravações dele, fazendo perder alterações ou danificando o banco de dados.
 2. Faça backup de `pix.db` copiando-o para outro lugar, junto com `pix.db-wal` e `pix.db-shm`, se existirem.

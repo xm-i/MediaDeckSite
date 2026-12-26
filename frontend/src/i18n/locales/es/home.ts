@@ -143,7 +143,8 @@ const home: HomeMessages = {
   media: [
     {
       kind: 'Imágenes',
-      formats: 'JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm y más',
+      formats:
+        'JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), ICO, PCX, Netpbm y más',
       note: 'Lee automáticamente la fecha de captura, la cámara, la ubicación y más',
     },
     {
@@ -159,7 +160,7 @@ const home: HomeMessages = {
     },
   ],
   mediaNote:
-    '7z y RAR se incluyen de forma predeterminada en instalaciones nuevas. Si usa una versión anterior o desea leer formatos de imagen no incluidos de forma predeterminada (como WebP, PSD o RAW), agregue sus extensiones en «Extensiones incluidas» dentro de Configuración.',
+    'WebP, PSD, RAW de cámara (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), 7z y RAR se incluyen de forma predeterminada en instalaciones nuevas. Si ha actualizado desde una versión anterior o desea leer otros formatos, agregue sus extensiones en «Extensiones incluidas» dentro de Configuración.',
   specsTitle: 'Requisitos del sistema',
   specsLead: 'La instalación y el uso se detallan en la documentación.',
   specs: [

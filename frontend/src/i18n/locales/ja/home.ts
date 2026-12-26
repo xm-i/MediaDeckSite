@@ -141,7 +141,8 @@ const home: HomeMessages = {
   media: [
     {
       kind: '画像',
-      formats: 'JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm など',
+      formats:
+        'JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), ICO, PCX, Netpbm など',
       note: '撮影日時・カメラ・位置情報などを自動で読み取ります',
     },
     {
@@ -157,7 +158,7 @@ const home: HomeMessages = {
     },
   ],
   mediaNote:
-    '7z と RAR は新しくインストールした場合に最初から対象になります。以前のバージョンから使っている場合や、既定の対象に含まれない画像形式（WebP・PSD・RAW など）を読み込みたい場合は、設定の「対象拡張子」に追加してください。',
+    'WebP・PSD・カメラの RAW（ARW・CR2・CR3・DNG・NEF・ORF・PEF・RAF・RW2）・7z・RAR は新しくインストールした場合に最初から対象になります。以前のバージョンから更新した場合や、そのほかの形式を読み込みたい場合は、設定の「対象拡張子」に追加してください。',
   specsTitle: '動作環境',
   specsLead: 'インストール方法と使い方はドキュメントにまとめています。',
   specs: [

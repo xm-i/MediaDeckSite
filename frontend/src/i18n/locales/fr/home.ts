@@ -142,7 +142,8 @@ const home: HomeMessages = {
   media: [
     {
       kind: 'Images',
-      formats: 'JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm, etc.',
+      formats:
+        'JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), ICO, PCX, Netpbm, etc.',
       note: 'Date de prise de vue, appareil photo, localisation, etc. sont lus automatiquement',
     },
     {
@@ -158,7 +159,7 @@ const home: HomeMessages = {
     },
   ],
   mediaNote:
-    '7z et RAR sont inclus par défaut lors d’une nouvelle installation. Si vous utilisiez une version antérieure ou souhaitez analyser des formats d’image absents par défaut (WebP, PSD, RAW, etc.), ajoutez leurs extensions sous « Extensions cibles » dans les Paramètres.',
+    'WebP, PSD, les fichiers RAW d’appareil photo (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), 7z et RAR sont inclus par défaut lors d’une nouvelle installation. Si vous avez mis à jour depuis une version antérieure ou souhaitez analyser d’autres formats, ajoutez leurs extensions sous « Extensions cibles » dans les Paramètres.',
   specsTitle: 'Configuration requise',
   specsLead: 'L’installation et l’utilisation sont détaillées dans la documentation.',
   specs: [

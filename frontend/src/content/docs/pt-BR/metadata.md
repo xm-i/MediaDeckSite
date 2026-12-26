@@ -33,6 +33,8 @@ items:
 
 As alterações são salvas imediatamente. Ao selecionar vários arquivos, você pode editar a classificação e as marcas de todos de uma vez (a descrição só pode ser editada com um único arquivo selecionado). Informações diferentes entre os arquivos aparecem como total, intervalo ou número de arquivos por valor.
 
+Na grade, na lista, no visualizador de detalhes (incluindo tela cheia e apresentação de slides) e na comparação lado a lado, você também pode classificar rapidamente com as teclas numéricas (<kbd>1</kbd> a <kbd>5</kbd> para classificar, <kbd>0</kbd> para remover a classificação; o teclado numérico também funciona). Na grade e na lista, a classificação é aplicada a todos os arquivos selecionados; no visualizador de detalhes, apenas ao arquivo exibido, e na comparação lado a lado, apenas à imagem ativa. Se ativar **Ir para o próximo arquivo após classificar** em **Configurações / Settings** &gt; **Interface** &gt; **Classificação**, o visualizador de detalhes e a tela cheia avançam automaticamente após pressionar uma tecla numérica (não avança durante a apresentação de slides).
+
 ## Data da foto e câmera
 
 - A data da foto é lida do EXIF em imagens e da data de criação gravada no arquivo em vídeos.

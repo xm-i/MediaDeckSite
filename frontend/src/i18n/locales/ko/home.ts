@@ -141,7 +141,8 @@ const home: HomeMessages = {
   media: [
     {
       kind: '이미지',
-      formats: 'JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm 등',
+      formats:
+        'JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), ICO, PCX, Netpbm 등',
       note: '찍은 날짜, 카메라, 위치 정보 등을 자동으로 읽어 옵니다',
     },
     {
@@ -157,7 +158,7 @@ const home: HomeMessages = {
     },
   ],
   mediaNote:
-    "7z와 RAR은 새로 설치한 경우에만 처음부터 대상에 포함됩니다. 이전 버전부터 사용 중이거나 기본 대상에 없는 이미지 형식(WebP, PSD, RAW 등)을 불러오려면 설정의 '대상 확장자'에 추가하세요.",
+    "WebP, PSD, 카메라 RAW(ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), 7z, RAR은 새로 설치한 경우에만 처음부터 대상에 포함됩니다. 이전 버전에서 업데이트했거나 다른 형식을 불러오려면 설정의 '대상 확장자'에 추가하세요.",
   specsTitle: '시스템 요구 사항',
   specsLead: '설치 방법과 사용법은 문서에서 확인할 수 있습니다.',
   specs: [

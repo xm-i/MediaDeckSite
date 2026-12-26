@@ -14,8 +14,11 @@ description: 'MediaDeck에서 사용할 수 있는 바로 가기 키 목록.'
 | <kbd>Delete</kbd>                                         | 라이브러리에서 제거(파일 자체는 유지됨)         |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd>                              | 검색 상자로 이동                                |
 | <kbd>Ctrl</kbd>+<kbd>T</kbd>                              | 새 탭                                           |
-| <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | 탭 닫기                                         |
-| <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | 검색 기록 뒤로 / 앞으로 이동                    |
+| <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | 탭 닫기                                                                         |
+| <kbd>Ctrl</kbd>+<kbd>B</kbd>                              | 왼쪽 창 표시 전환                                                               |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>             | 세부 정보 창 표시 전환                                                          |
+| <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | 검색 기록 뒤로 / 앞으로 이동                                                    |
+| <kbd>1</kbd>~<kbd>5</kbd> / <kbd>0</kbd>                  | 등급 지정 / 해제(그리드·목록은 선택한 파일 전체, 상세 보기 뷰어는 현재 파일 1개, 나란히 비교는 대상 이미지 1장. 숫자 패드 가능) |
 
 ## 상세 보기 뷰어
 
@@ -24,7 +27,7 @@ description: 'MediaDeck에서 사용할 수 있는 바로 가기 키 목록.'
 | <kbd>←</kbd> / <kbd>→</kbd>             | 이전 / 다음 파일                                    |
 | <kbd>F11</kbd>                          | 미리 보기만 전체 화면(F11 또는 Esc로 돌아가기)      |
 | <kbd>F5</kbd>                           | 현재 파일부터 슬라이드 쇼                           |
-| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | 압축 파일 페이지 넘기기(마우스 휠도 사용 가능)      |
+| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | PDF와 압축 파일 페이지 넘기기(마우스 휠도 사용 가능) |
 
 ## 동영상(상세 보기 뷰어)
 
@@ -45,3 +48,11 @@ description: 'MediaDeck에서 사용할 수 있는 바로 가기 키 목록.'
 | ---------------- | -------------------- |
 | <kbd>Space</kbd> | 일시 중지 / 다시 시작|
 | <kbd>Esc</kbd>   | 슬라이드 쇼 끝내기   |
+
+## 나란히 비교
+
+| 키                                       | 동작                                        |
+| ---------------------------------------- | ------------------------------------------- |
+| <kbd>←</kbd> / <kbd>→</kbd>              | 등급이나 태그를 지정할 이미지 전환          |
+| <kbd>1</kbd>~<kbd>5</kbd> / <kbd>0</kbd> | 대상 이미지 등급 지정 / 해제(숫자 패드 가능) |
+| <kbd>Esc</kbd>                           | 비교 닫기                                   |

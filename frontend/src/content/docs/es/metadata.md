@@ -33,6 +33,8 @@ items:
 
 Los cambios se guardan al instante. Al seleccionar varios archivos puede editar su clasificación y sus etiquetas a la vez (la descripción solo se puede editar con un único archivo seleccionado). Los datos que difieren se muestran como total, intervalo o número de archivos por valor.
 
+En las vistas de cuadrícula, lista, detalles (incluidas pantalla completa y presentación) y comparación en paralelo también puede asignar clasificaciones rápidamente con las teclas numéricas (<kbd>1</kbd>–<kbd>5</kbd> para clasificar, <kbd>0</kbd> para quitar la clasificación; también con el teclado numérico). En las vistas de cuadrícula y lista se aplica a todos los archivos seleccionados; en el visor de detalles solo al archivo mostrado actualmente y en la comparación en paralelo solo a la imagen activa. Active **Pasar al archivo siguiente después de clasificar** en Configuración &gt; **Interfaz** &gt; **Clasificación** para avanzar automáticamente tras pulsar una tecla numérica en el visor de detalles o a pantalla completa (no avanza durante una presentación).
+
 ## Fecha de captura y cámara
 
 - La fecha de captura se lee de EXIF en imágenes y de la fecha de creación guardada en el archivo en vídeos.

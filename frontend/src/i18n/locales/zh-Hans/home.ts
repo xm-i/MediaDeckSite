@@ -139,7 +139,8 @@ const home: HomeMessages = {
   media: [
     {
       kind: '图像',
-      formats: 'JPEG、PNG、GIF、BMP、TIFF、WebP、HEIF/HEIC、PSD、RAW (RAF)、ICO、PCX、Netpbm 等',
+      formats:
+        'JPEG、PNG、GIF、BMP、TIFF、WebP、HEIF/HEIC、PSD、RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2)、ICO、PCX、Netpbm 等',
       note: '自动读取拍摄时间、相机型号、位置信息等',
     },
     {
@@ -155,7 +156,7 @@ const home: HomeMessages = {
     },
   ],
   mediaNote:
-    '7z 和 RAR 仅在全新安装时默认加入扫描范围。如果您从旧版本升级，或希望读取未默认包含的图像格式（如 WebP、PSD、RAW），请在设置的“目标扩展名”中添加。',
+    'WebP、PSD、相机 RAW（ARW、CR2、CR3、DNG、NEF、ORF、PEF、RAF、RW2）、7z 和 RAR 仅在全新安装时默认加入扫描范围。如果您从旧版本更新，或希望读取其他格式，请在设置的“目标扩展名”中添加。',
   specsTitle: '系统要求',
   specsLead: '安装方法和使用说明已整理在文档中。',
   specs: [

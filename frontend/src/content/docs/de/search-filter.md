@@ -51,7 +51,7 @@ Beispiele: `prop.Width >= 3840`, `prop.Rate > 3`, `prop.TagCount = 0` (ohne Tags
 
 | Eigenschaft                | Beschreibung                                              |
 | -------------------------- | --------------------------------------------------------- |
-| `Rate`                     | Bewertung                                                 |
+| `Rate`                     | Bewertung (mit 0 finden Sie auch unbewertete Dateien)    |
 | `Width`                    | Breite                                                    |
 | `Height`                   | Höhe                                                      |
 | `UsageCount`               | Verwendungsanzahl                                         |

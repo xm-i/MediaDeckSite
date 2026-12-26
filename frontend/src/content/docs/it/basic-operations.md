@@ -28,14 +28,16 @@ items:
 | **Riquadro dei dettagli**   | Informazioni, classificazione, descrizione e tag dei file selezionati                                                                        |
 | **Barra di stato**          | Conteggio e tempo di ricerca, cambio vista, dimensioni delle miniature, **Visualizza** (informazioni sovrapposte), attività in background    |
 
-Trascinare i bordi tra i riquadri per ridimensionarli. Ordinamento, Raggruppamento e Filtro possono essere spostati nel riquadro sinistro in Impostazioni sotto **Interfaccia** &gt; **Barra degli strumenti**.
+Trascinare i bordi tra i riquadri per ridimensionarli. Il riquadro sinistro e il riquadro dei dettagli possono essere nascosti o mostrati tramite i pulsanti in alto nei riquadri oppure con <kbd>Ctrl</kbd>+<kbd>B</kbd> (riquadro sinistro) e <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>B</kbd> (riquadro dei dettagli). Quando sono nascosti, è possibile riaprirli dai pulsanti ai bordi della finestra. Ordinamento, Raggruppamento e Filtro possono essere spostati nel riquadro sinistro in Impostazioni sotto **Interfaccia** &gt; **Barra degli strumenti**.
 
-**Menu** contiene Gestione tag, Gestione cartelle, Rilevamento file duplicati, Statistiche, Visualizzatore web, Impostazioni / Settings, Guida (Informazioni su MediaDeck, Informazioni sulla licenza, Invia feedback, Console log) ed Esci.
+**Menu** contiene Gestione tag, Gestione cartelle, Rilevamento file duplicati, Statistiche, Visualizzatore web, Manutenzione, Impostazioni / Settings, Guida (Informazioni su MediaDeck, Informazioni sulla licenza, Invia feedback, Console log) ed Esci.
 
 ## Schede e finestre
 
 - Premere <kbd>Ctrl</kbd>+<kbd>T</kbd> per aprire una nuova scheda e <kbd>Ctrl</kbd>+<kbd>W</kbd> per chiuderla. La nuova scheda eredita lo stato dell'ultima scheda usata.
-- Ogni scheda salva autonomamente ricerca, ordinamento, filtri, raggruppamento, vista, larghezza dei riquadri ed espansione degli alberi, ripristinandoli al riavvio successivo.
+- Ogni scheda salva autonomamente ricerca, ordinamento, filtri, raggruppamento, vista, larghezza dei riquadri ed espansione degli alberi, ripristinandoli al riavvio successivo. Anche posizione e dimensioni della finestra vengono memorizzate e ripristinate all'avvio successivo.
+- È possibile trascinare le schede per riordinarle, spostarle nella barra delle schede di un'altra finestra oppure portarle fuori dalla finestra per aprirle in una nuova finestra.
+- Per rinominare una scheda, oltre a fare clic con il pulsante destro e scegliere **Rinomina scheda**, è possibile fare doppio clic sulla scheda oppure selezionarla e premere <kbd>F2</kbd>.
 - Fare clic con il pulsante destro del mouse su una scheda per scegliere **Rinomina scheda**, **Sposta la scheda in una nuova finestra**, **Sposta la scheda in un'altra finestra** o **Chiudi scheda**.
 - Chiudendo una finestra che contiene ancora schede, è possibile spostarle in un'altra finestra oppure chiuderle.
 - Per evitare chiusure accidentali, disattivare il pulsante Chiudi in Impostazioni sotto **Interfaccia** &gt; **Schede** (è sempre possibile chiudere le schede dal menu contestuale).
@@ -50,6 +52,8 @@ Si cambiano tramite i pulsanti nella barra di stato.
 | **Elenco**   | Tabella con nome file, risoluzione, dimensioni, data creazione e classificazione                                      |
 | **Dettagli** | Anteprima grande con la striscia di miniature in basso. Vedere [Visualizzatore dettagli](/docs/viewer)                |
 | **Mappa**    | Mostra sulla mappa i file dotati di coordinate. Vedere [Mappa](/docs/map)                                             |
+
+Nella vista Griglia, posizionando il mouse su un video e attendendo un istante parte un'anteprima senza audio dalla posizione della miniatura. Spostando il cursore a sinistra o a destra cambia la posizione di riproduzione e allontanandolo l'anteprima si ferma (disattivabile in Impostazioni sotto **Interfaccia** &gt; **Riproduzione video**).
 
 Con molti risultati, il caricamento avviene in batch. Selezionare **Carica altri** in fondo all'elenco per mostrare gli elementi successivi (le quantità sono configurabili in Impostazioni sotto **Ricerca**).
 
@@ -74,7 +78,7 @@ Fare clic con il pulsante destro del mouse su uno o più file selezionati per ac
 | **Sposta nel Cestino**                         | Sposta il file nel Cestino di Windows. Il file può essere ripristinato, ma tag e altre informazioni salvate in MediaDeck vanno perduti    |
 | **Rimuovi dalla raccolta** (<kbd>Canc</kbd>)   | Rimuove il file dalla raccolta lasciando intatto il file su disco                                                                         |
 
-Sono inoltre disponibili **Aggiungi ad album**, **Rigenera miniatura...**, **Aggiorna solo i metadati** e **Rielabora**. Trascinando un file in Esplora file o in un'altra applicazione viene creata una copia.
+Sono inoltre disponibili **Aggiungi ad album**, **Confronta affiancate** (quando sono selezionate da 2 a 4 immagini; vedere [Visualizzatore dettagli](/docs/viewer)), **Rigenera miniatura...**, **Aggiorna solo i metadati** e **Rielabora**. Trascinando un file in Esplora file o in un'altra applicazione viene creata una copia.
 
 ::: figure docs-context-menu
 alt: Menu contestuale di un file

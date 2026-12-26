@@ -40,13 +40,13 @@ items:
 
 | Tipo                     | Formatos                                                                                                          |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| **Imagens**              | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm e outros                             |
+| **Imagens**              | JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), ICO, PCX, Netpbm e outros |
 | **Vídeos**               | MP4, MKV, AVI, MOV, WebM, WMV e outros formatos que o FFmpeg consegue ler                                         |
 | **PDF**                  | Visualização de páginas e miniaturas                                                                              |
 | **Arquivos compactados** | ZIP, 7z, RAR (uma imagem interna vira a miniatura e você pode virar as páginas no visualizador de detalhes)       |
 
 ::: note
-7z e RAR já vêm incluídos por padrão apenas em novas instalações. Se você usa uma versão anterior ou quer verificar formatos de imagem fora da lista padrão (JPEG, PNG, GIF, BMP, TIFF, HEIF/HEIC, por exemplo WebP, PSD ou RAW), adicione as extensões correspondentes em **Configurações / Settings** &gt; **Verificação** &gt; **Extensões incluídas**.
+WebP, PSD, formatos RAW de câmera (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF e RW2), 7z e RAR já vêm incluídos por padrão apenas em novas instalações. Se você atualizou de uma versão anterior ou quer verificar outros formatos (como ICO, PCX ou Netpbm), adicione as extensões correspondentes em **Configurações / Settings** &gt; **Verificação** &gt; **Extensões incluídas**.
 :::
 
 ## Onde a biblioteca fica salva

@@ -1,6 +1,6 @@
 ---
 title: Tools
-description: 'Duplikatsuche, Dateiänderungen überprüfen, Miniaturansichten auswählen und neu erstellen sowie Statistik.'
+description: 'Duplikatsuche, Dateiänderungen überprüfen, Miniaturansichten auswählen und neu erstellen, Statistik sowie Wartung (Sicherungen und Wiederherstellung).'
 ---
 
 # Tools
@@ -10,8 +10,8 @@ description: 'Duplikatsuche, Dateiänderungen überprüfen, Miniaturansichten au
 Über **Menu** &gt; **Duplikatsuche** finden Sie Dateien mit identischem Inhalt, selbst wenn sich ihre Namen unterscheiden.
 
 1. Wählen Sie unter **Vergleichen nach** die Methode. **Erste 1 MB (schnell)** arbeitet zügiger, kann aber in seltenen Fällen unterschiedliche Dateien als gleich einstufen. **Gesamte Datei (genau)** ist exakt.
-2. Klicken Sie auf **Suche starten**, um die Duplikatgruppen und den einsparbaren Speicherplatz anzuzeigen.
-3. Nicht benötigte Kopien können Sie direkt in den Papierkorb verschieben.
+2. Klicken Sie auf **Suche starten**, um die Duplikatgruppen und den einsparbaren Speicherplatz anzuzeigen. Wenn Sie eine Gruppe auswählen, erscheinen die identischen Dateien als Karten nebeneinander mit Miniaturansicht und Angaben (Ordner, Auflösung, Änderungsdatum, Bewertung, Anzahl der Tags und Verwendungsanzahl). Farbig hinterlegte Zeilen zeigen das älteste Änderungsdatum, die höchste Bewertung, die meisten Tags und die höchste Verwendungsanzahl in der Gruppe als Hilfe bei der Entscheidung.
+3. Auf jeder Karte können Sie die Datei öffnen, im Explorer anzeigen oder in den Papierkorb verschieben.
 
 Die für den Vergleich genutzten Hashes werden im Hintergrund berechnet. Dateien ohne berechneten Hash werden noch nicht berücksichtigt.
 
@@ -55,6 +55,8 @@ Wählen Sie mehrere Dateien aus und klicken Sie auf **Miniaturansicht neu erstel
 - **Auf die gleiche Weise wie die aktuellen Miniaturansichten neu erstellen**: Nutzt denselben Frame, dieselbe Seite oder dasselbe Bild wie bisher (praktisch nach einer Änderung der Größe).
 - **Dateien mit Lesefehlern erneut versuchen**: Versucht auch Dateien neu zu verarbeiten, die zuvor nicht gelesen werden konnten.
 
+Die Verarbeitung läuft im Hintergrund weiter, auch wenn Sie das Fenster schließen. Den Fortschritt sehen Sie unter **Hintergrundaufgaben** in der Statusleiste; dort können Sie das Fenster auch wieder öffnen.
+
 ::: figure docs-bulk-thumbnail-picker
 alt: 'Fenster „Miniaturansichten neu erstellen“: links die Zieldateien, rechts die Einstellungen nach Medientyp'
 :::
@@ -74,7 +76,15 @@ Ein Klick auf einen Eintrag ersetzt die Suche in der aktuellen Registerkarte des
 alt: 'Fenster „Statistik“: Noch nicht organisiert, nach Typ, nach Aufnahmejahr und Tag-Verwendung'
 :::
 
+## Wartung
+
+Unter **Menu** &gt; **Wartung** erstellen, verwalten und löschen Sie Sicherungen der Datenbank mit Ihren Tags, Bewertungen, Alben und mehr (Einstellungen, Miniaturansichten und Originaldateien sind nicht enthalten).
+
+- **Jetzt sichern**: Erstellt im laufenden Betrieb eine Sicherung des aktuellen Datenbankstands.
+- **Automatische Sicherungen**: Werden auch automatisch erstellt, bevor ein Update die Datenbankstruktur ändert oder bevor eine Sicherung wiederhergestellt wird. Sie werden nicht automatisch gelöscht; nicht mehr benötigte Sicherungen verschieben Sie über **Löschen** in den Papierkorb.
+- **Wiederherstellen**: Klicken Sie bei einer Sicherung auf **Wiederherstellen** und bestätigen Sie den Dialog. MediaDeck startet neu und kehrt zu diesem Stand zurück. Zuvor wird die aktuelle Datenbank automatisch gesichert, sodass Sie später wieder zurückwechseln können (Sicherungen neuerer MediaDeck-Versionen lassen sich in älteren Versionen nicht wiederherstellen).
+
 ## Hintergrundaufgaben und Protokolle
 
-- Unter **Hintergrundaufgaben** in der Statusleiste sehen Sie den Fortschritt beim Hinzufügen von Dateien, Aktualisieren von Metadaten, Berechnen von Hashes und mehr.
-- Wurden Fehler protokolliert, erscheint ihre Anzahl in der Statusleiste. Ein Klick öffnet die **Protokollkonsole** (auch erreichbar über **Menu** &gt; **Hilfe**).
+- Unter **Hintergrundaufgaben** in der Statusleiste sehen Sie den Fortschritt beim Hinzufügen von Dateien, Aktualisieren von Metadaten, Berechnen von Hashes, massenweisen Neuerstellen von Miniaturansichten und mehr.
+- Wurden Fehler protokolliert, erscheint ihre Anzahl in der Statusleiste. Ein Klick öffnet die **Protokollkonsole** (auch erreichbar über **Menu** &gt; **Hilfe**). In der Protokollkonsole kopieren Sie ausgewählte Zeilen mit <kbd>Strg</kbd>+<kbd>C</kbd>.

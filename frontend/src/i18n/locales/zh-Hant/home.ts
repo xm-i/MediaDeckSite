@@ -137,7 +137,8 @@ const home: HomeMessages = {
   media: [
     {
       kind: '圖片',
-      formats: 'JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (RAF), ICO, PCX, Netpbm 等',
+      formats:
+        'JPEG, PNG, GIF, BMP, TIFF, WebP, HEIF/HEIC, PSD, RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2), ICO, PCX, Netpbm 等',
       note: '自動讀取拍攝日期、相機、位置資訊等',
     },
     {
@@ -153,7 +154,7 @@ const home: HomeMessages = {
     },
   ],
   mediaNote:
-    '7z 與 RAR 僅在全新安裝時預設納入掃描範圍。若您從較舊版本升級，或想讀取預設範圍之外的圖片格式（如 WebP、PSD、RAW 等），請在設定的「目標副檔名」中手動新增。',
+    'WebP、PSD、相機 RAW（ARW、CR2、CR3、DNG、NEF、ORF、PEF、RAF、RW2）、7z 與 RAR 僅在全新安裝時預設納入掃描範圍。若您從較舊版本更新，或想讀取其他格式，請在設定的「目標副檔名」中手動新增。',
   specsTitle: '系統需求',
   specsLead: '安裝方式與詳細用法請參閱說明文件。',
   specs: [

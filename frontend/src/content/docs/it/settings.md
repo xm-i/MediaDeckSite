@@ -23,6 +23,9 @@ alt: 'Pagina Ambiente della finestra Impostazioni: tema, colore principale ed ef
 
 - **Mostra il pulsante Chiudi nelle schede**: disattivarla per evitare chiusure accidentali delle schede
 - **Mostra l'ordinamento / il raggruppamento / i filtri nella barra degli strumenti**: gli elementi disattivati vengono mostrati nel riquadro sinistro
+- **Riprendi dall'ultima posizione** (**Riproduzione video**): memorizza il punto di interruzione dei video di almeno 5 minuti e riprende da lì alla riapertura (i video visti quasi fino alla fine o più brevi di 5 minuti ripartono dall'inizio). Disattivandola, la posizione non viene salvata
+- **Anteprima dei video al passaggio del mouse** (**Riproduzione video**): soffermando il cursore su un video nella griglia parte un'anteprima senza audio dalla posizione della miniatura; spostandolo a sinistra o a destra varia la posizione e allontanandolo si arresta
+- **Passa al file successivo dopo la classificazione** (**Classificazione**): nel visualizzatore dettagli e a schermo intero passa automaticamente al file successivo dopo aver assegnato una classificazione con i tasti numerici (non avanza durante la presentazione)
 
 ## Lingua / Language
 

@@ -60,7 +60,8 @@ const faq: FaqMessages = {
           id: 'backup',
           q: 'Comment sauvegarder la bibliothèque ?',
           a: [
-            'Fermez MediaDeck et copiez l’intégralité du dossier de la bibliothèque. Lorsqu’une mise à jour modifie le format de la base de données, l’application en crée automatiquement une sauvegarde avant la migration.',
+            'Pour sauvegarder ou restaurer uniquement la base de données (étiquettes, classements, albums, etc.), utilisez « Menu » → « Maintenance » pendant que MediaDeck est ouvert.',
+            'Pour une sauvegarde complète incluant les paramètres et les miniatures, fermez MediaDeck et copiez l’intégralité du dossier de la bibliothèque. L’application sauvegarde aussi automatiquement la base de données avant une mise à jour modifiant sa structure et avant une restauration.',
           ],
         },
         {

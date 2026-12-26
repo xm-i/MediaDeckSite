@@ -33,6 +33,8 @@ items:
 
 Le modifiche vengono salvate immediatamente. Selezionando più file si possono modificare insieme classificazione e tag (la descrizione è modificabile solo con un singolo file selezionato). Le informazioni che differiscono vengono mostrate come totale, intervallo o numero di file per valore.
 
+Nella griglia, nell'elenco, nel visualizzatore dettagli (inclusi schermo intero e presentazione) e nel confronto affiancato è possibile classificare rapidamente anche con i tasti numerici (<kbd>1</kbd>–<kbd>5</kbd> per la classificazione, <kbd>0</kbd> per rimuoverla; funziona anche il tastierino numerico). Nella griglia e nell'elenco la classificazione si applica a tutti i file selezionati; nel visualizzatore dettagli solo al file attualmente visualizzato e nel confronto affiancato solo all'immagine attiva. Attivando **Passa al file successivo dopo la classificazione** in Impostazioni sotto **Interfaccia** &gt; **Classificazione**, il visualizzatore dettagli e lo schermo intero avanzano automaticamente dopo la pressione di un tasto numerico (non avanza durante la presentazione).
+
 ## Data acquisizione e fotocamera
 
 - La data acquisizione viene letta dai metadati EXIF per le immagini e dalla data di creazione salvata nel file per i video.

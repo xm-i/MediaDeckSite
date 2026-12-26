@@ -51,7 +51,7 @@ Ejemplos: `prop.Width >= 3840`, `prop.Rate > 3`, `prop.TagCount = 0` (sin etique
 
 | Propiedad                  | Descripción                                                |
 | -------------------------- | ---------------------------------------------------------- |
-| `Rate`                     | Clasificación                                              |
+| `Rate`                     | Clasificación (0 también busca archivos sin clasificar)    |
 | `Width`                    | Ancho                                                      |
 | `Height`                   | Alto                                                       |
 | `UsageCount`               | Número de usos                                             |

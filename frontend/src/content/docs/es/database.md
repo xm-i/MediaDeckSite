@@ -20,9 +20,11 @@ En la misma carpeta también están estos archivos.
 | Archivo | Contenido |
 | --- | --- |
 | `pix.db-wal` / `pix.db-shm` | Archivos temporales con los cambios que se están escribiendo (modo WAL). Trátelos siempre como un conjunto con `pix.db` |
-| `pix.db.bak-v<versión>-<fecha>` | Copia de seguridad que MediaDeck crea automáticamente antes de que una actualización cambie la estructura de la base de datos |
+| `pix.db.bak-v<versión>-<fecha>` | Copia de seguridad de la base de datos. Además de las automáticas previas a una actualización, hay copias acabadas en `-manual` (creadas desde Mantenimiento) o `-restore` (creadas automáticamente antes de restaurar) |
 
 ## Antes de editar
+
+Si solo necesita crear o restaurar copias de seguridad de la base de datos, puede hacerlo dentro de la aplicación desde **Menu** &gt; **Mantenimiento** (consulte [Herramientas](/docs/tools)). Para editarla directamente con una herramienta externa, siga estos pasos.
 
 1. Cierre MediaDeck y compruebe en el Administrador de tareas que no quede ningún `MediaDeck.exe` en ejecución. Si edita con MediaDeck abierto, puede chocar con sus escrituras, perder cambios o dañar la base de datos.
 2. Haga una copia de seguridad de `pix.db` copiándolo a otro lugar, junto con `pix.db-wal` y `pix.db-shm` si existen.

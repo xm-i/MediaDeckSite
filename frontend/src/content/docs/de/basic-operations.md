@@ -28,14 +28,16 @@ items:
 | **Detailbereich**  | Informationen zu den ausgewählten Dateien, Bewertung, Beschreibung und Tags                                                                 |
 | **Statusleiste**   | Elementanzahl und Suchdauer, Ansichtsumschalter, Größe der Miniaturansichten, **Ansicht** (Infos auf Miniaturansichten), Hintergrundaufgaben |
 
-Die Trennlinien zwischen den Bereichen lassen sich ziehen, um die Breite anzupassen. Sortieren, Gruppieren und Filter können in den Einstellungen unter **Benutzeroberfläche** &gt; **Symbolleiste** jeweils in den linken Bereich verschoben werden.
+Die Trennlinien zwischen den Bereichen lassen sich ziehen, um die Breite anzupassen. Den linken Bereich und den Detailbereich können Sie über die Schaltfläche oben im jeweiligen Bereich oder mit <kbd>Strg</kbd>+<kbd>B</kbd> (linker Bereich) bzw. <kbd>Strg</kbd>+<kbd>Umschalt</kbd>+<kbd>B</kbd> (Detailbereich) ein- und ausblenden. Sind sie ausgeblendet, öffnen Sie sie über die Schaltflächen am Fensterrand. Sortieren, Gruppieren und Filter können in den Einstellungen unter **Benutzeroberfläche** &gt; **Symbolleiste** jeweils in den linken Bereich verschoben werden.
 
-Unter **Menu** finden Sie Tag-Verwaltung, Ordnerverwaltung, Duplikatsuche, Statistik, Web-Viewer, Einstellungen, Hilfe (Info zu MediaDeck, Lizenzinformationen, Feedback senden, Protokollkonsole) und Beenden.
+Unter **Menu** finden Sie Tag-Verwaltung, Ordnerverwaltung, Duplikatsuche, Statistik, Web-Viewer, Wartung, Einstellungen, Hilfe (Info zu MediaDeck, Lizenzinformationen, Feedback senden, Protokollkonsole) und Beenden.
 
 ## Registerkarten und Fenster
 
 - <kbd>Strg</kbd>+<kbd>T</kbd> öffnet eine neue Registerkarte, <kbd>Strg</kbd>+<kbd>W</kbd> schließt sie. Eine neue Registerkarte übernimmt den Zustand der zuletzt verwendeten Registerkarte.
-- Jede Registerkarte speichert eigene Suchbedingungen, Sortierung, Filter, Gruppierung, Ansicht, Bereichsbreiten sowie den Aufklappzustand der Bäume und stellt sie beim nächsten Start wieder her.
+- Jede Registerkarte speichert eigene Suchbedingungen, Sortierung, Filter, Gruppierung, Ansicht, Bereichsbreiten sowie den Aufklappzustand der Bäume und stellt sie beim nächsten Start wieder her. Position und Größe des Fensters werden ebenfalls gespeichert und beim nächsten Start wiederhergestellt.
+- Ziehen Sie Registerkarten per Drag & Drop, um ihre Reihenfolge zu ändern, sie in die Registerkartenleiste eines anderen Fensters zu verschieben oder sie aus dem Fenster herauszuziehen und in einem neuen Fenster zu lösen.
+- Eine Registerkarte benennen Sie per Rechtsklick und **Registerkarte umbenennen**, per Doppelklick auf die Registerkarte oder mit <kbd>F2</kbd> bei ausgewählter Registerkarte um.
 - Per Rechtsklick auf eine Registerkarte können Sie **Registerkarte umbenennen**, **Registerkarte in neues Fenster verschieben**, **Registerkarte in anderes Fenster verschieben** oder **Registerkarte schließen** wählen.
 - Wenn Sie ein Fenster mit offenen Registerkarten schließen, können Sie diese in ein anderes Fenster verschieben oder schließen.
 - Um versehentliches Schließen zu vermeiden, können Sie die Schließen-Schaltfläche in den Einstellungen unter **Benutzeroberfläche** &gt; **Registerkarten** ausblenden (Schließen bleibt über das Kontextmenü möglich).
@@ -50,6 +52,8 @@ Wechseln Sie über die Schaltflächen in der Statusleiste.
 | **Liste**   | Tabelle mit Dateiname, Auflösung, Größe, Erstelldatum und Bewertung                                                         |
 | **Details** | Große Vorschau mit einem Filmstreifen darunter. Siehe [Detailviewer](/docs/viewer)                                          |
 | **Karte**   | Dateien mit Standortdaten auf einer Karte. Siehe [Karte](/docs/map)                                                         |
+
+Wenn Sie in der Rasteransicht kurz mit dem Mauszeiger über einem Video verweilen, startet eine stumme Vorschau ab der Position der Miniaturansicht. Bewegen Sie den Zeiger nach links oder rechts, um die Position zu ändern; verlassen Sie das Video, stoppt die Vorschau (in den Einstellungen unter **Benutzeroberfläche** &gt; **Videowiedergabe** abschaltbar).
 
 Große Trefferlisten werden schrittweise geladen. Klicken Sie am Ende der Liste auf **Mehr laden**, um weitere Elemente anzuzeigen (die Anzahl lässt sich in den Einstellungen unter **Suche** ändern).
 
@@ -74,7 +78,7 @@ Per Rechtsklick auf eine oder mehrere ausgewählte Dateien stehen folgende Aktio
 | **In den Papierkorb verschieben**               | Verschiebt die Datei in den Windows-Papierkorb. Die Datei lässt sich wiederherstellen, Tags und weitere Infos in MediaDeck gehen jedoch verloren |
 | **Aus Bibliothek entfernen** (<kbd>Entf</kbd>)  | Entfernt die Datei aus der Bibliothek. Die Datei selbst bleibt erhalten                                                                 |
 
-Außerdem gibt es **Zu Album hinzufügen**, **Miniaturansicht neu erstellen...**, **Nur Metadaten aktualisieren** und **Erneut analysieren**. Durch Ziehen in den Explorer oder andere Apps werden Dateien kopiert.
+Außerdem gibt es **Zu Album hinzufügen**, **Nebeneinander vergleichen** (bei 2 bis 4 ausgewählten Bildern; siehe [Detailviewer](/docs/viewer)), **Miniaturansicht neu erstellen...**, **Nur Metadaten aktualisieren** und **Erneut analysieren**. Durch Ziehen in den Explorer oder andere Apps werden Dateien kopiert.
 
 ::: figure docs-context-menu
 alt: Kontextmenü einer Datei

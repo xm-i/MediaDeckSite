@@ -40,13 +40,13 @@ items:
 
 | 类型         | 格式                                                                                     |
 | ------------ | ---------------------------------------------------------------------------------------- |
-| **图像**     | JPEG、PNG、GIF、BMP、TIFF、WebP、HEIF/HEIC、PSD、RAW (RAF)、ICO、PCX、Netpbm 等         |
+| **图像**     | JPEG、PNG、GIF、BMP、TIFF、WebP、HEIF/HEIC、PSD、RAW (ARW, CR2, CR3, DNG, NEF, ORF, PEF, RAF, RW2)、ICO、PCX、Netpbm 等 |
 | **视频**     | MP4、MKV、AVI、MOV、WebM、WMV 等 FFmpeg 可读取的格式                                     |
 | **PDF**      | 页面预览和缩略图                                                                         |
 | **压缩文件** | ZIP、7z、RAR（将其中图像用作缩略图，并可在详细信息查看器中翻页浏览）                     |
 
 ::: note
-7z 和 RAR 仅在全新安装时默认加入扫描范围。如果您从旧版本升级而来，或希望读取默认图像扩展名（JPEG、PNG、GIF、BMP、TIFF、HEIF/HEIC）以外的格式（如 WebP、PSD、RAW），请在设置的**扫描** &gt; **目标扩展名**中添加相应的扩展名。
+WebP、PSD、相机 RAW（ARW、CR2、CR3、DNG、NEF、ORF、PEF、RAF、RW2）、7z 和 RAR 仅在全新安装时默认加入扫描范围。如果您从旧版本更新而来，或希望读取其他格式（如 ICO、PCX、Netpbm），请在设置的**扫描** &gt; **目标扩展名**中添加相应的扩展名。
 :::
 
 ## 媒体库的保存位置

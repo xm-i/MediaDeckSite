@@ -14,8 +14,11 @@ description: Elenco delle scorciatoie da tastiera disponibili in MediaDeck.
 | <kbd>Canc</kbd>                                           | Rimuovi dalla raccolta (il file resta su disco)              |
 | <kbd>Ctrl</kbd>+<kbd>F</kbd>                              | Vai alla barra di ricerca                                    |
 | <kbd>Ctrl</kbd>+<kbd>T</kbd>                              | Nuova scheda                                                 |
-| <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | Chiudi la scheda                                             |
-| <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | Indietro / avanti nella cronologia delle ricerche            |
+| <kbd>Ctrl</kbd>+<kbd>W</kbd>                              | Chiudi la scheda                                                                                                        |
+| <kbd>Ctrl</kbd>+<kbd>B</kbd>                              | Mostra o nascondi il riquadro sinistro                                                                                  |
+| <kbd>Ctrl</kbd>+<kbd>Maiusc</kbd>+<kbd>B</kbd>            | Mostra o nascondi il riquadro dei dettagli                                                                              |
+| <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> | Indietro / avanti nella cronologia delle ricerche                                                                       |
+| <kbd>1</kbd>–<kbd>5</kbd> / <kbd>0</kbd>                  | Classifica / rimuovi classificazione (file selezionati in griglia/elenco; file corrente nei dettagli; immagine attiva nel confronto affiancato; anche tastierino) |
 
 ## Visualizzatore dettagli
 
@@ -24,7 +27,7 @@ description: Elenco delle scorciatoie da tastiera disponibili in MediaDeck.
 | <kbd>←</kbd> / <kbd>→</kbd>             | File precedente / successivo                                    |
 | <kbd>F11</kbd>                          | Anteprima a schermo intero (F11 o Esc per uscire)               |
 | <kbd>F5</kbd>                           | Presentazione dal file corrente                                 |
-| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | Sfoglia le pagine di un archivio (anche con la rotellina)       |
+| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | Sfoglia le pagine di PDF e archivi (anche con la rotellina)     |
 
 ## Video (visualizzatore dettagli)
 
@@ -45,3 +48,11 @@ description: Elenco delle scorciatoie da tastiera disponibili in MediaDeck.
 | ----------------------------- | ------------------------- |
 | <kbd>Barra spaziatrice</kbd>  | Pausa / riprendi          |
 | <kbd>Esc</kbd>                | Termina la presentazione  |
+
+## Confronta affiancate
+
+| Tasti                                    | Azione                                                                                       |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------- |
+| <kbd>←</kbd> / <kbd>→</kbd>              | Cambia l'immagine attiva per classificazione o tag                                           |
+| <kbd>1</kbd>–<kbd>5</kbd> / <kbd>0</kbd> | Classifica / rimuovi classificazione dall'immagine attiva (funziona anche il tastierino)     |
+| <kbd>Esc</kbd>                           | Chiudi il confronto                                                                          |

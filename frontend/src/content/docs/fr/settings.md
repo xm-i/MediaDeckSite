@@ -23,6 +23,9 @@ alt: 'Page Environnement de la fenêtre Paramètres : thème, couleur d’accen
 
 - **Afficher le bouton Fermer sur les onglets** : désactivez cette option pour éviter de fermer des onglets par erreur
 - **Afficher le tri / le regroupement / les filtres dans la barre d’outils** : les éléments désactivés apparaissent dans le volet gauche
+- **Reprendre la lecture à la dernière position** (**Lecture des vidéos**) : mémorise la position d’arrêt pour les vidéos de 5 minutes ou plus et reprend à cet endroit à l’ouverture suivante (les vidéos arrêtées près de la fin ou de moins de 5 minutes repartent du début). Désactivez pour ne plus mémoriser les positions
+- **Aperçu des vidéos au survol** (**Lecture des vidéos**) : survoler brièvement une vidéo en vue Grille lance un aperçu muet depuis sa miniature. Déplacer le curseur latéralement change la position et l’éloigner l’arrête
+- **Passer au fichier suivant après le classement** (**Classement**) : passe automatiquement au fichier suivant après un classement par touche numérique dans la visionneuse ou en plein écran (ne progresse pas pendant un diaporama)
 
 ## Langue / Language
 
