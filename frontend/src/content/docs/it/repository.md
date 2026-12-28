@@ -15,7 +15,7 @@ Aggiungere le cartelle della raccolta da **Menu** &gt; **Gestione cartelle**.
 - **Analizza tutto** / **Analizza questa cartella**: cerca e registra nuovi file.
 - **Analizza automaticamente all'avvio**: analizza la cartella ogni volta che MediaDeck viene avviato.
 - **Raggruppa sottocartelle**: registra ogni sottocartella di primo livello come un unico elemento (gruppo di cartelle). Utile per serie suddivise in una cartella per episodio o per cartelle di pagine che compongono un'unica opera.
-- **Rimuovi questa cartella**: rimuove la cartella dalla raccolta senza eliminare i file su disco.
+- **Rimuovi questa cartella**: questa cartella non viene più analizzata e le modifiche non vengono più rilevate. I file sul disco non vengono eliminati e quelli già presenti nella raccolta vengono mantenuti.
 
 Dopo l'aggiunta, vengono rilevati anche file aggiunti, spostati, rinominati o eliminati in Esplora file (vedere [Conferma sincronizzazione file](/docs/tools)).
 

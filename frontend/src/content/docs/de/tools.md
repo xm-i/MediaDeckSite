@@ -13,7 +13,7 @@ description: 'Duplikatsuche, Dateiänderungen überprüfen, Miniaturansichten au
 2. Klicken Sie auf **Suche starten**, um die Duplikatgruppen und den einsparbaren Speicherplatz anzuzeigen. Wenn Sie eine Gruppe auswählen, erscheinen die identischen Dateien als Karten nebeneinander mit Miniaturansicht und Angaben (Ordner, Auflösung, Änderungsdatum, Bewertung, Anzahl der Tags und Verwendungsanzahl). Farbig hinterlegte Zeilen zeigen das älteste Änderungsdatum, die höchste Bewertung, die meisten Tags und die höchste Verwendungsanzahl in der Gruppe als Hilfe bei der Entscheidung.
 3. Auf jeder Karte können Sie die Datei öffnen, im Explorer anzeigen oder in den Papierkorb verschieben.
 
-Die für den Vergleich genutzten Hashes werden im Hintergrund berechnet. Dateien ohne berechneten Hash werden noch nicht berücksichtigt.
+Die für den Vergleich genutzten Hashes werden im Hintergrund berechnet. Dateien, deren Hash-Berechnung noch nicht abgeschlossen ist, werden noch nicht berücksichtigt.
 
 ::: figure docs-duplicates
 alt: Fenster der Duplikatsuche mit Gruppen identischer Dateien
@@ -52,7 +52,7 @@ alt: 'Fenster „Miniaturansicht auswählen“ mit Videovorschau sowie aktueller
 Wählen Sie mehrere Dateien aus und klicken Sie auf **Miniaturansicht neu erstellen...**, um **Miniaturansichten neu erstellen** zu öffnen.
 
 - Legen Sie pro Medientyp fest, wie die Miniaturansichten erstellt werden (etwa Videoposition oder PDF-Seite).
-- **Auf die gleiche Weise wie die aktuellen Miniaturansichten neu erstellen**: Nutzt denselben Frame, dieselbe Seite oder dasselbe Bild wie bisher (praktisch nach einer Änderung der Größe).
+- **Auf die gleiche Weise wie die aktuellen Miniaturansichten neu erstellen**: Erstellt jede Miniaturansicht aus derselben Videoposition, derselben PDF-Seite, demselben Archivbild oder demselben Element der Ordnergruppe wie bisher neu (praktisch nach einer Änderung der Größe). Miniaturansichten aus einer anderen Bilddatei werden übersprungen (in v1.2.0 oder früher erstellte Miniaturansichten werden jedoch selbst dann, wenn sie manuell gewählt oder aus einer anderen Bilddatei festgelegt wurden, automatisch mit derselben Standardmethode neu erstellt wie beim ersten Hinzufügen der Datei zur Bibliothek).
 - **Dateien mit Lesefehlern erneut versuchen**: Versucht auch Dateien neu zu verarbeiten, die zuvor nicht gelesen werden konnten.
 
 Die Verarbeitung läuft im Hintergrund weiter, auch wenn Sie das Fenster schließen. Den Fortschritt sehen Sie unter **Hintergrundaufgaben** in der Statusleiste; dort können Sie das Fenster auch wieder öffnen.

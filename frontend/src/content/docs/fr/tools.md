@@ -13,7 +13,7 @@ description: 'Recherche de doublons, confirmation de synchronisation des fichier
 2. Cliquez sur **Lancer la détection** pour afficher les groupes de doublons et l’espace récupérable. Lorsque vous sélectionnez un groupe, les fichiers identiques s’affichent côte à côte sous forme de cartes avec miniature et détails (dossier, résolution, date de modification, classement, nombre d’étiquettes et nombre d’utilisations). Les lignes colorées indiquent la date de modification la plus ancienne, le classement le plus élevé, le plus grand nombre d’étiquettes et le plus grand nombre d’utilisations du groupe pour vous aider à choisir le fichier à conserver.
 3. Depuis chaque carte, vous pouvez ouvrir le fichier, l’afficher dans l’Explorateur de fichiers ou le déplacer vers la Corbeille.
 
-Les empreintes utilisées pour la comparaison sont calculées en arrière-plan. Les fichiers dont l’empreinte n’est pas encore calculée ne sont pas pris en compte.
+Les empreintes utilisées pour la comparaison sont calculées en arrière-plan. Les fichiers dont le calcul d’empreinte n’est pas encore terminé ne sont pas pris en compte.
 
 ::: figure docs-duplicates
 alt: Fenêtre Détection des doublons listant des groupes de fichiers identiques
@@ -52,7 +52,7 @@ alt: Fenêtre Choix de la miniature avec aperçu vidéo et miniatures actuelle e
 Sélectionnez plusieurs fichiers et choisissez **Régénérer la miniature** pour ouvrir **Régénération des miniatures**.
 
 - Configurez la méthode de génération pour chaque type de média, comme la position vidéo ou la page PDF.
-- **Recréer de la même manière que les miniatures actuelles** : reprend la même image, page ou illustration que chaque miniature actuelle (pratique après avoir modifié la taille des miniatures).
+- **Recréer de la même manière que les miniatures actuelles** : recrée chaque miniature à partir de la même position vidéo, page PDF, image d’archive ou élément du groupe de dossiers que la miniature actuelle (pratique après avoir modifié la taille des miniatures). Les miniatures définies à partir d’un autre fichier image sont ignorées (toutefois, les miniatures créées dans la v1.2.0 ou une version antérieure, même choisies manuellement ou définies à partir d’un autre fichier image, sont générées automatiquement selon la même méthode par défaut que lors du premier ajout du fichier à la bibliothèque).
 - **Inclure les fichiers en erreur de lecture** : réessaie également les fichiers qui n’avaient pas pu être lus auparavant.
 
 Le traitement continue en arrière-plan même si vous fermez la fenêtre. Suivez sa progression ou rouvrez la fenêtre depuis **Tâches en arrière-plan** dans la barre d’état.

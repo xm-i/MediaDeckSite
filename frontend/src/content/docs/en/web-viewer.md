@@ -61,9 +61,9 @@ caption: The Web viewer in a phone browser
 | **Domain name**   | If you named this PC with your own DNS server or hosts file, enter the name to use it in the URL and QR code                                                    |
 | **Keep the PC awake while viewing** | Prevents the PC from going to sleep automatically while someone is browsing from a phone or other device. On by default |
 
-When **Require a PIN** is on, selecting **Reissue** under **Reissue the QR code and PIN** signs out every device. The QR code and PIN also change when you restart MediaDeck, but devices that are already signed in can keep browsing for 30 days after their last use.
+When **Require a PIN** is on, selecting **Reissue** under **Reissue the QR code and PIN** signs out every device. The QR code and PIN also change when you restart MediaDeck, but devices that are already signed in can keep browsing for 30 days after their last access.
 
-**Recent devices** lists the devices that are signed in and those that have browsed since MediaDeck started. When **Require a PIN** is on, select **Disconnect** to sign out a single device.
+**Recent devices** lists the devices that are signed in and those that have connected since MediaDeck started. When **Require a PIN** is on, select **Disconnect** to sign out a single device.
 
 ## HTTPS certificate
 

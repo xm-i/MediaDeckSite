@@ -34,7 +34,7 @@ MediaDeck хранит сведения о библиотеке, такие ка
 ## ER-диаграмма
 
 ::: diagram db-schema
-alt: ER-диаграмма базы данных MediaDeck. В центре находится MediaItems, к нему подключены дополнительные сведения по типам (ImageFiles, VideoFiles, PdfFiles, ArchiveFiles, FolderGroupFiles), местоположения (Positions, PositionAddresses, PositionNameDetails), теги (Tags, TagAliases, TagCategories, MediaItemTags) и альбомы (Albums, MediaItemAlbums). DbVersions стоит отдельно.
+alt: ER-диаграмма базы данных MediaDeck. В центре находится MediaItems, к нему подключены дополнительные сведения по типам (ImageFiles, VideoFiles, PdfFiles, ArchiveFiles, FolderGroupFiles), местоположения (Positions, PositionAddresses, PositionNameDetails), теги (Tags, TagAliases, TagCategories, MediaItemTags) альбомы (Albums, MediaItemAlbums) и история просмотра (MediaItemViewHistories). DbVersions стоит отдельно.
 caption: Таблицы и связи базы данных версии {version}. Нажмите на диаграмму, чтобы открыть её в полном размере. PK — первичный ключ, FK — внешний ключ, UK — уникальный столбец. Пунктирные линии — связи, в которых родитель необязателен (может быть NULL).
 :::
 
@@ -52,6 +52,7 @@ caption: Таблицы и связи базы данных версии {versio
 | `MediaItemTags` | Какие теги назначены каким файлам |
 | `Albums` | Альбомы (путь, время создания и условия поиска смарт-альбомов) |
 | `MediaItemAlbums` | Какие файлы в каких альбомах (с временем добавления) |
+| `MediaItemViewHistories` | История просмотра (время просмотра `ViewedTime` и источник `ViewSource`) |
 | `DbVersions` | Версия базы данных (одна строка) |
 
 Основные столбцы `MediaItems` приведены ниже.
@@ -61,7 +62,7 @@ caption: Таблицы и связи базы данных версии {versio
 | `MediaType` | Тип. 0: изображение, 1: видео, 2: PDF, 3: архив, 4: группа папок, 99: неизвестно |
 | `FilePath` / `DirectoryPath` | Полный путь к файлу и его родительская папка. `FilePath` уникален без учёта регистра |
 | `Rate` / `UsageCount` / `Description` | Оценка, число использований и описание |
-| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` | Дата съёмки, создания, изменения и регистрации |
+| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` / `LastViewedTime` | Дата съемки, создания, изменения, регистрации и последнего просмотра |
 | `Latitude` / `Longitude` | Местоположение. Ссылается на строку в `Positions`. NULL, если местоположения нет |
 | `IsExists` | Найден ли файл (0 / 1) |
 | `HealthStatus` / `ErrorMessage` | Удалось ли прочитать файл (0: нормально, 1: ошибка чтения) и текст ошибки |
@@ -107,5 +108,6 @@ caption: Таблицы и связи базы данных версии {versio
 | 10 | Добавлены `PdfFiles` и `ArchiveFiles` |
 | 11 | Добавлена `FolderGroupFiles` |
 | 12 | В `VideoFiles` добавлено место остановки воспроизведения (`ResumeTime`) |
+| 13 | В `MediaItems` добавлена дата последнего просмотра (`LastViewedTime`) и добавлена таблица истории просмотра (`MediaItemViewHistories`) |
 
 База данных, обновлённая со старой версии, может немного отличаться от вновь созданной в деталях ограничений и индексов. Точные определения можно посмотреть командой `SELECT sql FROM sqlite_master;`.

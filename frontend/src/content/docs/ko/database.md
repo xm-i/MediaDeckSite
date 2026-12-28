@@ -34,7 +34,7 @@ MediaDeck는 등록한 파일, 태그, 앨범, 위치 정보 등 라이브러리
 ## ER 다이어그램
 
 ::: diagram db-schema
-alt: MediaDeck 데이터베이스의 ER 다이어그램. MediaItems를 중심으로 종류별 추가 정보(ImageFiles, VideoFiles, PdfFiles, ArchiveFiles, FolderGroupFiles), 위치 정보(Positions, PositionAddresses, PositionNameDetails), 태그(Tags, TagAliases, TagCategories, MediaItemTags), 앨범(Albums, MediaItemAlbums)이 연결되어 있고, DbVersions는 독립되어 있다.
+alt: MediaDeck 데이터베이스의 ER 다이어그램. MediaItems를 중심으로 종류별 추가 정보(ImageFiles, VideoFiles, PdfFiles, ArchiveFiles, FolderGroupFiles), 위치 정보(Positions, PositionAddresses, PositionNameDetails), 태그(Tags, TagAliases, TagCategories, MediaItemTags), 앨범(Albums, MediaItemAlbums), 열람 기록(MediaItemViewHistories)이 연결되어 있고, DbVersions는 독립되어 있다.
 caption: 데이터베이스 버전 {version}의 테이블과 관계. 다이어그램을 누르면 실제 크기로 열립니다. PK는 기본 키, FK는 외래 키, UK는 고유한 열입니다. 점선은 부모가 없어도 되는(NULL일 수 있는) 관계입니다.
 :::
 
@@ -52,6 +52,7 @@ caption: 데이터베이스 버전 {version}의 테이블과 관계. 다이어�
 | `MediaItemTags` | 어떤 파일에 어떤 태그가 붙어 있는지 |
 | `Albums` | 앨범(경로, 만든 날짜, 스마트 앨범의 검색 조건) |
 | `MediaItemAlbums` | 어떤 파일이 어떤 앨범에 들어 있는지(추가한 날짜) |
+| `MediaItemViewHistories` | 열람 기록(열람 일시 `ViewedTime`, 연 위치 `ViewSource`) |
 | `DbVersions` | 데이터베이스 버전(1행만) |
 
 `MediaItems`의 주요 열은 다음과 같습니다.
@@ -61,7 +62,7 @@ caption: 데이터베이스 버전 {version}의 테이블과 관계. 다이어�
 | `MediaType` | 종류. 0: 이미지, 1: 동영상, 2: PDF, 3: 압축 파일, 4: 폴더 그룹, 99: 알 수 없음 |
 | `FilePath` / `DirectoryPath` | 파일의 전체 경로와 상위 폴더. `FilePath`는 대소문자를 구분하지 않고 고유합니다 |
 | `Rate` / `UsageCount` / `Description` | 등급, 사용 횟수, 설명 |
-| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` | 촬영 날짜, 만든 날짜, 수정한 날짜, 등록한 날짜 |
+| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` / `LastViewedTime` | 촬영 날짜, 만든 날짜, 수정한 날짜, 등록한 날짜, 마지막 열람 날짜 |
 | `Latitude` / `Longitude` | 위치. `Positions`의 행을 가리킵니다. 위치가 없으면 NULL |
 | `IsExists` | 파일을 찾을 수 있는지 여부(0 / 1) |
 | `HealthStatus` / `ErrorMessage` | 파일 읽기 상태(0: 정상, 1: 읽기 오류)와 오류 내용 |
@@ -107,5 +108,6 @@ MediaDeck를 업데이트하면 테이블이나 열이 늘어날 수 있습니�
 | 10 | `PdfFiles`와 `ArchiveFiles` 추가 |
 | 11 | `FolderGroupFiles` 추가 |
 | 12 | `VideoFiles`에 재생을 멈춘 위치(`ResumeTime`) 추가 |
+| 13 | `MediaItems`에 마지막 열람 날짜(`LastViewedTime`) 추가 및 열람 기록 테이블(`MediaItemViewHistories`) 추가 |
 
 이전 버전에서 업데이트한 데이터베이스는 새로 만든 데이터베이스와 비교해 제약 조건과 인덱스의 세부 정의가 조금 다를 수 있습니다. 정확한 정의는 `SELECT sql FROM sqlite_master;`로 확인하세요.

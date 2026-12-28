@@ -34,7 +34,7 @@ If you only need to back up or restore the database, you can do so inside the ap
 ## ER diagram
 
 ::: diagram db-schema
-alt: ER diagram of the MediaDeck database. MediaItems is at the center, connected to the per-type details (ImageFiles, VideoFiles, PdfFiles, ArchiveFiles, FolderGroupFiles), locations (Positions, PositionAddresses, PositionNameDetails), tags (Tags, TagAliases, TagCategories, MediaItemTags), and albums (Albums, MediaItemAlbums). DbVersions stands alone.
+alt: ER diagram of the MediaDeck database. MediaItems is at the center, connected to the per-type details (ImageFiles, VideoFiles, PdfFiles, ArchiveFiles, FolderGroupFiles), locations (Positions, PositionAddresses, PositionNameDetails), tags (Tags, TagAliases, TagCategories, MediaItemTags), albums (Albums, MediaItemAlbums), and view history (MediaItemViewHistories). DbVersions stands alone.
 caption: Tables and relationships in database version {version}. Click the diagram to open it at full size. PK is a primary key, FK a foreign key, and UK a unique column. Dashed lines are relationships where the parent is optional (can be NULL).
 :::
 
@@ -52,6 +52,7 @@ caption: Tables and relationships in database version {version}. Click the diagr
 | `MediaItemTags` | Which tags are on which files |
 | `Albums` | Albums (path, creation time, and search conditions for smart albums) |
 | `MediaItemAlbums` | Which files are in which albums (with the time added) |
+| `MediaItemViewHistories` | View history (time viewed `ViewedTime` and source `ViewSource`) |
 | `DbVersions` | The database version (a single row) |
 
 The main columns of `MediaItems` are as follows.
@@ -61,7 +62,7 @@ The main columns of `MediaItems` are as follows.
 | `MediaType` | Type. 0: image, 1: video, 2: PDF, 3: archive, 4: folder group, 99: unknown |
 | `FilePath` / `DirectoryPath` | Full path of the file and its parent folder. `FilePath` is unique, ignoring case |
 | `Rate` / `UsageCount` / `Description` | Rating, usage count, and description |
-| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` | Date taken, created, modified, and registered |
+| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` / `LastViewedTime` | Date taken, created, modified, registered, and last viewed |
 | `Latitude` / `Longitude` | Location. Points to a row in `Positions`. NULL if there is no location |
 | `IsExists` | Whether the file can be found (0 / 1) |
 | `HealthStatus` / `ErrorMessage` | Whether the file could be read (0: normal, 1: read error) and the error details |
@@ -107,5 +108,6 @@ Updating MediaDeck may add tables or columns. When it does, MediaDeck first make
 | 10 | Added `PdfFiles` and `ArchiveFiles` |
 | 11 | Added `FolderGroupFiles` |
 | 12 | Added the position where playback was stopped (`ResumeTime`) to `VideoFiles` |
+| 13 | Added last viewed time (`LastViewedTime`) to `MediaItems` and added the view history table (`MediaItemViewHistories`) |
 
 A database updated from an older version may differ slightly from a newly created one in the details of constraints and indexes. Check the exact definitions with `SELECT sql FROM sqlite_master;`.

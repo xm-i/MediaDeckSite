@@ -96,7 +96,7 @@ const home: HomeMessages = {
   more: [
     {
       title: 'Aprire dalla miniatura',
-      body: 'Riprodurre un video dal momento della miniatura o aprire un archivio compresso alla pagina corrispondente. È possibile passare la posizione anche a programmi esterni.',
+      body: 'Riprodurre un video dal momento della miniatura o aprire un PDF o un archivio compresso alla pagina corrispondente. È possibile passare la posizione anche a programmi esterni.',
     },
     {
       title: 'Controlli video',

@@ -34,7 +34,7 @@ MediaDeck 将已登记的文件、标签、相册、位置信息等媒体库信�
 ## ER 图
 
 ::: diagram db-schema
-alt: MediaDeck 数据库的 ER 图。以 MediaItems 为中心，连接各类型的附加信息（ImageFiles、VideoFiles、PdfFiles、ArchiveFiles、FolderGroupFiles）、位置信息（Positions、PositionAddresses、PositionNameDetails）、标签（Tags、TagAliases、TagCategories、MediaItemTags）和相册（Albums、MediaItemAlbums），DbVersions 独立存在。
+alt: MediaDeck 数据库的 ER 图。以 MediaItems 为中心，连接各类型的附加信息（ImageFiles、VideoFiles、PdfFiles、ArchiveFiles、FolderGroupFiles）、位置信息（Positions、PositionAddresses、PositionNameDetails）、标签（Tags、TagAliases、TagCategories、MediaItemTags）、相册（Albums、MediaItemAlbums）和浏览历史（MediaItemViewHistories），DbVersions 独立存在。
 caption: 数据库版本 {version} 的表与关系。点击图可按原始尺寸打开。PK 为主键，FK 为外键，UK 为唯一列。虚线表示父项可以不存在（可为 NULL）的关系。
 :::
 
@@ -52,6 +52,7 @@ caption: 数据库版本 {version} 的表与关系。点击图可按原始尺寸
 | `MediaItemTags` | 哪个文件带有哪个标签 |
 | `Albums` | 相册（路径、创建时间、智能相册的搜索条件） |
 | `MediaItemAlbums` | 哪个文件在哪个相册中（及添加时间） |
+| `MediaItemViewHistories` | 浏览历史（浏览时间 `ViewedTime`、打开方式 `ViewSource`） |
 | `DbVersions` | 数据库版本（只有一行） |
 
 `MediaItems` 的主要列如下。
@@ -61,7 +62,7 @@ caption: 数据库版本 {version} 的表与关系。点击图可按原始尺寸
 | `MediaType` | 类型。0：图片，1：视频，2：PDF，3：压缩文件，4：文件夹组，99：未知 |
 | `FilePath` / `DirectoryPath` | 文件的完整路径及其父文件夹。`FilePath` 不区分大小写且唯一 |
 | `Rate` / `UsageCount` / `Description` | 评分、使用次数、说明 |
-| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` | 拍摄时间、创建时间、修改时间、登记时间 |
+| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` / `LastViewedTime` | 拍摄时间、创建时间、修改时间、登记时间、最后浏览时间 |
 | `Latitude` / `Longitude` | 位置。指向 `Positions` 中的行。没有位置时为 NULL |
 | `IsExists` | 能否找到文件（0 / 1） |
 | `HealthStatus` / `ErrorMessage` | 文件的读取状态（0：正常，1：读取错误）及错误内容 |
@@ -107,5 +108,6 @@ caption: 数据库版本 {version} 的表与关系。点击图可按原始尺寸
 | 10 | 添加 `PdfFiles` 和 `ArchiveFiles` |
 | 11 | 添加 `FolderGroupFiles` |
 | 12 | 为 `VideoFiles` 添加停止播放的位置（`ResumeTime`） |
+| 13 | 为 `MediaItems` 添加最后浏览时间（`LastViewedTime`），并添加浏览历史表（`MediaItemViewHistories`） |
 
 从旧版本更新而来的数据库，与新建的数据库相比，约束和索引的细节定义可能略有不同。准确的定义请用 `SELECT sql FROM sqlite_master;` 查看。

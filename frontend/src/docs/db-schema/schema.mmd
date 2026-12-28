@@ -14,6 +14,7 @@ erDiagram
   Tags |o..o{ Tags : "parent"
   MediaItems ||--o{ MediaItemAlbums : ""
   Albums ||--o{ MediaItemAlbums : ""
+  MediaItems ||--o{ MediaItemViewHistories : ""
 
   MediaItems {
     INTEGER MediaItemId PK
@@ -22,6 +23,7 @@ erDiagram
     TEXT FilePath UK
     REAL Latitude FK
     REAL Longitude FK
+    TEXT LastViewedTime
     TEXT Metadata "JSON"
     TEXT AdditionalInfo "JSON"
   }
@@ -93,6 +95,12 @@ erDiagram
     INTEGER MediaItemId PK FK
     INTEGER AlbumId PK FK
     TEXT AddedTime
+  }
+  MediaItemViewHistories {
+    INTEGER MediaItemViewHistoryId PK
+    INTEGER MediaItemId FK
+    TEXT ViewedTime
+    INTEGER ViewSource
   }
   DbVersions {
     INTEGER Id PK

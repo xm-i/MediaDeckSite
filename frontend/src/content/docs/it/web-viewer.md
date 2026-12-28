@@ -61,9 +61,9 @@ caption: Il Visualizzatore web nel browser di uno smartphone
 | **Nome di dominio**  | Se questo PC dispone di un nome tramite server DNS o file hosts, immetterlo qui per usarlo nell'URL e nel codice QR                                                            |
 | **Mantieni attivo il PC durante la visualizzazione** | Impedisce la sospensione automatica del PC durante la consultazione da smartphone o altri dispositivi. Attivata per impostazione predefinita |
 
-Quando **Richiedi un PIN** è attivo, facendo clic su **Rigenera** in **Rigenera il codice QR e il PIN** tutti i dispositivi vengono disconnessi. Codice QR e PIN cambiano anche a ogni riavvio di MediaDeck, ma i dispositivi già connessi restano tali per 30 giorni dall'ultimo utilizzo.
+Quando **Richiedi un PIN** è attivo, facendo clic su **Rigenera** in **Rigenera il codice QR e il PIN** tutti i dispositivi vengono disconnessi. Codice QR e PIN cambiano anche a ogni riavvio di MediaDeck, ma i dispositivi già connessi restano tali per 30 giorni dall'ultimo accesso.
 
-**Dispositivi recenti** elenca i dispositivi connessi e quelli che hanno consultato la libreria dall'avvio di MediaDeck. Quando **Richiedi un PIN** è attivo, **Disconnetti** disconnette un singolo dispositivo.
+**Dispositivi recenti** elenca i dispositivi connessi e quelli che si sono collegati dall'avvio di MediaDeck. Quando **Richiedi un PIN** è attivo, **Disconnetti** disconnette un singolo dispositivo.
 
 ## Certificato HTTPS
 

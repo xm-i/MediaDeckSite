@@ -13,7 +13,7 @@ description: 'Rilevamento file duplicati, conferma sincronizzazione file, selezi
 2. Fare clic su **Avvia rilevamento** per visualizzare i gruppi di duplicati e lo spazio recuperabile. Selezionando un gruppo, i file identici compaiono come schede affiancate con miniatura e dettagli (cartella, risoluzione, data di modifica, classificazione, numero di tag e numero di utilizzi). Le righe colorate indicano la data di modifica meno recente, la classificazione più alta, il maggior numero di tag e il maggior numero di utilizzi nel gruppo, per aiutare a scegliere quale file conservare.
 3. Da ogni scheda è possibile usare **Apri file**, **Mostra in Esplora file** o **Sposta nel Cestino**.
 
-Gli hash usati per il confronto vengono calcolati in background; i file il cui hash non è ancora stato calcolato non vengono inclusi.
+Gli hash usati per il confronto vengono calcolati in background; i file per i quali il calcolo dell'hash non è ancora terminato non vengono inclusi.
 
 ::: figure docs-duplicates
 alt: Finestra Rilevamento file duplicati con gruppi di file identici
@@ -52,7 +52,7 @@ alt: Finestra Selezione miniatura con anteprima video e confronto tra miniatura 
 Selezionando più file e scegliendo **Rigenera miniatura...** si apre **Rigenerazione in blocco delle miniature**.
 
 - Consente di definire come generare le miniature per ogni tipo di media (posizione del video, pagina del PDF, ecc.).
-- **Ricrea nello stesso modo delle miniature attuali**: riutilizza lo stesso fotogramma, pagina o immagine della miniatura esistente (utile dopo aver cambiato le dimensioni).
+- **Ricrea nello stesso modo delle miniature attuali**: ricrea ogni miniatura dalla stessa posizione del video, pagina del PDF, immagine dell'archivio o elemento del gruppo di cartelle della miniatura attuale (utile dopo aver cambiato le dimensioni). Le miniature impostate da un altro file immagine vengono saltate (tuttavia, le miniature create nella v1.2.0 o precedenti, anche se scelte manualmente o impostate da un altro file immagine, vengono generate automaticamente con lo stesso metodo predefinito usato quando il file è stato aggiunto per la prima volta alla raccolta).
 - **Riprova anche i file con errori di lettura**: riprova anche i file che in precedenza non erano stati letti correttamente.
 
 Anche chiudendo la finestra, l'operazione prosegue in background. Da **Attività in background** nella barra di stato è possibile controllare l'avanzamento o riaprire la finestra.

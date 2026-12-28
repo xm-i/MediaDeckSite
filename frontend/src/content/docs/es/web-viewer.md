@@ -61,9 +61,9 @@ caption: Vista en el navegador de un teléfono
 | **Nombre de dominio** | Si ha asignado un nombre a este PC con su propio servidor DNS o archivo hosts, escríbalo para generar la URL y el código QR con ese nombre                                   |
 | **Mantener el PC activo durante la visualización** | Evita que el PC entre en suspensión automáticamente mientras se ve la biblioteca desde un teléfono u otro dispositivo. Activado de forma predeterminada |
 
-Cuando **Requerir un PIN** está activado, al hacer clic en **Volver a emitir** en **Volver a emitir el código QR y el PIN** se cierra la sesión de todos los dispositivos. El código QR y el PIN también cambian al reiniciar MediaDeck, pero los dispositivos que ya han iniciado sesión la mantienen durante 30 días desde el último uso.
+Cuando **Requerir un PIN** está activado, al hacer clic en **Volver a emitir** en **Volver a emitir el código QR y el PIN** se cierra la sesión de todos los dispositivos. El código QR y el PIN también cambian al reiniciar MediaDeck, pero los dispositivos que ya han iniciado sesión la mantienen durante 30 días desde el último acceso.
 
-**Dispositivos recientes** muestra los dispositivos con la sesión iniciada y los que han accedido desde que se inició MediaDeck. Cuando **Requerir un PIN** está activado, use **Desconectar** para cerrar la sesión de un solo dispositivo.
+**Dispositivos recientes** muestra los dispositivos con la sesión iniciada y los que se han conectado desde que se inició MediaDeck. Cuando **Requerir un PIN** está activado, use **Desconectar** para cerrar la sesión de un solo dispositivo.
 
 ## Certificado HTTPS
 

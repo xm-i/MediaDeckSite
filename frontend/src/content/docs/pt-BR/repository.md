@@ -15,7 +15,7 @@ Em **Menu** &gt; **Gerenciador de pastas**, você adiciona as pastas que fazem p
 - **Verificar tudo** / **Verificar esta pasta**: procura novos arquivos e os adiciona.
 - **Verificar automaticamente ao iniciar**: verifica a pasta sempre que o MediaDeck é aberto.
 - **Agrupar subpastas**: registra cada subpasta imediatamente abaixo como um único item (um grupo de pastas). Útil para séries divididas em uma pasta por episódio ou pastas com páginas de uma obra.
-- **Remover esta pasta**: remove a pasta da biblioteca. Os arquivos no disco não são excluídos.
+- **Remover esta pasta**: esta pasta deixa de ser verificada e as alterações nela não são mais detectadas. Os arquivos no disco não são excluídos, e os que já estão na biblioteca permanecem.
 
 Depois de adicionada, alterações feitas no Explorador de Arquivos (adições, movimentações, renomeações e exclusões) também são detectadas (veja [Confirmação de sincronização de arquivos](/docs/tools)).
 

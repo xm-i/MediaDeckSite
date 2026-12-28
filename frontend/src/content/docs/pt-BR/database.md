@@ -34,7 +34,7 @@ Se você precisa apenas criar ou restaurar backups, faça isso pelo aplicativo e
 ## Diagrama ER
 
 ::: diagram db-schema
-alt: Diagrama ER do banco de dados do MediaDeck. MediaItems fica no centro, ligado às informações adicionais de cada tipo (ImageFiles, VideoFiles, PdfFiles, ArchiveFiles, FolderGroupFiles), aos locais (Positions, PositionAddresses, PositionNameDetails), às marcas (Tags, TagAliases, TagCategories, MediaItemTags) e aos álbuns (Albums, MediaItemAlbums). DbVersions fica à parte.
+alt: Diagrama ER do banco de dados do MediaDeck. MediaItems fica no centro, ligado às informações adicionais de cada tipo (ImageFiles, VideoFiles, PdfFiles, ArchiveFiles, FolderGroupFiles), aos locais (Positions, PositionAddresses, PositionNameDetails), às marcas (Tags, TagAliases, TagCategories, MediaItemTags) aos álbuns (Albums, MediaItemAlbums) e ao histórico de visualização (MediaItemViewHistories). DbVersions fica à parte.
 caption: Tabelas e relações da versão {version} do banco de dados. Clique no diagrama para abri-lo em tamanho real. PK é uma chave primária, FK uma chave estrangeira e UK uma coluna única. As linhas tracejadas são relações em que o pai é opcional (pode ser NULL).
 :::
 
@@ -52,6 +52,7 @@ caption: Tabelas e relações da versão {version} do banco de dados. Clique no 
 | `MediaItemTags` | Quais marcas estão em quais arquivos |
 | `Albums` | Álbuns (caminho, data de criação e condições de pesquisa dos álbuns inteligentes) |
 | `MediaItemAlbums` | Quais arquivos estão em quais álbuns (com a data em que foram adicionados) |
+| `MediaItemViewHistories` | Histórico de visualização (data `ViewedTime` e origem `ViewSource`) |
 | `DbVersions` | A versão do banco de dados (uma única linha) |
 
 As principais colunas de `MediaItems` são as seguintes.
@@ -61,7 +62,7 @@ As principais colunas de `MediaItems` são as seguintes.
 | `MediaType` | Tipo. 0: imagem, 1: vídeo, 2: PDF, 3: arquivo compactado, 4: grupo de pastas, 99: desconhecido |
 | `FilePath` / `DirectoryPath` | Caminho completo do arquivo e sua pasta pai. `FilePath` é único, sem diferenciar maiúsculas e minúsculas |
 | `Rate` / `UsageCount` / `Description` | Classificação, número de usos e descrição |
-| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` | Data da captura, de criação, de modificação e de registro |
+| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` / `LastViewedTime` | Data da captura, de criação, de modificação, de registro e da última visualização |
 | `Latitude` / `Longitude` | Local. Aponta para uma linha de `Positions`. NULL se não houver local |
 | `IsExists` | Se o arquivo é encontrado (0 / 1) |
 | `HealthStatus` / `ErrorMessage` | Se o arquivo pôde ser lido (0: normal, 1: erro de leitura) e os detalhes do erro |
@@ -107,5 +108,6 @@ Atualizar o MediaDeck pode adicionar tabelas ou colunas. Quando isso acontece, o
 | 10 | `PdfFiles` e `ArchiveFiles` adicionadas |
 | 11 | `FolderGroupFiles` adicionada |
 | 12 | Posição em que a reprodução parou (`ResumeTime`) adicionada a `VideoFiles` |
+| 13 | Data da última visualização (`LastViewedTime`) adicionada a `MediaItems` e tabela de histórico de visualização (`MediaItemViewHistories`) adicionada |
 
 Um banco de dados atualizado a partir de uma versão antiga pode diferir um pouco de um recém-criado nos detalhes de restrições e índices. Consulte as definições exatas com `SELECT sql FROM sqlite_master;`.
