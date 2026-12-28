@@ -96,7 +96,7 @@ const home: HomeMessages = {
   more: [
     {
       title: 'Start at the thumbnail',
-      body: 'Play a video from the moment in its thumbnail, or open an archive at that page. External programs can get the position too.',
+      body: 'Play a video from the moment in its thumbnail, or open a PDF or archive at that page. External programs can get the position too.',
     },
     {
       title: 'Video controls',

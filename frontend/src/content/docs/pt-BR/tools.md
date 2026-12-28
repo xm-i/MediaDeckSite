@@ -13,7 +13,7 @@ Em **Menu** &gt; **Detector de arquivos duplicados**, você encontra arquivos co
 2. Clique em **Iniciar detecção** para ver os grupos de duplicatas e o espaço recuperável. Ao selecionar um grupo, os arquivos idênticos aparecem lado a lado em cartões com miniatura e informações (pasta, resolução, data de modificação, classificação, número de marcas e número de usos). As linhas coloridas indicam a data de modificação mais antiga, a classificação mais alta, o maior número de marcas e o maior número de usos do grupo, ajudando a escolher qual arquivo manter.
 3. Em cada cartão, você pode usar **Abrir arquivo**, **Mostrar no Explorador de Arquivos** ou **Mover para a Lixeira**.
 
-Os hashes usados na comparação são calculados em segundo plano. Arquivos cujo hash ainda não foi calculado não entram na verificação.
+Os hashes usados na comparação são calculados em segundo plano. Arquivos cujo cálculo de hash ainda não terminou não entram na verificação.
 
 ::: figure docs-duplicates
 alt: Janela Detector de arquivos duplicados exibindo grupos de arquivos idênticos
@@ -52,7 +52,7 @@ alt: Janela Selecionar miniatura com prévia de vídeo e comparação entre a mi
 Selecione vários arquivos e escolha **Regenerar miniatura...** para abrir **Regeneração de miniaturas em massa**.
 
 - Defina o modo de criação de miniaturas para cada tipo de mídia, como a posição do vídeo ou a página do PDF.
-- **Recriar da mesma forma que as miniaturas atuais**: usa o mesmo quadro, página ou imagem atual (útil depois de alterar o tamanho das miniaturas).
+- **Recriar da mesma forma que as miniaturas atuais**: recria cada miniatura a partir da mesma posição do vídeo, página do PDF, imagem do arquivo compactado ou item do grupo de pastas da miniatura atual (útil depois de alterar o tamanho das miniaturas). Miniaturas definidas a partir de outro arquivo de imagem são ignoradas (no entanto, miniaturas criadas na v1.2.0 ou anteriores, mesmo que escolhidas manualmente ou definidas a partir de outro arquivo de imagem, são geradas automaticamente usando o mesmo método padrão de quando o arquivo foi adicionado pela primeira vez à biblioteca).
 - **Tentar novamente os arquivos com erro de leitura**: inclui arquivos que não puderam ser lidos anteriormente.
 
 Mesmo se você fechar a janela, o processo continua em segundo plano. Use **Tarefas em segundo plano** na barra de status para acompanhar o progresso ou reabrir a janela.

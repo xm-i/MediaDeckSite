@@ -98,7 +98,7 @@ const home: HomeMessages = {
   more: [
     {
       title: 'Ab der Miniaturansicht starten',
-      body: 'Videos ab dem Moment der Miniaturansicht abspielen oder Archive auf der entsprechenden Seite öffnen. Die Position lässt sich auch an externe Programme übergeben.',
+      body: 'Videos ab dem Moment der Miniaturansicht abspielen oder PDFs und Archive auf der entsprechenden Seite öffnen. Die Position lässt sich auch an externe Programme übergeben.',
     },
     {
       title: 'Videosteuerung',

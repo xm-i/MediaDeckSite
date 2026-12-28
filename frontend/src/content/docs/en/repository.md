@@ -15,7 +15,7 @@ Add the folders for your library in **Menu** &gt; **Folder Manager**.
 - **Scan all** / **Scan this folder**: looks for new files and adds them.
 - **Scan automatically on startup**: scans the folder each time MediaDeck starts.
 - **Group subfolders**: adds each subfolder directly below as one item (a folder group). Use it for a series split into one folder per episode, or a folder of page images that belong together.
-- **Remove this folder**: removes the folder from the library. The files themselves are not deleted.
+- **Remove this folder**: stops scanning this folder and detecting changes in it. The files on your disk are not deleted, and files already in the library remain.
 
 Once a folder is added, files added, moved, renamed, or deleted in File Explorer are detected too (see [Review file changes](/docs/tools)).
 

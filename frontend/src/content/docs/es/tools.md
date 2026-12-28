@@ -13,7 +13,7 @@ En **Menu** &gt; **Buscar archivos duplicados** puede encontrar archivos con el 
 2. Haga clic en **Iniciar detección** para ver los grupos de duplicados y el espacio liberable. Al seleccionar un grupo, los archivos idénticos aparecen en paralelo como tarjetas con miniatura y detalles (carpeta, resolución, fecha de modificación, clasificación, número de etiquetas y número de usos). Las filas coloreadas indican la fecha de modificación más antigua, la clasificación más alta, el mayor número de etiquetas y el mayor número de usos del grupo como guía para elegir qué archivo conservar.
 3. En cada tarjeta puede abrir el archivo, mostrarlo en el Explorador o moverlo a la papelera de reciclaje.
 
-Los hashes usados para comparar se calculan en segundo plano. Los archivos cuyo hash aún no se ha calculado no se incluyen en la búsqueda.
+Los hashes usados para comparar se calculan en segundo plano. Los archivos cuyo cálculo de hash aún no ha terminado no se incluyen en la búsqueda.
 
 ::: figure docs-duplicates
 alt: Ventana del Detector de archivos duplicados con grupos de archivos idénticos
@@ -52,7 +52,7 @@ alt: 'Ventana Seleccionar miniatura: vista previa del vídeo y miniaturas actual
 Seleccione varios archivos y elija **Regenerar miniatura...** para abrir **Regeneración masiva de miniaturas**.
 
 - Configure cómo crear las miniaturas para cada tipo multimedia, como la posición del vídeo o la página del PDF.
-- **Volver a crear de la misma forma que las miniaturas actuales**: regenera cada miniatura usando el mismo fotograma, página o imagen actual (útil tras cambiar el tamaño de las miniaturas).
+- **Volver a crear de la misma forma que las miniaturas actuales**: vuelve a crear cada miniatura a partir de la misma posición del vídeo, página del PDF, imagen del archivo comprimido o elemento del grupo de carpetas que la miniatura actual (útil tras cambiar el tamaño de las miniaturas). Se omiten las miniaturas establecidas desde otro archivo de imagen (sin embargo, las miniaturas creadas en la v1.2.0 o versiones anteriores, aunque se hayan elegido manualmente o desde otro archivo de imagen, se generan automáticamente con el mismo método predeterminado que cuando se añadió el archivo por primera vez a la biblioteca).
 - **Reintentar también los archivos con errores de lectura**: vuelve a intentar crear las miniaturas de los archivos que antes fallaron.
 
 El proceso continúa en segundo plano aunque cierre la ventana. Puede comprobar el progreso o volver a abrir la ventana desde **Tareas en segundo plano** en la barra de estado.

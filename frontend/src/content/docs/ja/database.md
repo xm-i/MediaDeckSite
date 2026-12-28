@@ -34,7 +34,7 @@ MediaDeck は、登録したファイル・タグ・アルバム・位置情報�
 ## ER 図
 
 ::: diagram db-schema
-alt: MediaDeck のデータベースの ER 図。MediaItems を中心に、種類ごとの追加情報（ImageFiles・VideoFiles・PdfFiles・ArchiveFiles・FolderGroupFiles）、位置情報（Positions・PositionAddresses・PositionNameDetails）、タグ（Tags・TagAliases・TagCategories・MediaItemTags）、アルバム（Albums・MediaItemAlbums）がつながり、DbVersions は独立している。
+alt: MediaDeck のデータベースの ER 図。MediaItems を中心に、種類ごとの追加情報（ImageFiles・VideoFiles・PdfFiles・ArchiveFiles・FolderGroupFiles）、位置情報（Positions・PositionAddresses・PositionNameDetails）、タグ（Tags・TagAliases・TagCategories・MediaItemTags）、アルバム（Albums・MediaItemAlbums）、閲覧履歴（MediaItemViewHistories）がつながり、DbVersions は独立している。
 caption: データベース バージョン {version} のテーブルと関係。図を押すと実寸で開きます。PK は主キー、FK は外部キー、UK は一意の列です。点線は、親がなくてもよい（NULL にできる）関係です。
 :::
 
@@ -52,6 +52,7 @@ caption: データベース バージョン {version} のテーブルと関係�
 | `MediaItemTags`                                                              | どのファイルにどのタグが付いているか                                                                    |
 | `Albums`                                                                     | アルバム（パス・作成日時・スマートアルバムの検索条件）                                                  |
 | `MediaItemAlbums`                                                            | どのファイルがどのアルバムに入っているか（追加日時）                                                    |
+| `MediaItemViewHistories`                                                     | 閲覧履歴（閲覧日時 `ViewedTime`・開いた場所 `ViewSource`）                                              |
 | `DbVersions`                                                                 | データベースのバージョン（1 行だけ）                                                                    |
 
 `MediaItems` のおもな列は次のとおりです。
@@ -61,7 +62,7 @@ caption: データベース バージョン {version} のテーブルと関係�
 | `MediaType`                                                           | 種類。0: 画像、1: 動画、2: PDF、3: アーカイブ、4: フォルダグループ、99: 不明                  |
 | `FilePath` / `DirectoryPath`                                          | ファイルのフルパスと親フォルダ。`FilePath` は大文字と小文字を区別せずに一意です               |
 | `Rate` / `UsageCount` / `Description`                                 | 評価・使用回数・説明                                                                          |
-| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime`      | 撮影日時・作成日時・更新日時・登録日時                                                        |
+| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` / `LastViewedTime` | 撮影日時・作成日時・更新日時・登録日時・最終閲覧日時                                            |
 | `Latitude` / `Longitude`                                              | 位置。`Positions` の行を指します。位置がなければ NULL                                         |
 | `IsExists`                                                            | ファイルが見つかるか（0 / 1）                                                                 |
 | `HealthStatus` / `ErrorMessage`                                       | ファイルの読み込み状態（0: 正常、1: 読み込みエラー）とエラーの内容                            |
@@ -107,5 +108,6 @@ MediaDeck を更新すると、テーブルや列が増えることがありま�
 | 10         | `PdfFiles` と `ArchiveFiles` を追加                                                     |
 | 11         | `FolderGroupFiles` を追加                                                               |
 | 12         | `VideoFiles` に再生をやめた位置（`ResumeTime`）を追加                                   |
+| 13         | `MediaItems` に最終閲覧日時（`LastViewedTime`）を追加し、閲覧履歴テーブル（`MediaItemViewHistories`）を追加 |
 
 古いバージョンから更新したデータベースでは、新しく作ったデータベースと比べて、制約やインデックスの細かい定義が少し違うことがあります。正確な定義は `SELECT sql FROM sqlite_master;` で確かめてください。

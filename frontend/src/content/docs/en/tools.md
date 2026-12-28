@@ -13,7 +13,7 @@ description: Duplicate File Finder, reviewing file changes, choosing and regener
 2. Select **Start detection** to see the duplicate groups and how much space the duplicates take. When you select a group, identical files appear side by side as cards with thumbnails and details (folder, resolution, modified date, rating, tag count, and usage count). Highlighted rows show the oldest modified date, highest rating, most tags, and highest usage count in the group to help you choose which file to keep.
 3. On each card, you can open the file, show it in File Explorer, or move it to the Recycle Bin.
 
-The hashes used for comparison are calculated in the background. Files whose hash has not been calculated yet are not included.
+The hashes used for comparison are calculated in the background. Files whose hash calculation has not finished yet are not included.
 
 ::: figure docs-duplicates
 alt: The Duplicate File Finder listing groups of identical files
@@ -52,7 +52,7 @@ alt: The Select thumbnail window with a video preview and the current and new th
 Select several files and choose **Regenerate thumbnail** to open **Regenerate thumbnails**.
 
 - Set how thumbnails are made for each media type, such as the video position or PDF page.
-- **Recreate the same way as the current thumbnails**: uses the same frame, page, or image as each current thumbnail (useful after changing the thumbnail size).
+- **Recreate the same way as the current thumbnails**: recreates each thumbnail from the same video position, PDF page, archive image, or folder group item as the current thumbnail (useful after changing the thumbnail size). Thumbnails set from another image file are skipped (however, thumbnails created in v1.2.0 or earlier—even if manually chosen or set from another image file—are automatically generated using the same default method as when the file is first added to the library).
 - **Retry files with read errors**: also tries files that could not be read before.
 
 Processing continues in the background even if you close the window. Check progress or reopen the window from **Background tasks** in the status bar.

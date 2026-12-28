@@ -34,7 +34,7 @@ MediaDeck 將已登錄的檔案、標籤、相簿、位置資訊等媒體庫資�
 ## ER 圖
 
 ::: diagram db-schema
-alt: MediaDeck 資料庫的 ER 圖。以 MediaItems 為中心，連接各類型的附加資訊（ImageFiles、VideoFiles、PdfFiles、ArchiveFiles、FolderGroupFiles）、位置資訊（Positions、PositionAddresses、PositionNameDetails）、標籤（Tags、TagAliases、TagCategories、MediaItemTags）與相簿（Albums、MediaItemAlbums），DbVersions 則獨立存在。
+alt: MediaDeck 資料庫的 ER 圖。以 MediaItems 為中心，連接各類型的附加資訊（ImageFiles、VideoFiles、PdfFiles、ArchiveFiles、FolderGroupFiles）、位置資訊（Positions、PositionAddresses、PositionNameDetails）、標籤（Tags、TagAliases、TagCategories、MediaItemTags）、相簿（Albums、MediaItemAlbums）與瀏覽紀錄（MediaItemViewHistories），DbVersions 則獨立存在。
 caption: 資料庫版本 {version} 的資料表與關聯。按一下圖即可以原始大小開啟。PK 為主索引鍵，FK 為外部索引鍵，UK 為唯一的資料行。虛線表示父項可以不存在（可為 NULL）的關聯。
 :::
 
@@ -52,6 +52,7 @@ caption: 資料庫版本 {version} 的資料表與關聯。按一下圖即可以
 | `MediaItemTags` | 哪個檔案加上了哪個標籤 |
 | `Albums` | 相簿（路徑、建立時間、智慧相簿的搜尋條件） |
 | `MediaItemAlbums` | 哪個檔案在哪個相簿中（及加入時間） |
+| `MediaItemViewHistories` | 瀏覽紀錄（瀏覽日期 `ViewedTime`、開啟位置 `ViewSource`） |
 | `DbVersions` | 資料庫版本（只有一列） |
 
 `MediaItems` 的主要資料行如下。
@@ -61,7 +62,7 @@ caption: 資料庫版本 {version} 的資料表與關聯。按一下圖即可以
 | `MediaType` | 類型。0：圖片，1：影片，2：PDF，3：封存檔，4：資料夾群組，99：未知 |
 | `FilePath` / `DirectoryPath` | 檔案的完整路徑及其上層資料夾。`FilePath` 不分大小寫且唯一 |
 | `Rate` / `UsageCount` / `Description` | 評等、使用次數、描述 |
-| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` | 拍攝日期、建立日期、修改日期、登錄日期 |
+| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` / `LastViewedTime` | 拍攝日期、建立日期、修改日期、登錄日期、最後瀏覽日期 |
 | `Latitude` / `Longitude` | 位置。指向 `Positions` 中的資料列。沒有位置時為 NULL |
 | `IsExists` | 是否能找到檔案（0 / 1） |
 | `HealthStatus` / `ErrorMessage` | 檔案的讀取狀態（0：正常，1：讀取錯誤）及錯誤內容 |
@@ -107,5 +108,6 @@ caption: 資料庫版本 {version} 的資料表與關聯。按一下圖即可以
 | 10 | 新增 `PdfFiles` 與 `ArchiveFiles` |
 | 11 | 新增 `FolderGroupFiles` |
 | 12 | 為 `VideoFiles` 新增停止播放的位置（`ResumeTime`） |
+| 13 | 為 `MediaItems` 新增最後瀏覽日期（`LastViewedTime`），並新增瀏覽紀錄資料表（`MediaItemViewHistories`） |
 
 從舊版本更新而來的資料庫，與新建立的資料庫相比，限制與索引的細節定義可能略有不同。準確的定義請用 `SELECT sql FROM sqlite_master;` 確認。

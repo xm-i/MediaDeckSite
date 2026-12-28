@@ -15,7 +15,7 @@ Registre las carpetas de su biblioteca desde **Menu** &gt; **Administrador de ca
 - **Escanear todo** / **Escanear esta carpeta**: busca archivos nuevos y los registra.
 - **Escanear automáticamente al iniciar**: escanea esa carpeta cada vez que se inicia MediaDeck.
 - **Agrupar subcarpetas**: registra cada subcarpeta inmediata como un único elemento (grupo de carpetas). Resulta útil para series con una carpeta por episodio o carpetas de imágenes que forman una sola obra.
-- **Quitar esta carpeta**: quita la carpeta de la biblioteca. Los archivos no se eliminan.
+- **Quitar esta carpeta**: esta carpeta deja de escanearse y ya no se detectan sus cambios. Los archivos del disco no se eliminan y los que ya están en la biblioteca se conservan.
 
 Una vez registrada, MediaDeck también detecta archivos agregados, movidos, renombrados o eliminados desde el Explorador (consulte [Confirmación de sincronización de archivos](/docs/tools)).
 

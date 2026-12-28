@@ -97,7 +97,7 @@ const home: HomeMessages = {
   more: [
     {
       title: 'Ouvrir depuis la miniature',
-      body: 'Lisez une vidéo à partir de l’image de sa miniature ou ouvrez une archive à sa page. Les programmes externes peuvent aussi recevoir la position.',
+      body: 'Lisez une vidéo à partir de l’image de sa miniature ou ouvrez un PDF ou une archive à sa page. Les programmes externes peuvent aussi recevoir la position.',
     },
     {
       title: 'Contrôles vidéo',

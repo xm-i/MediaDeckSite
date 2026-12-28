@@ -98,7 +98,7 @@ const home: HomeMessages = {
   more: [
     {
       title: 'Abrir a partir da miniatura',
-      body: 'Reproduza vídeos no momento da miniatura ou abra arquivos compactados na página usada nela. Programas externos também podem receber essa posição.',
+      body: 'Reproduza vídeos no momento da miniatura ou abra PDFs e arquivos compactados na página usada nela. Programas externos também podem receber essa posição.',
     },
     {
       title: 'Controles de vídeo',

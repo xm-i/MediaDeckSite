@@ -61,9 +61,9 @@ caption: Ansicht des Web-Viewers im Smartphone-Browser
 | **Domänenname**     | Wenn Sie diesem PC per eigenem DNS-Server oder hosts-Datei einen Namen geben, wird dieser für URL und QR-Code genutzt                                                                 |
 | **PC während der Anzeige wach halten** | Verhindert, dass der PC automatisch in den Energiesparmodus wechselt, während z. B. auf dem Smartphone Inhalte angesehen werden. Standardmäßig aktiviert |
 
-Ist **PIN erforderlich** aktiviert, meldet ein Klick auf **Neu generieren** unter **QR-Code und PIN neu generieren** alle Geräte ab. QR-Code und PIN ändern sich auch bei jedem Neustart von MediaDeck, bereits angemeldete Geräte bleiben jedoch bis 30 Tage nach der letzten Verwendung angemeldet.
+Ist **PIN erforderlich** aktiviert, meldet ein Klick auf **Neu generieren** unter **QR-Code und PIN neu generieren** alle Geräte ab. QR-Code und PIN ändern sich auch bei jedem Neustart von MediaDeck, bereits angemeldete Geräte bleiben jedoch bis 30 Tage nach dem letzten Zugriff angemeldet.
 
-Unter **Zuletzt verwendete Geräte** stehen die angemeldeten Geräte und die Geräte, die seit dem Start von MediaDeck zugegriffen haben. Ist **PIN erforderlich** aktiviert, melden Sie mit **Trennen** ein einzelnes Gerät ab.
+Unter **Zuletzt verwendete Geräte** stehen die angemeldeten Geräte und die Geräte, die seit dem Start von MediaDeck eine Verbindung hergestellt haben. Ist **PIN erforderlich** aktiviert, melden Sie mit **Trennen** ein einzelnes Gerät ab.
 
 ## HTTPS-Zertifikat
 

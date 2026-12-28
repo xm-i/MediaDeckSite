@@ -15,7 +15,7 @@ Fügen Sie unter **Menu** &gt; **Ordnerverwaltung** die Ordner für Ihre Bibliot
 - **Alle scannen** / **Diesen Ordner scannen**: Sucht nach neuen Dateien und fügt sie hinzu.
 - **Beim Start automatisch scannen**: Scannt den Ordner bei jedem Start von MediaDeck.
 - **Unterordner gruppieren**: Fügt jeden direkten Unterordner als einzelnes Element (Ordnergruppe) hinzu. Das eignet sich für Serien mit einem Ordner pro Folge oder für Ordner mit zusammengehörigen Bildseiten.
-- **Diesen Ordner entfernen**: Entfernt den Ordner aus der Bibliothek. Die Dateien selbst werden nicht gelöscht.
+- **Diesen Ordner entfernen**: Dieser Ordner wird nicht mehr gescannt und nicht mehr auf Änderungen überwacht. Die Dateien auf dem Datenträger werden nicht gelöscht, und bereits aufgenommene Dateien bleiben in der Bibliothek.
 
 Nach dem Hinzufügen werden auch im Explorer vorgenommene Ergänzungen, Verschiebungen, Umbenennungen und Löschungen erkannt (siehe [Dateiänderungen überprüfen](/docs/tools)).
 

@@ -34,7 +34,7 @@ Wenn Sie die Datenbank nur sichern oder wiederherstellen möchten, erledigen Sie
 ## ER-Diagramm
 
 ::: diagram db-schema
-alt: ER-Diagramm der MediaDeck-Datenbank. In der Mitte steht MediaItems, verbunden mit den typspezifischen Angaben (ImageFiles, VideoFiles, PdfFiles, ArchiveFiles, FolderGroupFiles), den Orten (Positions, PositionAddresses, PositionNameDetails), den Tags (Tags, TagAliases, TagCategories, MediaItemTags) und den Alben (Albums, MediaItemAlbums). DbVersions steht für sich.
+alt: ER-Diagramm der MediaDeck-Datenbank. In der Mitte steht MediaItems, verbunden mit den typspezifischen Angaben (ImageFiles, VideoFiles, PdfFiles, ArchiveFiles, FolderGroupFiles), den Orten (Positions, PositionAddresses, PositionNameDetails), den Tags (Tags, TagAliases, TagCategories, MediaItemTags) den Alben (Albums, MediaItemAlbums) und dem Ansichtsverlauf (MediaItemViewHistories). DbVersions steht für sich.
 caption: Tabellen und Beziehungen der Datenbankversion {version}. Klicken Sie auf das Diagramm, um es in voller Größe zu öffnen. PK ist ein Primärschlüssel, FK ein Fremdschlüssel und UK eine eindeutige Spalte. Gestrichelte Linien sind Beziehungen, bei denen das übergeordnete Element fehlen darf (NULL sein kann).
 :::
 
@@ -52,6 +52,7 @@ caption: Tabellen und Beziehungen der Datenbankversion {version}. Klicken Sie au
 | `MediaItemTags` | Welche Tags an welchen Dateien hängen |
 | `Albums` | Alben (Pfad, Erstellungszeit und Suchbedingungen intelligenter Alben) |
 | `MediaItemAlbums` | Welche Dateien in welchen Alben sind (mit Zeitpunkt des Hinzufügens) |
+| `MediaItemViewHistories` | Ansichtsverlauf (Zeitpunkt `ViewedTime` und Quelle `ViewSource`) |
 | `DbVersions` | Die Datenbankversion (eine einzige Zeile) |
 
 Die wichtigsten Spalten von `MediaItems` sind folgende.
@@ -61,7 +62,7 @@ Die wichtigsten Spalten von `MediaItems` sind folgende.
 | `MediaType` | Typ. 0: Bild, 1: Video, 2: PDF, 3: Archiv, 4: Ordnergruppe, 99: unbekannt |
 | `FilePath` / `DirectoryPath` | Vollständiger Pfad der Datei und ihr übergeordneter Ordner. `FilePath` ist ohne Beachtung der Groß-/Kleinschreibung eindeutig |
 | `Rate` / `UsageCount` / `Description` | Bewertung, Verwendungsanzahl und Beschreibung |
-| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` | Aufnahme-, Erstellungs-, Änderungs- und Registrierungsdatum |
+| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` / `LastViewedTime` | Aufnahme-, Erstellungs-, Änderungs-, Registrierungsdatum und Zeitpunkt der letzten Ansicht |
 | `Latitude` / `Longitude` | Ort. Verweist auf eine Zeile in `Positions`. NULL, wenn kein Ort vorhanden ist |
 | `IsExists` | Ob die Datei gefunden wird (0 / 1) |
 | `HealthStatus` / `ErrorMessage` | Ob die Datei gelesen werden konnte (0: normal, 1: Lesefehler) und die Fehlerdetails |
@@ -107,5 +108,6 @@ Ein Update von MediaDeck kann Tabellen oder Spalten hinzufügen. In diesem Fall 
 | 10 | `PdfFiles` und `ArchiveFiles` hinzugefügt |
 | 11 | `FolderGroupFiles` hinzugefügt |
 | 12 | Position, an der die Wiedergabe beendet wurde (`ResumeTime`), zu `VideoFiles` hinzugefügt |
+| 13 | Zeitpunkt der letzten Ansicht (`LastViewedTime`) zu `MediaItems` sowie Tabelle für den Ansichtsverlauf (`MediaItemViewHistories`) hinzugefügt |
 
 Eine Datenbank, die von einer älteren Version aktualisiert wurde, kann sich in Details der Einschränkungen und Indizes leicht von einer neu erstellten unterscheiden. Die genauen Definitionen sehen Sie mit `SELECT sql FROM sqlite_master;`.

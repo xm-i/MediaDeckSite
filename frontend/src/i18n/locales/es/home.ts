@@ -98,7 +98,7 @@ const home: HomeMessages = {
   more: [
     {
       title: 'Abrir desde la posición de la miniatura',
-      body: 'Reproduzca un vídeo desde la escena de su miniatura o abra un archivo comprimido en esa página. También se puede pasar la posición a programas externos.',
+      body: 'Reproduzca un vídeo desde la escena de su miniatura o abra un PDF o archivo comprimido en esa página. También se puede pasar la posición a programas externos.',
     },
     {
       title: 'Controles de vídeo',

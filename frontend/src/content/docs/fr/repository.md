@@ -15,7 +15,7 @@ Ajoutez les dossiers de votre bibliothèque depuis **Menu** &gt; **Gestion des d
 - **Tout analyser** / **Analyser ce dossier** : recherche les nouveaux fichiers et les ajoute.
 - **Analyser automatiquement au démarrage** : analyse le dossier à chaque lancement de MediaDeck.
 - **Grouper les sous-dossiers** : enregistre chaque sous-dossier direct comme un élément unique (un groupe de dossiers). Pratique pour une série découpée en un dossier par épisode, ou un dossier d’images de pages formant une seule œuvre.
-- **Retirer ce dossier** : retire le dossier de la bibliothèque. Les fichiers eux-mêmes ne sont pas supprimés.
+- **Retirer ce dossier** : ce dossier n’est plus analysé et ses modifications ne sont plus détectées. Les fichiers sur le disque ne sont pas supprimés, et ceux déjà présents dans la bibliothèque sont conservés.
 
 Une fois un dossier ajouté, les ajouts, déplacements, renommages et suppressions effectués dans l’Explorateur de fichiers sont également détectés (voir [Confirmation de synchronisation des fichiers](/docs/tools)).
 

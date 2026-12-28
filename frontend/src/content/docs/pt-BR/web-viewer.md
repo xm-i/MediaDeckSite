@@ -61,9 +61,9 @@ caption: Visualizador web no navegador do celular
 | **Nome de domínio**  | Se você atribuiu um nome a este PC no seu servidor DNS ou arquivo hosts, informe-o para usá-lo na URL e no código QR                                                 |
 | **Manter o PC ativo durante a visualização** | Impede que o PC entre em suspensão automaticamente enquanto alguém navega pelo celular ou por outro dispositivo. Ativado por padrão |
 
-Quando **Exigir um PIN** está ativado, clicar em **Gerar novamente** em **Gerar novamente o código QR e o PIN** encerra a sessão de todos os dispositivos. O código QR e o PIN também mudam ao reiniciar o MediaDeck, mas os dispositivos já conectados continuam conectados por 30 dias após o último uso.
+Quando **Exigir um PIN** está ativado, clicar em **Gerar novamente** em **Gerar novamente o código QR e o PIN** encerra a sessão de todos os dispositivos. O código QR e o PIN também mudam ao reiniciar o MediaDeck, mas os dispositivos já conectados continuam conectados por 30 dias após o último acesso.
 
-**Dispositivos recentes** mostra os dispositivos conectados e os que acessaram a biblioteca desde que o MediaDeck foi iniciado. Quando **Exigir um PIN** está ativado, use **Desconectar** para encerrar a sessão de um único dispositivo.
+**Dispositivos recentes** mostra os dispositivos conectados e os que se conectaram desde que o MediaDeck foi iniciado. Quando **Exigir um PIN** está ativado, use **Desconectar** para encerrar a sessão de um único dispositivo.
 
 ## Certificado HTTPS
 

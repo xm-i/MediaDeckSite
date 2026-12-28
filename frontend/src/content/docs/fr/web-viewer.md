@@ -61,9 +61,9 @@ caption: Affichage dans le navigateur d’un smartphone
 | **Nom de domaine**     | Si vous avez attribué un nom à ce PC via votre serveur DNS ou votre fichier hosts, saisissez-le pour l’utiliser dans l’URL et le code QR                                                                   |
 | **Garder le PC actif pendant la consultation** | Empêche la mise en veille automatique du PC pendant la consultation depuis un téléphone ou un autre appareil. Activé par défaut |
 
-Lorsque **Exiger un code PIN** est activé, cliquez sur **Régénérer** sous **Régénérer le code QR et le code PIN** pour déconnecter tous les appareils. Le code QR et le code PIN changent aussi au redémarrage de MediaDeck, mais les appareils déjà connectés le restent pendant 30 jours après leur dernière utilisation.
+Lorsque **Exiger un code PIN** est activé, cliquez sur **Régénérer** sous **Régénérer le code QR et le code PIN** pour déconnecter tous les appareils. Le code QR et le code PIN changent aussi au redémarrage de MediaDeck, mais les appareils déjà connectés le restent pendant 30 jours après leur dernier accès.
 
-**Appareils récents** répertorie les appareils connectés et ceux qui ont consulté la bibliothèque depuis le démarrage de MediaDeck. Lorsque **Exiger un code PIN** est activé, **Déconnecter** déconnecte un seul appareil.
+**Appareils récents** répertorie les appareils connectés et ceux qui se sont connectés depuis le démarrage de MediaDeck. Lorsque **Exiger un code PIN** est activé, **Déconnecter** déconnecte un seul appareil.
 
 ## Certificat HTTPS
 
