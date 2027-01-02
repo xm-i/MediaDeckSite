@@ -6,7 +6,6 @@ erDiagram
   MediaItems ||--o| FolderGroupFiles : ""
   Positions |o..o{ MediaItems : ""
   Positions ||--o{ PositionAddresses : ""
-  Positions ||--o{ PositionNameDetails : ""
   MediaItems ||--o{ MediaItemTags : ""
   Tags ||--o{ MediaItemTags : ""
   Tags ||--o{ TagAliases : ""
@@ -15,6 +14,10 @@ erDiagram
   MediaItems ||--o{ MediaItemAlbums : ""
   Albums ||--o{ MediaItemAlbums : ""
   MediaItems ||--o{ MediaItemViewHistories : ""
+  MediaItems ||--o{ MediaItemCustomProperties : ""
+  CustomProperties ||--o{ MediaItemCustomProperties : ""
+  CustomProperties ||--o{ CustomPropertyChoices : ""
+  CustomPropertyChoices |o..o{ MediaItemCustomProperties : ""
 
   MediaItems {
     INTEGER MediaItemId PK
@@ -58,13 +61,8 @@ erDiagram
   PositionAddresses {
     REAL Latitude PK FK
     REAL Longitude PK FK
-    TEXT Type PK
-    TEXT Name
-  }
-  PositionNameDetails {
-    REAL Latitude PK FK
-    REAL Longitude PK FK
-    TEXT Desc PK
+    INTEGER SequenceNumber PK
+    TEXT Type
     TEXT Name
   }
   Tags {
@@ -101,6 +99,27 @@ erDiagram
     INTEGER MediaItemId FK
     TEXT ViewedTime
     INTEGER ViewSource
+  }
+  CustomProperties {
+    INTEGER CustomPropertyId PK
+    TEXT PropertyName UK
+    INTEGER ValueType
+    INTEGER IsArray
+    INTEGER InputMediaTypes
+    INTEGER UnavailableMediaTypes
+  }
+  CustomPropertyChoices {
+    INTEGER CustomPropertyChoiceId PK
+    INTEGER CustomPropertyId FK
+    TEXT ChoiceName
+  }
+  MediaItemCustomProperties {
+    INTEGER MediaItemId PK FK
+    INTEGER CustomPropertyId PK FK
+    INTEGER Seq PK
+    TEXT Value
+    REAL NumberValue
+    INTEGER CustomPropertyChoiceId FK
   }
   DbVersions {
     INTEGER Id PK
