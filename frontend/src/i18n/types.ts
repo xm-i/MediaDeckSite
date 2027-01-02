@@ -66,6 +66,10 @@ export interface CommonMessages {
     nextLabel: string
     docGroups: Record<DocGroup, string>
   }
+  screenshotUi: {
+    expandLabel: string
+    closeLabel: string
+  }
 }
 
 export interface HomeShowcaseMessages {
@@ -80,6 +84,9 @@ export interface HomeMessages {
   heroTitle: string
   heroLead: string
   heroMeta: string
+  heroPreviewThemeLabel: string
+  heroThemeLight: string
+  heroThemeDark: string
   download: string
   readDocs: string
   heroShotAlt: string
@@ -89,6 +96,7 @@ export interface HomeMessages {
     'search' | 'tags' | 'map' | 'views' | 'web-viewer' | 'tidy',
     HomeShowcaseMessages
   >
+  featureTabs: Record<'search' | 'tags' | 'map' | 'views', string>
   moreTitle: string
   moreLead: string
   more: { title: string; body: string }[]

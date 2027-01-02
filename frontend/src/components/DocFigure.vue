@@ -69,6 +69,7 @@ const sizes = computed(() => `(max-width: 960px) 100vw, ${Math.min(maxWidth.valu
         :todo="resolvedTodo"
         :aspect="resolvedAspect"
         :sizes="sizes"
+        :zoomable="resolvedMarkers.length === 0"
       />
       <span
         v-for="(marker, index) in resolvedMarkers"

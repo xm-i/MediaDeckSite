@@ -5,6 +5,9 @@ const home: HomeMessages = {
   heroLead:
     'MediaDeck は Windows 用の無料のメディア管理アプリです。写真・動画・PDF・アーカイブが入ったフォルダを登録するだけで、移動もコピーもせずに、検索・タグ付け・地図表示ができるライブラリになります。',
   heroMeta: 'Windows 10 (1809) 以降・無料・オープンソース (GNU GPL v3.0)・11 言語',
+  heroPreviewThemeLabel: 'プレビューのテーマ',
+  heroThemeLight: 'ライト',
+  heroThemeDark: 'ダーク',
   download: 'ダウンロード',
   readDocs: 'ドキュメントを読む',
   heroShotAlt:
@@ -90,6 +93,12 @@ const home: HomeMessages = {
         'MediaDeck の外で追加・移動・削除されたファイルの一覧。',
       ],
     },
+  },
+  featureTabs: {
+    search: '検索',
+    tags: 'タグ',
+    map: '地図',
+    views: '表示',
   },
   moreTitle: 'そのほかの機能',
   moreLead: '毎日の整理を少し楽にする機能です。',

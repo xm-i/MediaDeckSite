@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" width="1920" height="1080">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c6d7e4" />
+      <stop offset="42%" stop-color="#d8e4ee" />
+      <stop offset="78%" stop-color="#e8eff4" />
+      <stop offset="100%" stop-color="#eef2f5" />
+    </linearGradient>
+    <radialGradient id="horizonGlow" cx="62%" cy="38%" r="46%">
+      <stop offset="0%" stop-color="#f7f9fb" stop-opacity="0.72" />
+      <stop offset="55%" stop-color="#e4edf3" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#d8e4ee" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ridge1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b8cad8" />
+      <stop offset="100%" stop-color="#cbd8e2" />
+    </linearGradient>
+    <linearGradient id="ridge2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#93adc0" />
+      <stop offset="100%" stop-color="#adc2d1" />
+    </linearGradient>
+    <linearGradient id="ridge3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6d899d" />
+      <stop offset="100%" stop-color="#87a1b3" />
+    </linearGradient>
+    <linearGradient id="ridge4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4c6678" />
+      <stop offset="100%" stop-color="#3c5261" />
+    </linearGradient>
+    <linearGradient id="mistBand1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef2f5" stop-opacity="0" />
+      <stop offset="55%" stop-color="#edf2f6" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#eef2f5" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="mistBand2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5edf3" stop-opacity="0" />
+      <stop offset="60%" stop-color="#e5edf3" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#e5edf3" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="mistBand3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dce6ee" stop-opacity="0" />
+      <stop offset="65%" stop-color="#e6edf3" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#eef2f5" stop-opacity="0.16" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)" />
+  <rect width="1920" height="1080" fill="url(#horizonGlow)" />
+
+  <path
+    d="M0 568 C140 538 258 492 396 510 C542 529 664 466 822 444 C984 422 1118 476 1266 498 C1422 521 1546 446 1702 458 C1796 465 1864 486 1920 500 L1920 1080 L0 1080 Z"
+    fill="url(#ridge1)"
+  />
+  <rect x="0" y="456" width="1920" height="190" fill="url(#mistBand1)" />
+
+  <path
+    d="M0 642 C138 614 274 548 430 572 C592 597 730 622 894 568 C1048 518 1192 544 1344 590 C1502 638 1646 534 1806 546 C1856 550 1892 562 1920 574 L1920 1080 L0 1080 Z"
+    fill="url(#ridge2)"
+  />
+  <rect x="0" y="544" width="1920" height="205" fill="url(#mistBand2)" />
+
+  <path
+    d="M0 732 C164 686 308 656 468 692 C636 730 780 658 952 674 C1126 690 1268 742 1446 672 C1600 612 1756 644 1920 692 L1920 1080 L0 1080 Z"
+    fill="url(#ridge3)"
+  />
+  <rect x="0" y="652" width="1920" height="220" fill="url(#mistBand3)" />
+
+  <path
+    d="M0 834 C192 790 364 812 542 848 C728 886 894 796 1084 804 C1268 812 1438 866 1624 818 C1748 786 1844 794 1920 814 L1920 1080 L0 1080 Z"
+    fill="url(#ridge4)"
+  />
+</svg>

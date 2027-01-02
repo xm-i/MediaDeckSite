@@ -5,6 +5,9 @@ const home: HomeMessages = {
   heroLead:
     'MediaDeck is a free media manager for Windows. Add the folders where your photos, videos, PDFs, and archives already live, and they become a library you can search, tag, and see on a map, without moving or copying anything.',
   heroMeta: 'Windows 10 (1809) or later · Free · Open source (GNU GPL v3.0) · 11 languages',
+  heroPreviewThemeLabel: 'Preview theme',
+  heroThemeLight: 'Light',
+  heroThemeDark: 'Dark',
   download: 'Download',
   readDocs: 'Read the docs',
   heroShotAlt:
@@ -90,6 +93,12 @@ const home: HomeMessages = {
         'A list of files added, moved, or deleted outside MediaDeck.',
       ],
     },
+  },
+  featureTabs: {
+    search: 'Search',
+    tags: 'Tags',
+    map: 'Map',
+    views: 'Views',
   },
   moreTitle: 'More features',
   moreLead: 'Small things that make everyday organizing easier.',

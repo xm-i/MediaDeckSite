@@ -52,6 +52,10 @@ const common: CommonMessages = {
       advanced: '上級者向け',
     },
   },
+  screenshotUi: {
+    expandLabel: '拡大表示',
+    closeLabel: '閉じる',
+  },
 }
 
 export default common

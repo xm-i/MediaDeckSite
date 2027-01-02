@@ -6,12 +6,18 @@ export interface HomeShotMeta {
   readonly maxWidth?: string
 }
 
+export type CoreShowcaseId = 'search' | 'tags' | 'map' | 'views'
+export type SecondaryShowcaseId = 'web-viewer' | 'tidy'
+
 export interface HomeShowcaseMeta {
-  readonly id: 'search' | 'tags' | 'map' | 'views' | 'web-viewer' | 'tidy'
+  readonly id: CoreShowcaseId | SecondaryShowcaseId
   readonly example?: string
   readonly docsTo: string
   readonly shots: readonly HomeShotMeta[]
 }
+
+export const coreShowcaseIds: readonly CoreShowcaseId[] = ['search', 'tags', 'map', 'views']
+export const secondaryShowcaseIds: readonly SecondaryShowcaseId[] = ['web-viewer', 'tidy']
 
 export const heroShotMeta: HomeShotMeta = {
   name: 'home-hero',
@@ -44,7 +50,7 @@ export const showcaseMetas: readonly HomeShowcaseMeta[] = [
         name: 'home-tags',
         todo: 'タグ管理の右側の編集欄（親タグ・エイリアス 2 件のあるタグ）',
         aspect: '3 / 4',
-        maxWidth: '480px',
+        maxWidth: '380px',
       },
     ],
   },
@@ -76,7 +82,7 @@ export const showcaseMetas: readonly HomeShowcaseMeta[] = [
         name: 'home-web-viewer',
         todo: 'スマートフォンのブラウザで開いた Web ビューアの一覧（縦向き）',
         aspect: '9 / 19.5',
-        maxWidth: '300px',
+        maxWidth: '240px',
       },
     ],
   },

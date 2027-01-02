@@ -5,6 +5,9 @@ const home: HomeMessages = {
   heroLead:
     'MediaDeck 是適用於 Windows 的免費媒體管理應用程式。只要加入存放相片、影片、PDF 和封存檔的資料夾，不必移動或複製檔案，就能建立可搜尋、加上標籤並在地圖上檢視的媒體櫃。',
   heroMeta: 'Windows 10（1809）以上版本 · 免費 · 開放原始碼（GNU GPL v3.0）· 11 種語言',
+  heroPreviewThemeLabel: '預覽佈景主題',
+  heroThemeLight: '淺色',
+  heroThemeDark: '深色',
   download: '下載',
   readDocs: '閱讀說明文件',
   heroShotAlt:
@@ -86,6 +89,12 @@ const home: HomeMessages = {
         '在 MediaDeck 之外新增、移動或刪除的檔案清單。',
       ],
     },
+  },
+  featureTabs: {
+    search: '搜尋',
+    tags: '標籤',
+    map: '地圖',
+    views: '檢視',
   },
   moreTitle: '其他功能',
   moreLead: '讓日常整理一點一滴更輕鬆的實用功能。',

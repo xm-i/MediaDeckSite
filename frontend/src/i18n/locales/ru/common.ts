@@ -53,6 +53,10 @@ const common: CommonMessages = {
       advanced: 'Для опытных пользователей',
     },
   },
+  screenshotUi: {
+    expandLabel: 'Увеличить',
+    closeLabel: 'Закрыть',
+  },
 }
 
 export default common

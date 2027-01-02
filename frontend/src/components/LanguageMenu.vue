@@ -241,7 +241,7 @@ onUnmounted(() => {
   font-size: var(--text-small);
   font-weight: 500;
   color: var(--text-secondary);
-  background-color: var(--bg-surface);
+  background-color: var(--bg-acrylic-strong);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   cursor: pointer;
@@ -298,7 +298,9 @@ onUnmounted(() => {
   max-height: min(360px, 70vh);
   overflow-y: auto;
   padding: var(--space-1);
-  background-color: var(--bg-surface-elevated);
+  background-color: var(--bg-acrylic-strong);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-flyout);
