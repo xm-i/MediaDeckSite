@@ -5,6 +5,9 @@ const home: HomeMessages = {
   heroLead:
     'MediaDeck es un gestor multimedia gratuito para Windows. Registre las carpetas donde ya guarda sus fotos, vídeos, PDF y archivos comprimidos y conviértalas en una biblioteca que puede buscar, etiquetar y ver en un mapa, sin mover ni copiar nada.',
   heroMeta: 'Windows 10 (1809) o posterior · Gratis · Código abierto (GNU GPL v3.0) · 11 idiomas',
+  heroPreviewThemeLabel: 'Tema de vista previa',
+  heroThemeLight: 'Claro',
+  heroThemeDark: 'Oscuro',
   download: 'Descargar',
   readDocs: 'Leer la documentación',
   heroShotAlt:
@@ -92,6 +95,12 @@ const home: HomeMessages = {
         'Lista de archivos agregados, movidos o eliminados fuera de MediaDeck.',
       ],
     },
+  },
+  featureTabs: {
+    search: 'Búsqueda',
+    tags: 'Etiquetas',
+    map: 'Mapa',
+    views: 'Vistas',
   },
   moreTitle: 'Otras funciones',
   moreLead: 'Pequeños detalles que facilitan la organización diaria.',

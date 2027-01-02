@@ -5,6 +5,9 @@ const home: HomeMessages = {
   heroLead:
     'MediaDeck ist eine kostenlose Medienverwaltung für Windows. Fügen Sie einfach die Ordner hinzu, in denen Ihre Fotos, Videos, PDFs und Archive bereits liegen, und sie werden zu einer durchsuchbaren Bibliothek mit Tags und Kartenansicht, ohne dass etwas verschoben oder kopiert wird.',
   heroMeta: 'Ab Windows 10 (1809) · Kostenlos · Open Source (GNU GPL v3.0) · 11 Sprachen',
+  heroPreviewThemeLabel: 'Vorschau-Design',
+  heroThemeLight: 'Hell',
+  heroThemeDark: 'Dunkel',
   download: 'Download',
   readDocs: 'Dokumentation lesen',
   heroShotAlt:
@@ -92,6 +95,12 @@ const home: HomeMessages = {
         'Eine Liste von Dateien, die außerhalb von MediaDeck hinzugefügt, verschoben oder gelöscht wurden.',
       ],
     },
+  },
+  featureTabs: {
+    search: 'Suche',
+    tags: 'Tags',
+    map: 'Karte',
+    views: 'Ansichten',
   },
   moreTitle: 'Weitere Funktionen',
   moreLead: 'Kleine Helfer, die das tägliche Organisieren erleichtern.',

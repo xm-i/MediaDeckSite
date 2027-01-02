@@ -52,6 +52,10 @@ const common: CommonMessages = {
       advanced: '高级',
     },
   },
+  screenshotUi: {
+    expandLabel: '放大查看',
+    closeLabel: '关闭',
+  },
 }
 
 export default common

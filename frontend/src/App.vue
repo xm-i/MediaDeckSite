@@ -358,16 +358,19 @@ onUnmounted(() => {
   height: var(--header-height);
   z-index: 1000;
   background-color: var(--bg-header);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border-subtle);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid var(--border-header-top);
   transition:
-    background-color 160ms var(--ease-out),
-    border-color 160ms var(--ease-out);
+    background-color var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out);
 }
 
 .site-header-scrolled {
-  border-bottom-color: var(--border-hover);
+  background-color: var(--bg-header-scrolled);
+  border-bottom-color: var(--border-subtle);
+  box-shadow: var(--shadow-header);
 }
 
 .nav-content {
@@ -422,6 +425,10 @@ onUnmounted(() => {
   background-color: var(--fill-hover);
 }
 
+.nav-link:active {
+  background-color: var(--fill-pressed);
+}
+
 .nav-link.is-active {
   color: var(--text-primary);
   background-color: var(--fill-pressed);
@@ -465,7 +472,9 @@ onUnmounted(() => {
   right: 0;
   max-height: calc(100vh - var(--header-height));
   overflow-y: auto;
-  background-color: var(--bg-surface);
+  background-color: var(--bg-acrylic-strong);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
   border-bottom: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-flyout);
   transform-origin: top center;

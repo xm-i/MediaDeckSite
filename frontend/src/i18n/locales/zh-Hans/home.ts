@@ -5,6 +5,9 @@ const home: HomeMessages = {
   heroLead:
     'MediaDeck 是一款适用于 Windows 的免费媒体管理应用。只需添加存放照片、视频、PDF 和压缩文件的文件夹，无需移动或复制文件，即可建立可搜索、可打标签并支持地图浏览的媒体库。',
   heroMeta: 'Windows 10（1809）及更高版本 · 免费 · 开源（GNU GPL v3.0）· 11 种语言',
+  heroPreviewThemeLabel: '预览主题',
+  heroThemeLight: '浅色',
+  heroThemeDark: '深色',
   download: '下载',
   readDocs: '阅读文档',
   heroShotAlt:
@@ -88,6 +91,12 @@ const home: HomeMessages = {
         '列出在 MediaDeck 外部添加、移动或删除的文件的窗口。',
       ],
     },
+  },
+  featureTabs: {
+    search: '搜索',
+    tags: '标签',
+    map: '地图',
+    views: '视图',
   },
   moreTitle: '更多功能',
   moreLead: '让日常整理更加轻松的小细节。',

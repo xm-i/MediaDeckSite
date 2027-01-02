@@ -52,6 +52,10 @@ const common: CommonMessages = {
       advanced: '고급',
     },
   },
+  screenshotUi: {
+    expandLabel: '크게 보기',
+    closeLabel: '닫기',
+  },
 }
 
 export default common

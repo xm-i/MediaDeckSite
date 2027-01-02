@@ -52,6 +52,10 @@ const common: CommonMessages = {
       advanced: 'Advanced',
     },
   },
+  screenshotUi: {
+    expandLabel: 'View larger',
+    closeLabel: 'Close',
+  },
 }
 
 export default common
