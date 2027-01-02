@@ -18,7 +18,7 @@ items:
 :::
 
 - Mit <kbd>←</kbd> / <kbd>→</kbd> wechseln Sie zur vorherigen oder nächsten Datei.
-- Über einem Bild zoomen Sie mit dem Mausrad und verschieben den Ausschnitt bei Vergrößerung per Ziehen. Ein Doppelklick schaltet zwischen Gesamtansicht und Originalgröße (bzw. 2-fach, wenn das Bild kleiner als der Bereich ist) um. Über dem Filmstreifen wechseln Sie mit dem Mausrad zwischen Dateien.
+- Über einem Bild zoomen Sie mit dem Mausrad und verschieben den Ausschnitt bei Vergrößerung per Ziehen. Ein Doppelklick schaltet zwischen Gesamtansicht und Originalgröße (bzw. 2-fach, wenn das Bild kleiner als der Bereich ist) um. Über dem Filmstreifen scrollen Sie mit dem Mausrad durch die Miniaturansichten.
 - Mit <kbd>F11</kbd> öffnen Sie die Vorschau im Vollbildmodus (Seitenleiste und Suchfeld werden ausgeblendet). Mit <kbd>F11</kbd> oder <kbd>Esc</kbd> kehren Sie zurück.
 
 ## Diashow

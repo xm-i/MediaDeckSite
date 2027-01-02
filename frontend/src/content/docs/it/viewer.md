@@ -18,7 +18,7 @@ items:
 :::
 
 - Premere <kbd>←</kbd> / <kbd>→</kbd> per passare al file precedente o successivo.
-- Ruotare la rotellina del mouse sopra l'immagine per ingrandire o ridurre e trascinare per spostare la visuale quando è ingrandita. Un doppio clic alterna tra adattamento allo schermo e dimensioni reali (o 2× se l'immagine è più piccola dello schermo). Sopra la striscia di miniature la rotellina cambia file.
+- Ruotare la rotellina del mouse sopra l'immagine per ingrandire o ridurre e trascinare per spostare la visuale quando è ingrandita. Un doppio clic alterna tra adattamento allo schermo e dimensioni reali (o 2× se l'immagine è più piccola dello schermo). Sopra la striscia di miniature la rotellina fa scorrere le miniature.
 - Premere <kbd>F11</kbd> per mostrare solo l'anteprima a schermo intero (barra laterale e barra di ricerca vengono nascoste). Premere <kbd>F11</kbd> o <kbd>Esc</kbd> per uscire.
 
 ## Presentazione

@@ -18,7 +18,7 @@ items:
 :::
 
 - Appuyez sur <kbd>←</kbd> / <kbd>→</kbd> pour passer au fichier précédent ou suivant.
-- Tournez la molette de la souris sur une image pour zoomer et faites glisser pour vous déplacer lorsqu’elle est agrandie. Double-cliquez pour basculer entre l’ajustement à la fenêtre et la taille réelle (ou 2× si l’image est plus petite que la zone). Tournez la molette sur la bande de miniatures pour changer de fichier.
+- Tournez la molette de la souris sur une image pour zoomer et faites glisser pour vous déplacer lorsqu’elle est agrandie. Double-cliquez pour basculer entre l’ajustement à la fenêtre et la taille réelle (ou 2× si l’image est plus petite que la zone). Tournez la molette sur la bande de miniatures pour la faire défiler.
 - Appuyez sur <kbd>F11</kbd> pour afficher l’aperçu en plein écran (le volet latéral et la barre de recherche sont masqués). Appuyez sur <kbd>F11</kbd> ou <kbd>Échap</kbd> pour quitter.
 
 ## Diaporama
