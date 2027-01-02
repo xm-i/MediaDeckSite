@@ -34,7 +34,7 @@ Si vous souhaitez uniquement sauvegarder ou restaurer la base de données, vous 
 ## Diagramme ER
 
 ::: diagram db-schema
-alt: Diagramme ER de la base de données de MediaDeck. MediaItems est au centre, relié aux informations propres à chaque type (ImageFiles, VideoFiles, PdfFiles, ArchiveFiles, FolderGroupFiles), aux lieux (Positions, PositionAddresses, PositionNameDetails), aux étiquettes (Tags, TagAliases, TagCategories, MediaItemTags) aux albums (Albums, MediaItemAlbums) et à l’historique de consultation (MediaItemViewHistories). DbVersions est à part.
+alt: Diagramme ER de la base de données de MediaDeck. MediaItems est au centre, relié aux informations propres à chaque type (ImageFiles, VideoFiles, PdfFiles, ArchiveFiles, FolderGroupFiles), aux lieux (Positions, PositionAddresses), aux étiquettes (Tags, TagAliases, TagCategories, MediaItemTags), aux albums (Albums, MediaItemAlbums), à l’historique de consultation (MediaItemViewHistories) et aux propriétés personnalisées (CustomProperties, CustomPropertyChoices, MediaItemCustomProperties). DbVersions est à part.
 caption: Tables et relations de la version {version} de la base de données. Cliquez sur le diagramme pour l’ouvrir en taille réelle. PK désigne une clé primaire, FK une clé étrangère et UK une colonne unique. Les lignes en pointillés sont des relations où le parent est facultatif (peut être NULL).
 :::
 
@@ -42,10 +42,10 @@ caption: Tables et relations de la version {version} de la base de données. Cli
 
 | Table | Contenu |
 | --- | --- |
-| `MediaItems` | Une ligne par fichier enregistré dans la bibliothèque: chemin, taille, résolution, dates, classement, description, hachages, lieu, etc. |
+| `MediaItems` | Une ligne par fichier enregistré dans la bibliothèque: chemin, taille, résolution, dates, classement, favori, description, hachages, lieu, etc. |
 | `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | Informations supplémentaires par type (relation un-à-un avec `MediaItems`, par exemple la position de lecture, la page ou le fichier intérieur utilisé pour la miniature, et la position où la lecture de la vidéo a été arrêtée) |
 | `Positions` | Lieux (une paire latitude et longitude) et leur nom affiché |
-| `PositionAddresses` / `PositionNameDetails` | Adresse et détails du nom d’un lieu (les lieux qui n’ont pas été recherchés n’ont pas de lignes) |
+| `PositionAddresses` | Hiérarchie d’adresses d’un lieu (pays, région/département, ville, etc. ; les lieux qui n’ont pas été recherchés n’ont pas de lignes) |
 | `Tags` | Étiquettes (nom, prononciation, description, catégorie, étiquette parente) |
 | `TagAliases` | Alias des étiquettes et leur prononciation |
 | `TagCategories` | Catégories d’étiquettes |
@@ -53,6 +53,9 @@ caption: Tables et relations de la version {version} de la base de données. Cli
 | `Albums` | Albums (chemin, date de création et conditions de recherche des albums intelligents) |
 | `MediaItemAlbums` | Quels fichiers sont dans quels albums (avec la date d’ajout) |
 | `MediaItemViewHistories` | Historique de consultation (date `ViewedTime` et source `ViewSource`) |
+| `CustomProperties` | Définitions des propriétés personnalisées (nom, type de valeur, valeurs multiples autorisées, plage numérique, types de médias cibles pour l’affichage et la disponibilité, etc.) |
+| `CustomPropertyChoices` | Choix pour les propriétés personnalisées de type Choix |
+| `MediaItemCustomProperties` | Valeurs des propriétés personnalisées enregistrées sur les fichiers (les fichiers sans valeur n’ont pas de lignes) |
 | `DbVersions` | La version de la base de données (une seule ligne) |
 
 Les principales colonnes de `MediaItems` sont les suivantes.
@@ -61,14 +64,16 @@ Les principales colonnes de `MediaItems` sont les suivantes.
 | --- | --- |
 | `MediaType` | Type. 0: image, 1: vidéo, 2: PDF, 3: archive, 4: groupe de dossiers, 99: inconnu |
 | `FilePath` / `DirectoryPath` | Chemin complet du fichier et son dossier parent. `FilePath` est unique, sans distinction de casse |
-| `Rate` / `UsageCount` / `Description` | Classement, nombre d’utilisations et description |
+| `Rate` / `IsFavorite` / `UsageCount` / `Description` | Classement, favori (0 / 1), nombre d’utilisations et description |
 | `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` / `LastViewedTime` | Date de prise de vue, de création, de modification, d’enregistrement et de dernière consultation |
 | `Latitude` / `Longitude` | Lieu. Renvoie à une ligne de `Positions`. NULL s’il n’y a pas de lieu |
-| `IsExists` | Si le fichier est trouvé (0 / 1) |
-| `HealthStatus` / `ErrorMessage` | Si le fichier a pu être lu (0: normal, 1: erreur de lecture) et le détail de l’erreur |
-| `ThumbnailFileName` | Emplacement de l’image de la miniature (un chemin relatif à `thumbs` dans le dossier des données) |
+| `IsExists` / `IsCloudOnly` | Si le fichier est trouvé (0 / 1) et si son contenu est uniquement dans le cloud sans être téléchargé sur ce PC (0 / 1) |
+| `HealthStatus` / `ErrorMessage` | Si le fichier a pu être lu (0: normal, 1: illisible, 2: pas encore lu) et le détail de l’erreur |
+| `ThumbnailFileName` / `ThumbnailSourceFileName` | Emplacement de l’image de la miniature (un chemin relatif à `thumbs` dans le dossier des données) et emplacement de l’image d’origine définie comme miniature (un chemin relatif à `thumbnail-sources` dans le dossier des données ; NULL si aucune n’est définie ou conservée) |
 
 Dans `Tags`, `ParentTagId` est le `TagId` de l’étiquette parente, ou NULL pour une étiquette de premier niveau.
+
+Dans `CustomProperties`, `ValueType` indique le type de valeur (0: Texte, 1: Nombre, 2: Date, 3: Oui/Non, 4: Choix), et `InputMediaTypes` ainsi que `UnavailableMediaTypes` stockent les types de médias cibles sous forme de combinaison de bits (1: image, 2: vidéo, 4: PDF, 8: archive, 16: groupe de dossiers). Dans `MediaItemCustomProperties`, le texte et les dates (`yyyy-MM-dd`) sont enregistrés dans `Value`, les nombres et Oui/Non (0 / 1) dans `NumberValue`, et les choix dans `CustomPropertyChoiceId`.
 
 ## Colonnes enregistrées en JSON
 
@@ -80,13 +85,13 @@ Dans `Tags`, `ParentTagId` est le `TagId` de l’étiquette parente, ou NULL pou
 
 ## Format des valeurs
 
-- Les chaînes sont comparées sans distinction de casse (classement `NOCASE`). Il en va de même pour l’unicité des noms d’étiquette, des chemins de fichier et des chemins d’album.
+- Les chaînes sont comparées sans distinction de casse (classement `NOCASE`). Il en va de même pour l’unicité des noms d’étiquette, des chemins de fichier, des chemins d’album, des noms de propriétés personnalisées et des noms de choix.
 - Les dates et heures sont des chaînes de la forme `2026-12-21 13:45:00.1234567`.
 - Les valeurs booléennes sont 0 et 1.
 
 ## Préserver la cohérence des données
 
-- Supprimez autant que possible les fichiers et les étiquettes depuis MediaDeck. Si vous supprimez une ligne de `MediaItems` avec les clés étrangères activées, ses liens avec les étiquettes et les albums ainsi que ses lignes propres au type sont supprimés aussi, mais les images des miniatures dans `thumbs` restent.
+- Supprimez autant que possible les fichiers et les étiquettes depuis MediaDeck. Si vous supprimez une ligne de `MediaItems` avec les clés étrangères activées, ses liens avec les étiquettes, les albums, les propriétés personnalisées et l’historique de consultation ainsi que ses lignes propres au type sont supprimés aussi, mais les images des miniatures dans `thumbs` et les images d’origine dans `thumbnail-sources` restent.
 - Ne modifiez pas `Version` dans `DbVersions`. MediaDeck lit cette valeur à chaque démarrage pour décider s’il doit mettre à jour la structure de la base de données.
 - Une fois les modifications terminées, vérifiez que `PRAGMA integrity_check;` renvoie `ok` et que `PRAGMA foreign_key_check;` ne renvoie rien.
 - Si MediaDeck ne démarre plus, laissez-le fermé, supprimez `pix.db`, `pix.db-wal` et `pix.db-shm` du dossier des données et remettez vos fichiers de sauvegarde. Le détail des erreurs de démarrage est enregistré dans `log` du dossier des données.
@@ -109,5 +114,12 @@ Une mise à jour de MediaDeck peut ajouter des tables ou des colonnes. Dans ce c
 | 11 | Ajout de `FolderGroupFiles` |
 | 12 | Ajout à `VideoFiles` de la position où la lecture a été arrêtée (`ResumeTime`) |
 | 13 | Ajout de la date de dernière consultation (`LastViewedTime`) à `MediaItems` et de la table d’historique de consultation (`MediaItemViewHistories`) |
+| 14 | Ajout du favori (`IsFavorite`) à `MediaItems` |
+| 15 | Ajout des tables des propriétés personnalisées (`CustomProperties`, `CustomPropertyChoices`, `MediaItemCustomProperties`) |
+| 16 | Suppression de `PositionNameDetails` et des colonnes `BoundingBox*` de `Positions`, et modification de la clé primaire de `PositionAddresses` pour utiliser `SequenceNumber` |
+| 17 | Ajout de `InputMediaTypes` à `CustomProperties` pour les types de médias affichant un champ de saisie même sans valeur |
+| 18 | Ajout à `MediaItems` du chemin relatif de l’image d’origine définie comme miniature (`ThumbnailSourceFileName`) |
+| 19 | Ajout de `UnavailableMediaTypes` à `CustomProperties` pour les types de médias où aucune valeur ne peut être saisie |
+| 20 | Ajout à `MediaItems` de l’état Cloud uniquement (`IsCloudOnly`) |
 
 Une base de données mise à jour depuis une ancienne version peut différer légèrement d’une base nouvellement créée dans le détail des contraintes et des index. Consultez les définitions exactes avec `SELECT sql FROM sqlite_master;`.

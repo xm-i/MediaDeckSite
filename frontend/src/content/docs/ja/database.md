@@ -34,7 +34,7 @@ MediaDeck は、登録したファイル・タグ・アルバム・位置情報�
 ## ER 図
 
 ::: diagram db-schema
-alt: MediaDeck のデータベースの ER 図。MediaItems を中心に、種類ごとの追加情報（ImageFiles・VideoFiles・PdfFiles・ArchiveFiles・FolderGroupFiles）、位置情報（Positions・PositionAddresses・PositionNameDetails）、タグ（Tags・TagAliases・TagCategories・MediaItemTags）、アルバム（Albums・MediaItemAlbums）、閲覧履歴（MediaItemViewHistories）がつながり、DbVersions は独立している。
+alt: MediaDeck のデータベースの ER 図。MediaItems を中心に、種類ごとの追加情報（ImageFiles・VideoFiles・PdfFiles・ArchiveFiles・FolderGroupFiles）、位置情報（Positions・PositionAddresses）、タグ（Tags・TagAliases・TagCategories・MediaItemTags）、アルバム（Albums・MediaItemAlbums）、閲覧履歴（MediaItemViewHistories）、カスタムプロパティ（CustomProperties・CustomPropertyChoices・MediaItemCustomProperties）がつながり、DbVersions は独立している。
 caption: データベース バージョン {version} のテーブルと関係。図を押すと実寸で開きます。PK は主キー、FK は外部キー、UK は一意の列です。点線は、親がなくてもよい（NULL にできる）関係です。
 :::
 
@@ -42,10 +42,10 @@ caption: データベース バージョン {version} のテーブルと関係�
 
 | テーブル                                                                     | 内容                                                                                                    |
 | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `MediaItems`                                                                 | ライブラリに登録したファイル 1 件ごとの行。パス・サイズ・解像度・日時・評価・説明・ハッシュ・位置など |
+| `MediaItems`                                                                 | ライブラリに登録したファイル 1 件ごとの行。パス・サイズ・解像度・日時・評価・お気に入り・説明・ハッシュ・位置など |
 | `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | 種類ごとの追加情報（`MediaItems` と 1 対 1。サムネイルに使う再生位置・ページ・中のファイル、動画の再生をやめた位置など） |
 | `Positions`                                                                  | 位置（緯度と経度の組）と表示名                                                                          |
-| `PositionAddresses` / `PositionNameDetails`                                  | 位置の住所と名前の詳細（取得していない位置では行がありません）                                          |
+| `PositionAddresses`                                                          | 位置の住所の階層（国・都道府県・市区町村など。取得していない位置では行がありません）                      |
 | `Tags`                                                                       | タグ（名前・読み・説明・カテゴリ・親タグ）                                                              |
 | `TagAliases`                                                                 | タグのエイリアスと読み                                                                                  |
 | `TagCategories`                                                              | タグのカテゴリ                                                                                          |
@@ -53,6 +53,9 @@ caption: データベース バージョン {version} のテーブルと関係�
 | `Albums`                                                                     | アルバム（パス・作成日時・スマートアルバムの検索条件）                                                  |
 | `MediaItemAlbums`                                                            | どのファイルがどのアルバムに入っているか（追加日時）                                                    |
 | `MediaItemViewHistories`                                                     | 閲覧履歴（閲覧日時 `ViewedTime`・開いた場所 `ViewSource`）                                              |
+| `CustomProperties`                                                           | カスタムプロパティの定義（名前・値の種類・複数入力の可否・数値の範囲・表示や利用可否の対象メディア種類など） |
+| `CustomPropertyChoices`                                                      | 選択肢型のカスタムプロパティの選択肢                                                                    |
+| `MediaItemCustomProperties`                                                  | ファイルに入れたカスタムプロパティの値（値のないファイルには行がありません）                            |
 | `DbVersions`                                                                 | データベースのバージョン（1 行だけ）                                                                    |
 
 `MediaItems` のおもな列は次のとおりです。
@@ -61,14 +64,16 @@ caption: データベース バージョン {version} のテーブルと関係�
 | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | `MediaType`                                                           | 種類。0: 画像、1: 動画、2: PDF、3: アーカイブ、4: フォルダグループ、99: 不明                  |
 | `FilePath` / `DirectoryPath`                                          | ファイルのフルパスと親フォルダ。`FilePath` は大文字と小文字を区別せずに一意です               |
-| `Rate` / `UsageCount` / `Description`                                 | 評価・使用回数・説明                                                                          |
+| `Rate` / `IsFavorite` / `UsageCount` / `Description`                  | 評価・お気に入り（0 / 1）・使用回数・説明                                                     |
 | `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` / `LastViewedTime` | 撮影日時・作成日時・更新日時・登録日時・最終閲覧日時                                            |
 | `Latitude` / `Longitude`                                              | 位置。`Positions` の行を指します。位置がなければ NULL                                         |
-| `IsExists`                                                            | ファイルが見つかるか（0 / 1）                                                                 |
-| `HealthStatus` / `ErrorMessage`                                       | ファイルの読み込み状態（0: 正常、1: 読み込みエラー）とエラーの内容                            |
-| `ThumbnailFileName`                                                   | サムネイルの画像の場所（データフォルダの `thumbs` からの相対パス）                                        |
+| `IsExists` / `IsCloudOnly`                                            | ファイルが見つかるか（0 / 1）と、中身がクラウドにしかなく PC にダウンロードされていないか（0 / 1） |
+| `HealthStatus` / `ErrorMessage`                                       | ファイルの読み込み状態（0: 正常、1: 読み込みエラー、2: 未読み込み）とエラーの内容             |
+| `ThumbnailFileName` / `ThumbnailSourceFileName`                       | サムネイル画像の場所（データフォルダの `thumbs` からの相対パス）と、サムネイルに指定した元の画像の場所（データフォルダの `thumbnail-sources` からの相対パス。指定していない場合や残していない場合は NULL） |
 
 `Tags` の `ParentTagId` は親タグの `TagId` で、いちばん上のタグでは NULL です。
+
+`CustomProperties` の `ValueType` は値の種類（0: 文字、1: 数値、2: 日付、3: はい・いいえ、4: 選択肢）で、`InputMediaTypes` と `UnavailableMediaTypes` は対象のメディアの種類をビットの組み合わせ（1: 画像、2: 動画、4: PDF、8: アーカイブ、16: フォルダグループ）で持ちます。`MediaItemCustomProperties` では文字と日付（`yyyy-MM-dd`）を `Value`、数値とはい・いいえ（0 / 1）を `NumberValue`、選択肢を `CustomPropertyChoiceId` に入れます。
 
 ## JSON で持っている列
 
@@ -80,13 +85,13 @@ caption: データベース バージョン {version} のテーブルと関係�
 
 ## 値の形式
 
-- 文字列は大文字と小文字を区別せずに比べます（照合順序 `NOCASE`）。タグ名・ファイルパス・アルバムのパスの一意性もこの比べ方です。
+- 文字列は大文字と小文字を区別せずに比べます（照合順序 `NOCASE`）。タグ名・ファイルパス・アルバムのパス・カスタムプロパティ名・選択肢名の一意性もこの比べ方です。
 - 日時は `2026-12-21 13:45:00.1234567` の形の文字列です。
 - 真偽値は 0 と 1 です。
 
 ## 整合性を保つために
 
-- ファイルやタグの削除は、できるだけ MediaDeck から行ってください。外部キーを有効にして `MediaItems` の行を消すと、タグ・アルバムとの対応や種類ごとの追加情報の行も一緒に消えますが、`thumbs` の中のサムネイルの画像は残ります。
+- ファイルやタグの削除は、できるだけ MediaDeck から行ってください。外部キーを有効にして `MediaItems` の行を消すと、タグ・アルバム・カスタムプロパティ・閲覧履歴との対応や種類ごとの追加情報の行も一緒に消えますが、`thumbs` のサムネイル画像や `thumbnail-sources` の元画像は残ります。
 - `DbVersions` の `Version` は変えないでください。MediaDeck は起動のたびにこの値を見て、データベースの構造を更新するかどうかを決めます。
 - 編集が終わったら、`PRAGMA integrity_check;` が `ok` を返し、`PRAGMA foreign_key_check;` が何も返さないことを確かめます。
 - MediaDeck が起動しなくなったときは、MediaDeck を終了したまま、データフォルダの `pix.db`・`pix.db-wal`・`pix.db-shm` を消して、バックアップしておいたファイルに戻します。起動時のエラーの詳細は、データフォルダの `log` に記録されます。
@@ -109,5 +114,12 @@ MediaDeck を更新すると、テーブルや列が増えることがありま�
 | 11         | `FolderGroupFiles` を追加                                                               |
 | 12         | `VideoFiles` に再生をやめた位置（`ResumeTime`）を追加                                   |
 | 13         | `MediaItems` に最終閲覧日時（`LastViewedTime`）を追加し、閲覧履歴テーブル（`MediaItemViewHistories`）を追加 |
+| 14         | `MediaItems` にお気に入り（`IsFavorite`）を追加                                         |
+| 15         | カスタムプロパティのテーブル（`CustomProperties`・`CustomPropertyChoices`・`MediaItemCustomProperties`）を追加 |
+| 16         | `PositionNameDetails` と `Positions` の `BoundingBox*` 列を削除し、`PositionAddresses` の主キーを `SequenceNumber` を使う構成に変更 |
+| 17         | `CustomProperties` に値がなくても入力欄を表示するメディアの種類（`InputMediaTypes`）を追加 |
+| 18         | `MediaItems` にサムネイルに指定した元の画像の相対パス（`ThumbnailSourceFileName`）を追加 |
+| 19         | `CustomProperties` に値を入れられないメディアの種類（`UnavailableMediaTypes`）を追加    |
+| 20         | `MediaItems` にクラウドのみの状態（`IsCloudOnly`）を追加                                |
 
 古いバージョンから更新したデータベースでは、新しく作ったデータベースと比べて、制約やインデックスの細かい定義が少し違うことがあります。正確な定義は `SELECT sql FROM sqlite_master;` で確かめてください。
