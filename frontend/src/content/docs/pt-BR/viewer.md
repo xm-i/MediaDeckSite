@@ -18,7 +18,7 @@ items:
 :::
 
 - Pressione <kbd>←</kbd> / <kbd>→</kbd> para ir ao arquivo anterior ou próximo.
-- Gire a roda do mouse sobre uma imagem para aplicar zoom e arraste para mover a área exibida enquanto estiver ampliada. Clique duas vezes para alternar entre ajustar à tela e tamanho real (ou 2× se a imagem for menor que a tela). Gire a roda sobre a faixa de miniaturas para alternar entre arquivos.
+- Gire a roda do mouse sobre uma imagem para aplicar zoom e arraste para mover a área exibida enquanto estiver ampliada. Clique duas vezes para alternar entre ajustar à tela e tamanho real (ou 2× se a imagem for menor que a tela). Gire a roda sobre a faixa de miniaturas para rolar a faixa.
 - Pressione <kbd>F11</kbd> para exibir apenas a prévia em tela cheia (a barra lateral e a pesquisa ficam ocultas). Pressione <kbd>F11</kbd> ou <kbd>Esc</kbd> para sair.
 
 ## Apresentação de slides

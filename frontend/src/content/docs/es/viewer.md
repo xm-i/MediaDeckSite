@@ -18,7 +18,7 @@ items:
 :::
 
 - Pulse <kbd>←</kbd> / <kbd>→</kbd> para ir al archivo anterior o siguiente.
-- Gire la rueda del ratón sobre la imagen para hacer zoom y arrastre para desplazarse mientras está ampliada. Haga doble clic para alternar entre ajuste a la ventana y tamaño real (o 2× si la imagen es menor que el área). Gire la rueda del ratón sobre la tira de miniaturas para cambiar de archivo.
+- Gire la rueda del ratón sobre la imagen para hacer zoom y arrastre para desplazarse mientras está ampliada. Haga doble clic para alternar entre ajuste a la ventana y tamaño real (o 2× si la imagen es menor que el área). Gire la rueda del ratón sobre la tira de miniaturas para desplazarla.
 - Pulse <kbd>F11</kbd> para mostrar solo la vista previa a pantalla completa (se ocultan la barra lateral y la barra de búsqueda). Pulse <kbd>F11</kbd> o <kbd>Esc</kbd> para salir.
 
 ## Presentación

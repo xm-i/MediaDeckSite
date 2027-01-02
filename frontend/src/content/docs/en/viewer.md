@@ -18,7 +18,7 @@ items:
 :::
 
 - Press <kbd>←</kbd> / <kbd>→</kbd> for the previous or next file.
-- Turn the mouse wheel over an image to zoom in or out, and drag to pan while zoomed in. Double-click to toggle between fit and actual size (or 2× if the image is smaller than the viewport). Turn the mouse wheel over the filmstrip to move between files.
+- Turn the mouse wheel over an image to zoom in or out, and drag to pan while zoomed in. Double-click to toggle between fit and actual size (or 2× if the image is smaller than the viewport). Turn the mouse wheel over the filmstrip to scroll through the thumbnails.
 - Press <kbd>F11</kbd> for a full screen preview (the sidebar and search bar are hidden). Press <kbd>F11</kbd> or <kbd>Esc</kbd> to exit.
 
 ## Slideshow
