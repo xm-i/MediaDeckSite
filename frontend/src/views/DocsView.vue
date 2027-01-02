@@ -608,6 +608,18 @@ onUnmounted(() => {
   color: var(--text-primary);
 }
 
+.docs-content h2[id],
+.docs-content h3[id] {
+  scroll-margin-top: calc(var(--header-height) + var(--space-6));
+}
+
+@media (max-width: 860px) {
+  .docs-content h2[id],
+  .docs-content h3[id] {
+    scroll-margin-top: calc(var(--header-height) + 64px);
+  }
+}
+
 .docs-content p {
   color: var(--text-secondary);
   line-height: 1.7;

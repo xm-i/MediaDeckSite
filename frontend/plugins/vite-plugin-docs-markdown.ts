@@ -96,6 +96,34 @@ function createMarkdownRenderer(locale: KnownLocale) {
   const slug = ALL_LOCALE_CONFIGS[locale].slug
 
   md.core.ruler.push('mediadeck_links', (state) => {
+    const usedHeadingIds = new Set<string>()
+    for (let i = 0; i < state.tokens.length; i++) {
+      const heading = state.tokens[i]
+      if (
+        !heading ||
+        heading.type !== 'heading_open' ||
+        (heading.tag !== 'h2' && heading.tag !== 'h3')
+      ) {
+        continue
+      }
+      const inline = state.tokens[i + 1]
+      if (!inline || inline.type !== 'inline' || !inline.children) continue
+      const text = inline.children
+        .filter((c) => c.type === 'text' || c.type === 'code_inline')
+        .map((c) => c.content)
+        .join('')
+        .trim()
+      if (!/^[A-Za-z][A-Za-z0-9_-]*$/.test(text)) continue
+      const base = text.toLowerCase()
+      let candidate = base
+      let suffix = 2
+      while (usedHeadingIds.has(candidate)) {
+        candidate = `${base}-${suffix++}`
+      }
+      usedHeadingIds.add(candidate)
+      heading.attrSet('id', candidate)
+    }
+
     for (const token of state.tokens) {
       if (token.type !== 'inline' || !token.children) continue
       const internalStack: boolean[] = []
