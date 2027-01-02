@@ -1,6 +1,6 @@
 ---
 title: Структура базы данных
-description: Таблицы и ER-диаграмма базы данных SQLite, в которой MediaDeck хранит библиотеку, и на что обратить внимание при просмотре или редактировании её напрямую другими программами.
+description: ER-диаграмма и определения таблиц (все таблицы, столбцы, ограничения и индексы) базы данных SQLite, в которой MediaDeck хранит библиотеку, и на что обратить внимание при просмотре или редактировании её напрямую другими программами.
 ---
 
 # Структура базы данных
@@ -38,42 +38,368 @@ alt: ER-диаграмма базы данных MediaDeck. В центре на
 caption: Таблицы и связи базы данных версии {version}. Нажмите на диаграмму, чтобы открыть её в полном размере. PK — первичный ключ, FK — внешний ключ, UK — уникальный столбец. Пунктирные линии — связи, в которых родитель необязателен (может быть NULL).
 :::
 
-## Таблицы
+На ER-диаграмме показаны только основные столбцы. Все столбцы, ограничения и индексы приведены в определениях таблиц ниже.
 
-| Таблица | Содержимое |
-| --- | --- |
-| `MediaItems` | По одной строке на каждый файл в библиотеке: путь, размер, разрешение, даты, оценка, избранное, описание, хеши, местоположение и другое |
-| `ImageFiles` / `VideoFiles` / `PdfFiles` / `ArchiveFiles` / `FolderGroupFiles` | Дополнительные сведения по типам (один к одному с `MediaItems`, например позиция воспроизведения, страница или внутренний файл для эскиза, а также место остановки воспроизведения видео) |
-| `Positions` | Местоположения (пара широты и долготы) и их отображаемые названия |
-| `PositionAddresses` | Иерархия адресов местоположения (страна, регион, город и т. д.; для местоположений, сведения о которых не получены, строк нет) |
-| `Tags` | Теги (название, произношение, описание, категория, родительский тег) |
-| `TagAliases` | Псевдонимы тегов и их произношение |
-| `TagCategories` | Категории тегов |
-| `MediaItemTags` | Какие теги назначены каким файлам |
-| `Albums` | Альбомы (путь, время создания и условия поиска смарт-альбомов) |
-| `MediaItemAlbums` | Какие файлы в каких альбомах (с временем добавления) |
-| `MediaItemViewHistories` | История просмотра (время просмотра `ViewedTime` и источник `ViewSource`) |
-| `CustomProperties` | Определения пользовательских свойств (название, тип значения, разрешение нескольких значений, числовой диапазон, типы медиа для отображения и доступности и т. д.) |
-| `CustomPropertyChoices` | Варианты для пользовательских свойств типа «Вариант» |
-| `MediaItemCustomProperties` | Значения пользовательских свойств, заданные для файлов (для файлов без значения строк нет) |
-| `DbVersions` | Версия базы данных (одна строка) |
+## Список таблиц
 
-Основные столбцы `MediaItems` приведены ниже.
+| Таблица | Первичный ключ | Назначение |
+| --- | --- | --- |
+| [`MediaItems`](#mediaitems) | `MediaItemId` | Основные сведения о каждом файле в библиотеке |
+| [`ImageFiles`](#imagefiles) | `MediaItemId` | Дополнительные сведения об изображениях (сейчас не используется) |
+| [`VideoFiles`](#videofiles) | `MediaItemId` | Длительность, поворот, позиция эскиза и позиция продолжения видео |
+| [`PdfFiles`](#pdffiles) | `MediaItemId` | Номер страницы, использованной для эскиза PDF |
+| [`ArchiveFiles`](#archivefiles) | `MediaItemId` | Имя элемента архива, использованного для эскиза |
+| [`FolderGroupFiles`](#foldergroupfiles) | `MediaItemId` | Относительный путь элемента, использованного для эскиза группы папок |
+| [`Positions`](#positions) | (`Latitude`, `Longitude`) | Пары широты/долготы и отображаемые названия по обратному геокодированию |
+| [`PositionAddresses`](#positionaddresses) | (`Latitude`, `Longitude`, `SequenceNumber`) | Иерархия адресов местоположения (страна, регион, город и т. д.) |
+| [`Tags`](#tags) | `TagId` | Определения тегов (категория, родительский тег, название, произношение, описание) |
+| [`TagAliases`](#tagaliases) | (`TagId`, `TagAliasId`) | Псевдонимы тегов и их произношение |
+| [`TagCategories`](#tagcategories) | `TagCategoryId` | Категории для группировки тегов |
+| [`MediaItemTags`](#mediaitemtags) | (`MediaItemId`, `TagId`) | Таблица связи между файлами и тегами |
+| [`Albums`](#albums) | `AlbumId` | Определения обычных и смарт-альбомов |
+| [`MediaItemAlbums`](#mediaitemalbums) | (`MediaItemId`, `AlbumId`) | Таблица связи между файлами и обычными альбомами |
+| [`MediaItemViewHistories`](#mediaitemviewhistories) | `MediaItemViewHistoryId` | История открытых файлов |
+| [`CustomProperties`](#customproperties) | `CustomPropertyId` | Определения пользовательских свойств |
+| [`CustomPropertyChoices`](#custompropertychoices) | `CustomPropertyChoiceId` | Варианты для пользовательских свойств типа «Вариант» |
+| [`MediaItemCustomProperties`](#mediaitemcustomproperties) | (`MediaItemId`, `CustomPropertyId`, `Seq`) | Значения пользовательских свойств, заданные для файлов |
+| [`DbVersions`](#dbversions) | `Id` | Версия схемы базы данных (одна строка) |
 
-| Столбец | Содержимое |
-| --- | --- |
-| `MediaType` | Тип. 0: изображение, 1: видео, 2: PDF, 3: архив, 4: группа папок, 99: неизвестно |
-| `FilePath` / `DirectoryPath` | Полный путь к файлу и его родительская папка. `FilePath` уникален без учёта регистра |
-| `Rate` / `IsFavorite` / `UsageCount` / `Description` | Оценка, избранное (0 / 1), число использований и описание |
-| `TakenTime` / `CreationTime` / `ModifiedTime` / `RegisteredTime` / `LastViewedTime` | Дата съемки, создания, изменения, регистрации и последнего просмотра |
-| `Latitude` / `Longitude` | Местоположение. Ссылается на строку в `Positions`. NULL, если местоположения нет |
-| `IsExists` / `IsCloudOnly` | Найден ли файл (0 / 1) и находится ли его содержимое только в облаке без загрузки на этот ПК (0 / 1) |
-| `HealthStatus` / `ErrorMessage` | Удалось ли прочитать файл (0: нормально, 1: ошибка чтения, 2: еще не прочитан) и текст ошибки |
-| `ThumbnailFileName` / `ThumbnailSourceFileName` | Где находится изображение эскиза (путь относительно `thumbs` в папке данных) и где находится исходное изображение, выбранное как эскиз (путь относительно `thumbnail-sources` в папке данных; NULL, если оно не задано или не сохранено) |
+## Определения таблиц
 
-В `Tags` столбец `ParentTagId` содержит `TagId` родительского тега или NULL для тега верхнего уровня.
+Обозначения в определениях таблиц:
 
-В `CustomProperties` столбец `ValueType` задаёт тип значения (0: Текст, 1: Число, 2: Дата, 3: Да/Нет, 4: Вариант), а `InputMediaTypes` и `UnavailableMediaTypes` хранят целевые типы медиа в виде комбинации битов (1: изображение, 2: видео, 4: PDF, 8: архив, 16: группа папок). В `MediaItemCustomProperties` текст и даты (`yyyy-MM-dd`) хранятся в `Value`, числа и Да/Нет (0 / 1) — в `NumberValue`, а выбранный вариант — в `CustomPropertyChoiceId`.
+- Тип: класс хранения SQLite (`INTEGER` / `TEXT` / `REAL`)
+- Ограничения: `PK` (первичный ключ), `FK` (внешний ключ), `UK` (уникальный индекс по одному столбцу), `NOT NULL`, `NULL` (допускает NULL), `AUTOINCREMENT`, `DEFAULT`, `NOCASE` (сравнение без учёта регистра)
+
+### `MediaItems`
+
+Основная таблица с базовыми сведениями о каждом файле (или группе папок), зарегистрированном в библиотеке.
+
+- **Первичный ключ**: `MediaItemId`
+- **Внешний ключ**: (`Latitude`, `Longitude`) → `Positions`(`Latitude`, `Longitude`) (`ON DELETE NO ACTION`)
+- **Индексы**:
+  - `IX_MediaItems_FilePath` (`UNIQUE`): `FilePath`
+  - `IX_MediaItems_DirectoryPath`: `DirectoryPath`
+  - `IX_MediaItems_FullHash`: `FullHash`
+  - `IX_MediaItems_Latitude_Longitude`: `Latitude`, `Longitude`
+  - `IX_MediaItems_PreHash_IsExists`: `PreHash`, `IsExists`
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `MediaItemId` | `INTEGER` | `PK`, `NOT NULL`, `AUTOINCREMENT` | Идентификатор медиаэлемента (автоувеличение) |
+| `MediaType` | `INTEGER` | `NOT NULL` | Тип медиа. `0`: изображение, `1`: видео, `2`: PDF, `3`: архив, `4`: группа папок, `99`: неизвестно |
+| `DirectoryPath` | `TEXT` | `NOT NULL`, `NOCASE` | Полный путь к родительской папке |
+| `FilePath` | `TEXT` | `NOT NULL`, `UK`, `NOCASE` | Полный путь к файлу (или папке для группы папок). Уникален без учёта регистра |
+| `ThumbnailFileName` | `TEXT` | `NULL`, `NOCASE` | Относительный путь к изображению эскиза (относительно `thumbs/<размер>/` в папке данных). `NULL`, если не создан |
+| `ThumbnailSize` | `INTEGER` | `NOT NULL` | Размер последнего созданного обычного эскиза в пикселях (`0`, если не создан) |
+| `LargeThumbnailSize` | `INTEGER` | `NULL` | Размер последнего созданного большого эскиза в пикселях (в `thumbs/large/<размер>/`). `NULL`, если не создан |
+| `ThumbnailSourceFileName` | `TEXT` | `NULL`, `NOCASE` | Относительный путь к копии исходного изображения, выбранного как эскиз (относительно `thumbnail-sources` в папке данных). `NULL`, если не задано или не сохранено |
+| `Latitude` | `REAL` | `NULL`, `FK` | Широта (градусы). В паре с `Longitude` ссылается на `Positions`. `NULL`, если нет координат |
+| `Longitude` | `REAL` | `NULL`, `FK` | Долгота (градусы). В паре с `Latitude` ссылается на `Positions`. `NULL`, если нет координат |
+| `Altitude` | `REAL` | `NULL` | Высота (метры). `NULL`, если недоступна |
+| `FileSize` | `INTEGER` | `NOT NULL` | Размер файла в байтах (`0` для групп папок) |
+| `Rate` | `INTEGER` | `NOT NULL` | Оценка. `-1`, если не оценено, `1`–`5`, если оценено |
+| `IsFavorite` | `INTEGER` | `NOT NULL`, `DEFAULT 0` | В избранном ли (`0`: нет, `1`: да) |
+| `UsageCount` | `INTEGER` | `NOT NULL` | Число использований (накопленное количество открытий и т. д.) |
+| `Description` | `TEXT` | `NOT NULL`, `NOCASE` | Текст описания (пустая строка, если не заполнено) |
+| `Width` | `INTEGER` | `NOT NULL` | Ширина в пикселях (`0`, если недоступна) |
+| `Height` | `INTEGER` | `NOT NULL` | Высота в пикселях (`0`, если недоступна) |
+| `PreHash` | `TEXT` | `NULL`, `NOCASE` | Частичный хеш для поиска дубликатов (SHA-256 первого 1 МБ в верхнем регистре hex). `NULL`, если не вычислен |
+| `PreHashUpdatedTime` | `TEXT` | `NULL` | Дата и время вычисления `PreHash` (местное время). `NULL`, если не вычислен или ожидает пересчёта |
+| `FullHash` | `TEXT` | `NULL`, `NOCASE` | Хеш SHA-256 всего файла (верхний регистр hex). Вычисляется только при совпадении `PreHash`; иначе `NULL` |
+| `FullHashUpdatedTime` | `TEXT` | `NULL` | Дата и время вычисления `FullHash` (местное время). `NULL`, если не вычислен |
+| `CreationTime` | `TEXT` | `NOT NULL` | Дата создания в файловой системе (местное время) |
+| `ModifiedTime` | `TEXT` | `NOT NULL` | Дата изменения в файловой системе (местное время) |
+| `LastAccessTime` | `TEXT` | `NOT NULL` | Дата последнего доступа в файловой системе (местное время) |
+| `RegisteredTime` | `TEXT` | `NOT NULL` | Дата и время регистрации в библиотеке (местное время) |
+| `LastViewedTime` | `TEXT` | `NULL` | Дата и время последнего открытия в MediaDeck (местное время). `NULL`, если не открывался |
+| `TakenTime` | `TEXT` | `NULL` | Дата съёмки (EXIF для изображений, дата создания контейнера для видео; местное время). `NULL`, если недоступна |
+| `CameraMake` | `TEXT` | `NULL`, `NOCASE` | Производитель камеры из метаданных. `NULL`, если недоступен |
+| `CameraModel` | `TEXT` | `NULL`, `NOCASE` | Модель камеры из метаданных. `NULL`, если недоступна |
+| `LensModel` | `TEXT` | `NULL`, `NOCASE` | Модель объектива из метаданных. `NULL`, если недоступна |
+| `IsExists` | `INTEGER` | `NOT NULL` | Найден ли файл (или папка) на диске (`0`: отсутствует, `1`: существует) |
+| `IsInvalid` | `INTEGER` | `NOT NULL` | Флаг недопустимого файла (`0` / `1`). Сейчас не используется (всегда `0`) |
+| `IsAutoGeneratedThumbnail` | `INTEGER` | `NOT NULL` | Создан ли эскиз автоматически способом по умолчанию (`0`: вручную, `1`: автоматически) |
+| `IsUnderFolderGroup` | `INTEGER` | `NOT NULL` | Находится ли файл внутри группы папок (`0`: нет, `1`: да). Используется для скрытия из обычного списка |
+| `IsCloudOnly` | `INTEGER` | `NOT NULL`, `DEFAULT 0` | Находится ли содержимое только в облаке без загрузки на этот ПК (`0`: нет, `1`: да) |
+| `HealthStatus` | `INTEGER` | `NOT NULL`, `DEFAULT 0` | Состояние чтения файла. `0`: нормальное, `1`: ошибка чтения, `2`: еще не прочитан (облачный файл, зарегистрированный без загрузки) |
+| `ErrorMessage` | `TEXT` | `NULL`, `NOCASE` | Сообщение об ошибке при сбое чтения или загрузки. Иначе `NULL` |
+| `AdditionalInfo` | `TEXT` | `NULL` | Столбец JSON, зарезервированный для будущего расширения. Сейчас не используется |
+| `Metadata` | `TEXT` | `NULL` | Метаданные JSON, прочитанные из файла (`{"Entries":[{"Key":"…","Value":"…"}]}`) |
+
+### `ImageFiles`
+
+Дополнительные сведения для изображений (один к одному с `MediaItems`). Сейчас строки не создаются (для будущего расширения/совместимости).
+
+- **Первичный ключ**: `MediaItemId`
+- **Внешний ключ**: `MediaItemId` → `MediaItems`(`MediaItemId`) (`ON DELETE CASCADE`)
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `MediaItemId` | `INTEGER` | `PK`, `FK`, `NOT NULL` | Целевой `MediaItems.MediaItemId` |
+| `Orientation` | `INTEGER` | `NULL` | Ориентация изображения. Сейчас не используется |
+
+### `VideoFiles`
+
+Дополнительные сведения для видеофайлов (один к одному с `MediaItems`).
+
+- **Первичный ключ**: `MediaItemId`
+- **Внешний ключ**: `MediaItemId` → `MediaItems`(`MediaItemId`) (`ON DELETE CASCADE`)
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `MediaItemId` | `INTEGER` | `PK`, `FK`, `NOT NULL` | Целевой `MediaItems.MediaItemId` |
+| `Duration` | `REAL` | `NULL` | Длительность видео в секундах. `NULL`, если недоступна |
+| `Rotation` | `INTEGER` | `NULL` | Угол поворота видео в градусах. `NULL`, если отсутствует в метаданных |
+| `ThumbnailTime` | `REAL` | `NULL` | Позиция воспроизведения (секунды) кадра для эскиза. `NULL` при своём изображении или более ранней регистрации |
+| `ResumeTime` | `REAL` | `NULL` | Позиция (секунды), на которой остановилось воспроизведение во встроенном проигрывателе. `NULL`, если не воспроизводилось, короткое видео или просмотрено почти до конца |
+
+### `PdfFiles`
+
+Дополнительные сведения для файлов PDF (один к одному с `MediaItems`).
+
+- **Первичный ключ**: `MediaItemId`
+- **Внешний ключ**: `MediaItemId` → `MediaItems`(`MediaItemId`) (`ON DELETE CASCADE`)
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `MediaItemId` | `INTEGER` | `PK`, `FK`, `NOT NULL` | Целевой `MediaItems.MediaItemId` |
+| `ThumbnailPage` | `INTEGER` | `NULL` | Номер страницы для эскиза (начиная с `1`). `NULL` при своём изображении или более ранней регистрации |
+
+### `ArchiveFiles`
+
+Дополнительные сведения для архивов (один к одному с `MediaItems`).
+
+- **Первичный ключ**: `MediaItemId`
+- **Внешний ключ**: `MediaItemId` → `MediaItems`(`MediaItemId`) (`ON DELETE CASCADE`)
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `MediaItemId` | `INTEGER` | `PK`, `FK`, `NOT NULL` | Целевой `MediaItems.MediaItemId` |
+| `ThumbnailEntry` | `TEXT` | `NULL`, `NOCASE` | Имя элемента изображения внутри архива, использованного для эскиза. `NULL` при своём изображении или более ранней регистрации |
+
+### `FolderGroupFiles`
+
+Дополнительные сведения для групп папок (один к одному с `MediaItems`).
+
+- **Первичный ключ**: `MediaItemId`
+- **Внешний ключ**: `MediaItemId` → `MediaItems`(`MediaItemId`) (`ON DELETE CASCADE`)
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `MediaItemId` | `INTEGER` | `PK`, `FK`, `NOT NULL` | Целевой `MediaItems.MediaItemId` |
+| `ThumbnailItemPath` | `TEXT` | `NULL`, `NOCASE` | Относительный путь (от папки группы) элемента, использованного для эскиза. `NULL` при своём изображении или более ранней регистрации |
+
+### `Positions`
+
+Местоположения по парам широты и долготы и их отображаемое название, полученное обратным геокодированием.
+
+- **Первичный ключ**: (`Latitude`, `Longitude`)
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `Latitude` | `REAL` | `PK`, `NOT NULL` | Широта (градусы) |
+| `Longitude` | `REAL` | `PK`, `NOT NULL` | Долгота (градусы) |
+| `DisplayName` | `TEXT` | `NULL`, `NOCASE` | Отображаемое название места. `NULL`, если ещё не получено или нет совпадений |
+| `IsAcquired` | `INTEGER` | `NOT NULL` | Получены ли сведения об адресе (`0`: нет, `1`: да) |
+
+### `PositionAddresses`
+
+Иерархия адресов (страна, регион, город и т. д.) для местоположения. Для местоположений без запроса строк нет.
+
+- **Первичный ключ**: (`Latitude`, `Longitude`, `SequenceNumber`)
+- **Внешний ключ**: (`Latitude`, `Longitude`) → `Positions`(`Latitude`, `Longitude`) (`ON DELETE CASCADE`)
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `Latitude` | `REAL` | `PK`, `FK`, `NOT NULL` | Широта места (`Positions.Latitude`) |
+| `Longitude` | `REAL` | `PK`, `FK`, `NOT NULL` | Долгота места (`Positions.Longitude`) |
+| `SequenceNumber` | `INTEGER` | `PK`, `NOT NULL` | Порядок иерархии (по возрастанию с `0`; `0` — верхний уровень, например страна, большие значения детальнее) |
+| `Type` | `TEXT` | `NOT NULL`, `NOCASE` | Тип административного деления (например, `country`, `region`, `locality`) |
+| `Name` | `TEXT` | `NOT NULL`, `NOCASE` | Название места на этом уровне |
+
+### `Tags`
+
+Определения тегов, используемых в библиотеке. Теги могут относиться к категории и иметь родительский тег.
+
+- **Первичный ключ**: `TagId`
+- **Внешние ключи**:
+  - `TagCategoryId` → `TagCategories`(`TagCategoryId`) (`ON DELETE SET NULL`)
+  - `ParentTagId` → `Tags`(`TagId`) (`ON DELETE SET NULL`)
+- **Индексы**:
+  - `IX_Tags_TagName` (`UNIQUE`): `TagName`
+  - `IX_Tags_TagCategoryId`: `TagCategoryId`
+  - `IX_Tags_ParentTagId`: `ParentTagId`
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `TagId` | `INTEGER` | `PK`, `NOT NULL`, `AUTOINCREMENT` | Идентификатор тега (автоувеличение) |
+| `TagCategoryId` | `INTEGER` | `NULL`, `FK` | Назначенная `TagCategories.TagCategoryId`. `NULL`, если без категории |
+| `ParentTagId` | `INTEGER` | `NULL`, `FK` | `Tags.TagId` родительского тега. `NULL` для тегов верхнего уровня |
+| `TagName` | `TEXT` | `NOT NULL`, `UK`, `NOCASE` | Название тега. Уникально без учёта регистра |
+| `Ruby` | `TEXT` | `NULL`, `NOCASE` | Произношение для поиска и автодополнения. `NULL`, если не задано |
+| `Detail` | `TEXT` | `NOT NULL`, `NOCASE` | Описание тега (пустая строка, если не заполнено) |
+
+### `TagAliases`
+
+Псевдонимы и их произношение, связанные с тегами.
+
+- **Первичный ключ**: (`TagId`, `TagAliasId`)
+- **Внешний ключ**: `TagId` → `Tags`(`TagId`) (`ON DELETE CASCADE`)
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `TagAliasId` | `INTEGER` | `PK`, `NOT NULL` | Порядковый номер для различения псевдонимов внутри одного `TagId` (начиная с `0`) |
+| `TagId` | `INTEGER` | `PK`, `FK`, `NOT NULL` | Целевой `Tags.TagId` |
+| `Alias` | `TEXT` | `NOT NULL`, `NOCASE` | Псевдоним |
+| `Ruby` | `TEXT` | `NULL`, `NOCASE` | Произношение псевдонима. `NULL`, если не задано |
+
+### `TagCategories`
+
+Определения категорий для группировки тегов.
+
+- **Первичный ключ**: `TagCategoryId`
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `TagCategoryId` | `INTEGER` | `PK`, `NOT NULL`, `AUTOINCREMENT` | Идентификатор категории тегов (автоувеличение) |
+| `TagCategoryName` | `TEXT` | `NOT NULL`, `NOCASE` | Название категории |
+| `Detail` | `TEXT` | `NOT NULL`, `NOCASE` | Описание категории (пустая строка, если не заполнено) |
+
+### `MediaItemTags`
+
+Промежуточная таблица связи «многие ко многим» между медиаэлементами и тегами.
+
+- **Первичный ключ**: (`MediaItemId`, `TagId`)
+- **Внешние ключи**:
+  - `MediaItemId` → `MediaItems`(`MediaItemId`) (`ON DELETE CASCADE`)
+  - `TagId` → `Tags`(`TagId`) (`ON DELETE CASCADE`)
+- **Индекс**:
+  - `IX_MediaItemTags_TagId`: `TagId`
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `MediaItemId` | `INTEGER` | `PK`, `FK`, `NOT NULL` | Целевой `MediaItems.MediaItemId` |
+| `TagId` | `INTEGER` | `PK`, `FK`, `NOT NULL` | Назначенный `Tags.TagId` |
+
+### `Albums`
+
+Определения обычных альбомов и смарт-альбомов.
+
+- **Первичный ключ**: `AlbumId`
+- **Индекс**:
+  - `IX_Albums_Path` (`UNIQUE`): `Path`
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `AlbumId` | `INTEGER` | `PK`, `NOT NULL`, `AUTOINCREMENT` | Идентификатор альбома (автоувеличение) |
+| `Path` | `TEXT` | `NOT NULL`, `UK`, `NOCASE` | Виртуальный путь через `/` (например, `Путешествие/2024/Хоккайдо`). Уникален без учёта регистра |
+| `CreatedTime` | `TEXT` | `NOT NULL` | Дата создания альбома (UTC) |
+| `LastAccessedTime` | `TEXT` | `NOT NULL` | Время последнего открытия альбома (UTC; для недавних альбомов) |
+| `SmartSearchConditionJson` | `TEXT` | `NULL`, `NOCASE` | Условия поиска смарт-альбома в формате JSON (внутренний формат). `NULL` для обычных альбомов |
+
+### `MediaItemAlbums`
+
+Промежуточная таблица связи медиаэлементов с обычными альбомами. У смарт-альбомов здесь нет строк.
+
+- **Первичный ключ**: (`MediaItemId`, `AlbumId`)
+- **Внешние ключи**:
+  - `MediaItemId` → `MediaItems`(`MediaItemId`) (`ON DELETE CASCADE`)
+  - `AlbumId` → `Albums`(`AlbumId`) (`ON DELETE CASCADE`)
+- **Индекс**:
+  - `IX_MediaItemAlbums_AlbumId`: `AlbumId`
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `MediaItemId` | `INTEGER` | `PK`, `FK`, `NOT NULL` | Целевой `MediaItems.MediaItemId` |
+| `AlbumId` | `INTEGER` | `PK`, `FK`, `NOT NULL` | Родительский `Albums.AlbumId` |
+| `AddedTime` | `TEXT` | `NOT NULL` | Время добавления элемента в альбом (UTC) |
+
+### `MediaItemViewHistories`
+
+Записи истории просмотра медиаэлементов. При каждом открытии добавляется строка.
+
+- **Первичный ключ**: `MediaItemViewHistoryId`
+- **Внешний ключ**: `MediaItemId` → `MediaItems`(`MediaItemId`) (`ON DELETE CASCADE`)
+- **Индексы**:
+  - `IX_MediaItemViewHistories_MediaItemId`: `MediaItemId`
+  - `IX_MediaItemViewHistories_ViewedTime_MediaItemId`: `ViewedTime`, `MediaItemId`
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `MediaItemViewHistoryId` | `INTEGER` | `PK`, `NOT NULL`, `AUTOINCREMENT` | Идентификатор истории просмотра (автоувеличение) |
+| `MediaItemId` | `INTEGER` | `FK`, `NOT NULL` | Открытый `MediaItems.MediaItemId` |
+| `ViewedTime` | `TEXT` | `NOT NULL` | Время открытия (местное время) |
+| `ViewSource` | `INTEGER` | `NOT NULL` | Источник. `1`: подробный просмотр (включая полный экран и слайд-шоу), `2`: внешнее приложение, `3`: веб-просмотрщик в локальной сети |
+
+### `CustomProperties`
+
+Определения пользовательских свойств, создаваемых пользователем.
+
+- **Первичный ключ**: `CustomPropertyId`
+- **Индекс**:
+  - `IX_CustomProperties_PropertyName` (`UNIQUE`): `PropertyName`
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `CustomPropertyId` | `INTEGER` | `PK`, `NOT NULL`, `AUTOINCREMENT` | Идентификатор пользовательского свойства (автоувеличение) |
+| `PropertyName` | `TEXT` | `NOT NULL`, `UK`, `NOCASE` | Название свойства. Уникально без учёта регистра |
+| `ValueType` | `INTEGER` | `NOT NULL` | Тип значения. `0`: Текст, `1`: Число, `2`: Дата, `3`: Да/Нет, `4`: Вариант |
+| `IsArray` | `INTEGER` | `NOT NULL` | Разрешено ли несколько значений для одного файла (`0`: одно значение, `1`: несколько значений) |
+| `MinValue` | `REAL` | `NULL` | Минимальное допустимое числовое значение. `NULL`, если без ограничения или не числовой тип |
+| `MaxValue` | `REAL` | `NULL` | Максимальное допустимое числовое значение. `NULL`, если без ограничения или не числовой тип |
+| `SortOrder` | `INTEGER` | `NOT NULL` | Порядок отображения (меньшие значения выше) |
+| `InputMediaTypes` | `INTEGER` | `NOT NULL`, `DEFAULT 0` | Типы медиа, для которых поле ввода показывается даже без значения (сумма битовых флагов: `0`: нет, `1`: изображение, `2`: видео, `4`: PDF, `8`: архив, `16`: группа папок) |
+| `UnavailableMediaTypes` | `INTEGER` | `NOT NULL`, `DEFAULT 0` | Типы медиа, для которых нельзя вводить значения (те же битовые флаги, что и `InputMediaTypes`; `0` означает доступно для всех типов) |
+
+### `CustomPropertyChoices`
+
+Варианты для пользовательских свойств типа «Вариант» (`ValueType = 4`).
+
+- **Первичный ключ**: `CustomPropertyChoiceId`
+- **Внешний ключ**: `CustomPropertyId` → `CustomProperties`(`CustomPropertyId`) (`ON DELETE CASCADE`)
+- **Индекс**:
+  - `IX_CustomPropertyChoices_CustomPropertyId_ChoiceName` (`UNIQUE`): `CustomPropertyId`, `ChoiceName`
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `CustomPropertyChoiceId` | `INTEGER` | `PK`, `NOT NULL`, `AUTOINCREMENT` | Идентификатор варианта (автоувеличение) |
+| `CustomPropertyId` | `INTEGER` | `FK`, `NOT NULL` | Родительское `CustomProperties.CustomPropertyId` |
+| `ChoiceName` | `TEXT` | `NOT NULL`, `NOCASE` | Название варианта. Уникально без учёта регистра внутри одного `CustomPropertyId` |
+| `SortOrder` | `INTEGER` | `NOT NULL` | Порядок отображения вариантов (меньшие значения выше) |
+
+### `MediaItemCustomProperties`
+
+Значения пользовательских свойств, введённые для медиаэлементов. Для файлов без значений строк здесь нет.
+
+- **Первичный ключ**: (`MediaItemId`, `CustomPropertyId`, `Seq`)
+- **Внешние ключи**:
+  - `MediaItemId` → `MediaItems`(`MediaItemId`) (`ON DELETE CASCADE`)
+  - `CustomPropertyId` → `CustomProperties`(`CustomPropertyId`) (`ON DELETE CASCADE`)
+  - `CustomPropertyChoiceId` → `CustomPropertyChoices`(`CustomPropertyChoiceId`) (`ON DELETE CASCADE`)
+- **Индексы**:
+  - `IX_MediaItemCustomProperties_CustomPropertyId_MediaItemId`: `CustomPropertyId`, `MediaItemId`
+  - `IX_MediaItemCustomProperties_CustomPropertyChoiceId_MediaItemId`: `CustomPropertyChoiceId`, `MediaItemId`
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `MediaItemId` | `INTEGER` | `PK`, `FK`, `NOT NULL` | Целевой `MediaItems.MediaItemId` |
+| `CustomPropertyId` | `INTEGER` | `PK`, `FK`, `NOT NULL` | Целевое `CustomProperties.CustomPropertyId` |
+| `Seq` | `INTEGER` | `PK`, `NOT NULL` | Порядковый номер нескольких значений для одного файла и свойства (после удаления вариантов могут быть пропуски) |
+| `Value` | `TEXT` | `NULL`, `NOCASE` | Значение для типов Текст и Дата (даты в формате `yyyy-MM-dd`). `NULL` для других типов |
+| `NumberValue` | `REAL` | `NULL` | Значение для типов Число и Да/Нет (`1` и `0` для Да/Нет). `NULL` для других типов |
+| `CustomPropertyChoiceId` | `INTEGER` | `NULL`, `FK` | Выбранный `CustomPropertyChoices.CustomPropertyChoiceId` для типа Вариант. `NULL` для других типов |
+
+### `DbVersions`
+
+Хранит версию схемы базы данных (обычно одна строка с `Id = 1`).
+
+- **Первичный ключ**: `Id`
+
+| Столбец | Тип | Ограничения | Описание |
+| --- | --- | --- | --- |
+| `Id` | `INTEGER` | `PK`, `NOT NULL`, `AUTOINCREMENT` | Идентификатор записи (используется фиксированное значение `1`) |
+| `Version` | `INTEGER` | `NOT NULL` | Номер текущей версии базы данных (актуальная: `20`) |
 
 ## Столбцы в формате JSON
 
@@ -81,12 +407,13 @@ caption: Таблицы и связи базы данных версии {versio
 | --- | --- |
 | `MediaItems.Metadata` | Метаданные, прочитанные из файла, в виде `{"Entries":[{"Key":"…","Value":"…"}]}`. Все значения — строки. Перезаписываются, когда вы перечитываете их кнопкой **Обновить только метаданные** |
 | `MediaItems.AdditionalInfo` | Сейчас не используется |
-| `Albums.SmartSearchConditionJson` | Условия поиска смарт-альбома. NULL означает обычный альбом. Формат внутренний для MediaDeck и может меняться от версии к версии, поэтому не редактируйте его. У смарт-альбомов нет строк в `MediaItemAlbums`: их файлы собираются по условиям поиска |
+| `Albums.SmartSearchConditionJson` | Условия поиска смарт-альбома. `NULL` означает обычный альбом. Формат внутренний для MediaDeck и может меняться от версии к версии, поэтому не редактируйте его. У смарт-альбомов нет строк в `MediaItemAlbums`: их файлы собираются по условиям поиска |
 
 ## Формат значений
 
 - Строки сравниваются без учёта регистра (правило сортировки `NOCASE`). Так же проверяется уникальность названий тегов, путей к файлам, путей альбомов, названий пользовательских свойств и названий вариантов.
 - Дата и время хранятся строками вида `2026-12-21 13:45:00.1234567`.
+- Временные метки в `MediaItems` и `MediaItemViewHistories.ViewedTime` хранятся в местном времени, а `Albums.CreatedTime`, `Albums.LastAccessedTime` и `MediaItemAlbums.AddedTime` — в UTC.
 - Логические значения — 0 и 1.
 
 ## Как сохранить целостность данных
